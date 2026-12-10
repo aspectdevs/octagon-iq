@@ -104,6 +104,13 @@ and go to <http://localhost:8765>.
   class (the UFC has a flyweight and a middleweight Bruno Silva). Every decision is in
   `reports/upcoming_matching.md`; `data/reference/upcoming_overrides.csv` (`name,fighter_id`, or
   `new`) can overrule one.
+- **Start time:** none of these sources publish it (Wikipedia and BestFightOdds give only the date,
+  and UFC.com's terms forbid automated access), so it is typed in by hand, optionally, in
+  `data/reference/event_times.csv`: one line per event, `event_date,start_time,time_zone,what,source`,
+  for example `2026-12-12,9:00 PM,ET,Main card,news listings`. Times can be `9:00 PM` or `21:00`;
+  zones ET, CT, MT, PT, UTC (daylight saving is handled) or a name like `Asia/Riyadh`. The date is the
+  local date where the time is given. A test checks every line, and a bad line is ignored and reported
+  rather than shown.
 
 ## How the model works
 
@@ -246,8 +253,9 @@ it shows what went wrong and how to make it (`python -m src.export`).
 
 Things worth knowing:
 
-- The sources give the event's date but not its start time, so the sidebar counts down to fight
-  day, and the LIVE card only appears as a preview (Preferences → Preview live event).
+- The sidebar counts down to the start time when one is entered in `data/reference/event_times.csv`
+  (shown in the visitor's own time zone), and otherwise only counts the days to fight day, never a
+  made-up hour. The LIVE card only appears as a preview (Preferences → Preview live event).
 - Debutants have no UFC stats: their radar, skills and tape show "UFC debut: no stats yet" / "—".
 - Odds appear only next to "Analysis only, not betting advice."
 

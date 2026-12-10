@@ -36,7 +36,7 @@ import pandas as pd
 from . import live, upcoming
 from .backfill import PREFIX as BACKUP_PREFIX
 from .upcoming import card_division
-from .config import DATA, PROCESSED, REPORTS, VALID_START, WEB, WEIGHT_LIMITS
+from .config import DATA, PROCESSED, REFERENCE, REPORTS, VALID_START, WEB, WEIGHT_LIMITS
 from .elo import last_n
 from .features import _BASE_LABELS, FEATURE_GROUPS, appearances, build, feature_group, feature_label, load_inputs
 from .odds import no_vig
@@ -69,6 +69,65 @@ def ensure_inputs() -> None:
 # --------------------------------------------------------------------------
 # 1-3. The card as fights with no result yet, scored by the production model
 # --------------------------------------------------------------------------
+# --------------------------------------------------------------------------
+# Start time: none of our sources publish it (Wikipedia and BestFightOdds give the date only, and
+# UFC.com's terms forbid automated access), so it comes from an optional hand-kept file.
+# --------------------------------------------------------------------------
+EVENT_TIMES = REFERENCE / "event_times.csv"   # event_date,start_time,time_zone,what,source
+                                               # e.g. 2026-12-12,9:00 PM,ET,Main card,where the time was read
+ZONES = {"ET": "America/New_York", "EST": "America/New_York", "EDT": "America/New_York",
+         "CT": "America/Chicago", "CST": "America/Chicago", "CDT": "America/Chicago",
+         "MT": "America/Denver", "MST": "America/Denver", "MDT": "America/Denver",
+         "PT": "America/Los_Angeles", "PST": "America/Los_Angeles", "PDT": "America/Los_Angeles",
+         "UTC": "UTC", "GMT": "UTC"}
+
+
+def parse_start(date: str, time: str, zone: str) -> dt.datetime:
+    """('2026-12-12', '10:00 PM', 'ET') -> 2026-12-13 03:00 UTC. The date is the date in that time zone.
+    Times: '22:00', '10 PM', '10:00 pm'. Zones: ET, CT, MT, PT, UTC (daylight saving is handled), or a
+    name like 'Asia/Riyadh'."""
+    from zoneinfo import ZoneInfo
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*([AP]M)?", str(time).strip().upper().replace(".", ""))
+    if not m:
+        raise ValueError(f"can't read the time {time!r} (write it like 10:00 PM or 22:00)")
+    h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+    if ap:
+        if not 1 <= h <= 12:
+            raise ValueError(f"{time!r}: with AM/PM the hour must be 1-12")
+        h = h % 12 + (12 if ap == "PM" else 0)
+    if not (0 <= h <= 23 and 0 <= mi <= 59):
+        raise ValueError(f"{time!r} is not a time of day")
+    z = str(zone).strip()
+    try:
+        tz = ZoneInfo(ZONES.get(z.upper(), z))
+    except Exception:
+        raise ValueError(f"unknown time zone {zone!r} (use ET, CT, MT, PT or UTC)") from None
+    d = dt.date.fromisoformat(str(date).strip())
+    return dt.datetime(d.year, d.month, d.day, h, mi, tzinfo=tz).astimezone(dt.timezone.utc)
+
+
+def event_start(event_date: dt.date, path=None) -> tuple[dict | None, str | None]:
+    """The start time entered for this event in data/reference/event_times.csv: (start, problem)."""
+    path = path or EVENT_TIMES
+    if not path.exists():
+        return None, None
+    rows = pd.read_csv(path, dtype=str).fillna("")
+    rows = rows[rows.event_date.str.strip() == str(event_date)]
+    if rows.empty:
+        return None, None
+    r = rows.iloc[-1]
+    try:
+        utc = parse_start(r.event_date, r.start_time, r.time_zone)
+    except ValueError as e:
+        return None, f"event_times.csv, row for {event_date}: {e}"
+    if abs((utc.date() - event_date).days) > 1:
+        return None, f"event_times.csv, row for {event_date}: the time falls on {utc.date()} (UTC), not near the event date"
+    note = str(r.get("source") or "").strip()
+    return {"utc": utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "what": str(r.get("what") or "").strip() or "Main card",
+            "entered": f"{r.start_time.strip()} {r.time_zone.strip()}",
+            "source": "data/reference/event_times.csv" + (f" ({note})" if note else "")}, None
+
+
 def card_fights(card: dict) -> pd.DataFrame:
     e, bouts = card["event"], card["bouts"]
     date = pd.Timestamp(e["date"])
@@ -481,6 +540,9 @@ def build_payload(card: dict) -> dict:
             "contributions": walkthrough(fid, sc, raw)})
 
     data_through = str(fights.date.max().date())
+    start, start_problem = event_start(event_date.date())
+    if start_problem:
+        print(f"   ! start time ignored: {start_problem}")
     wiki = fights.fight_id.str.startswith(BACKUP_PREFIX)
     backup = [{"name": n, "date": str(d.date()), "bouts": int(k)}
               for (d, n), k in fights[wiki].groupby(["date", "event_name"]).size().items()]
@@ -493,7 +555,7 @@ def build_payload(card: dict) -> dict:
                                    stats_through=stats_through, backup_events=backup),
         "model": (model := model_block(bundle, summary, hist)),
         "event": {"name": card["event"]["name"], "date": str(event_date.date()), "location": card["event"]["location"],
-                  "venue": card["event"]["venue"]},
+                  "venue": card["event"]["venue"], "start": start, "start_problem": start_problem},
         "fighters": fighters_out,
         "bouts": bouts_out,
         "upcoming_events": card["upcoming_events"],
@@ -582,7 +644,11 @@ def write_report(payload: dict) -> None:
          *([f"**Backup results:** detailed stats run through {payload['data_status']['stats_through']}; results of "
             + ", ".join(f"{e['name']} ({e['date']})" for e in bk) + " come from Wikipedia (see reports/backfill.md).", ""]
            if (bk := payload["data_status"]["backup_events"]) else []),
-         f"**{payload['event']['name']}**, {payload['event']['date']}, {payload['event']['location']}.", "",
+         f"**{payload['event']['name']}**, {payload['event']['date']}, {payload['event']['location']}. "
+         + (f"{payload['event']['start']['what']} starts {payload['event']['start']['entered']} "
+            f"({payload['event']['start']['utc']})." if payload["event"]["start"]
+            else "Start time: not entered in data/reference/event_times.csv"
+                 + (f" ({payload['event']['start_problem']})." if payload["event"]["start_problem"] else ".")), "",
          "| Slot | Red | Model P(red) | Market P(red), no-vig | Blue | Most likely ending |", "|---|---|---|---|---|---|"]
     names = {"red_ko": "red by KO/TKO", "red_sub": "red by submission", "red_dec": "red by decision",
              "blue_dec": "blue by decision", "blue_sub": "blue by submission", "blue_ko": "blue by KO/TKO"}
