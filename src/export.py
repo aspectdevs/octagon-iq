@@ -13,7 +13,8 @@ Usage:  python -m src.export [--refresh]      (--refresh ignores the 6-hour cach
    pushes are added up within 15 stat groups, so the rows add up exactly to the score,
    and P(red wins) = 1 / (1 + exp(-score / temperature)).
 5. Skills (0-100): percentile ranks inside the weight class (formulas in SKILLS and the README).
-6. Track record: the copy of the model frozen at the end of 2022, on every 2024+ bout (Step 5).
+6. Track record: the copy of the model frozen at the end of 2022, on every 2024+ bout (Step 5),
+   and the live record: logged predictions graded against results (src/live.py).
 
 Every number in the file is computed here or read from a file an earlier step wrote.
 Also appends this card's predictions to data/prediction_log.csv, so that each prediction
@@ -32,7 +33,9 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from . import upcoming
+from . import live, upcoming
+from .backfill import PREFIX as BACKUP_PREFIX
+from .upcoming import card_division
 from .config import DATA, PROCESSED, REPORTS, VALID_START, WEB, WEIGHT_LIMITS
 from .elo import last_n
 from .features import _BASE_LABELS, FEATURE_GROUPS, appearances, build, feature_group, feature_label, load_inputs
@@ -66,12 +69,6 @@ def ensure_inputs() -> None:
 # --------------------------------------------------------------------------
 # 1-3. The card as fights with no result yet, scored by the production model
 # --------------------------------------------------------------------------
-def card_division(weight_class: str) -> str:
-    """'Catchweight (165 lbs)' -> 'Catch Weight' (the ufcstats name); others unchanged."""
-    w = re.sub(r"\s*\(.*?\)", "", weight_class).strip()
-    return "Catch Weight" if w.lower().replace(" ", "").startswith("catchweight") else w
-
-
 def card_fights(card: dict) -> pd.DataFrame:
     e, bouts = card["event"], card["bouts"]
     date = pd.Timestamp(e["date"])
@@ -484,11 +481,16 @@ def build_payload(card: dict) -> dict:
             "contributions": walkthrough(fid, sc, raw)})
 
     data_through = str(fights.date.max().date())
+    wiki = fights.fight_id.str.startswith(BACKUP_PREFIX)
+    backup = [{"name": n, "date": str(d.date()), "bouts": int(k)}
+              for (d, n), k in fights[wiki].groupby(["date", "event_name"]).size().items()]
+    stats_through = fights[~wiki].date.max().date()
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "disclaimer": DISCLAIMER,
         "data_through": data_through,
-        "data_status": data_status(fights.date.max().date(), card.get("past_events", [])),
+        "data_status": data_status(fights.date.max().date(), card.get("past_events", []),
+                                   stats_through=stats_through, backup_events=backup),
         "model": (model := model_block(bundle, summary, hist)),
         "event": {"name": card["event"]["name"], "date": str(event_date.date()), "location": card["event"]["location"],
                   "venue": card["event"]["venue"]},
@@ -498,6 +500,7 @@ def build_payload(card: dict) -> dict:
         "rankings": {"rule": f"Current Elo, fighters with a UFC bout since {cutoff.date()}, by the division of their "
                              f"most recent bout", "divisions": rankings(cur, T, div, cutoff)},
         "track_record": track_record(fights, summary, hist, model["n_features"]),
+        "live_record": live.grade(fights),
         "skills_method": {"rule": f"Percentile rank (0-100) inside the weight class, among fighters with a UFC bout "
                                   f"since {cutoff.date()}. Each skill averages the ranks of its measures, then ranks "
                                   "that average again, so 50 is the middle of the division.",
@@ -505,7 +508,8 @@ def build_payload(card: dict) -> dict:
                                            f"{PRIOR_MINUTES:.0f}-minute fight in that division, so a single bout "
                                            "can't put anyone at the top or bottom.",
                           "measures": SKILLS},
-        "sources": {**card["sources"], "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot",
+        "sources": {**card["sources"], "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot"
+                    + (f"; results after {stats_through} from Wikipedia event pages (no detailed stats)" if backup else ""),
                     "historical_odds": "Ultimate UFC Dataset (shortlikeafox/ultimate_ufc_dataset)"},
         "methods_order": SIX, "method_names": METHODS,
     }
@@ -513,21 +517,28 @@ def build_payload(card: dict) -> dict:
     return payload
 
 
-def data_status(results_through: dt.date, past_events: list[dict], today: dt.date | None = None) -> dict:
-    """Completed UFC events (from Wikipedia's 'Past events' table) that the fight data doesn't have yet.
+def data_status(results_through: dt.date, past_events: list[dict], today: dt.date | None = None,
+                stats_through: dt.date | None = None, backup_events: list[dict] | None = None) -> dict:
+    """How current the fight history is.
 
-    The CSV snapshot can fall behind (its scraper stopped on 22 Nov 2026). The dashboard says so instead
-    of quietly predicting from stale records. An event only counts as missing once RESULTS_GRACE_DAYS
-    have passed, the usual delay before results appear in the CSVs."""
+    results_through: the last event with results (from ufcstats, or from Wikipedia via src/backfill.py).
+    stats_through: the last event with detailed stats (ufcstats only). backup_events: events in between,
+    whose results came from Wikipedia. missing_events: completed events (Wikipedia's 'Past events'
+    table) that have no results in the data at all. The CSV snapshot can fall behind (its scraper
+    stopped on 22 Nov 2026); the dashboard says so instead of quietly predicting from stale records.
+    An event only counts as missing once RESULTS_GRACE_DAYS have passed."""
     today = today or dt.date.today()
     missing = sorted((e for e in past_events
                       if results_through < dt.date.fromisoformat(str(e["date"])) <= today - dt.timedelta(days=RESULTS_GRACE_DAYS)),
                      key=lambda e: e["date"])
-    return {"results_through": str(results_through), "checked_on": str(today),
+    return {"results_through": str(results_through), "stats_through": str(stats_through or results_through),
+            "backup_events": backup_events or [], "checked_on": str(today),
             "missing_events": [{"name": e["name"], "date": str(e["date"])} for e in missing],
-            "rule": f"Completed UFC events listed on Wikipedia, more than {RESULTS_GRACE_DAYS} days old, that are "
-                    f"later than the last event in the fight data. Their results, ratings and stats are not in the "
-                    f"model's inputs yet."}
+            "rule": f"Missing: completed UFC events listed on Wikipedia, more than {RESULTS_GRACE_DAYS} days old, that "
+                    f"are later than the last event with results. Their results, ratings and stats are not in the "
+                    f"model's inputs yet. Backup: events after the last ufcstats event whose results (winner, method, "
+                    f"round) were read from Wikipedia; they count for ratings and records, not for striking or "
+                    f"grappling rates."}
 
 
 def check(payload: dict) -> None:
@@ -568,6 +579,9 @@ def write_report(payload: dict) -> None:
          *([f"**Behind:** {len(miss)} completed event(s) not in the fight data yet: "
             + ", ".join(f"{e['name']} ({e['date']})" for e in miss) + ".", ""]
            if (miss := payload["data_status"]["missing_events"]) else []),
+         *([f"**Backup results:** detailed stats run through {payload['data_status']['stats_through']}; results of "
+            + ", ".join(f"{e['name']} ({e['date']})" for e in bk) + " come from Wikipedia (see reports/backfill.md).", ""]
+           if (bk := payload["data_status"]["backup_events"]) else []),
          f"**{payload['event']['name']}**, {payload['event']['date']}, {payload['event']['location']}.", "",
          "| Slot | Red | Model P(red) | Market P(red), no-vig | Blue | Most likely ending |", "|---|---|---|---|---|---|"]
     names = {"red_ko": "red by KO/TKO", "red_sub": "red by submission", "red_dec": "red by decision",
@@ -598,6 +612,7 @@ def main() -> None:
                    encoding="utf-8")
     append_log(payload)
     write_report(payload)
+    live.write_report(payload["live_record"])
     print(f"Wrote {OUT.relative_to(OUT.parents[2])}: {payload['event']['name']}, {len(payload['bouts'])} bouts, "
           f"{len(payload['fighters'])} fighters ({OUT.stat().st_size / 1024:.0f} KB).")
 

@@ -19,6 +19,8 @@ model never saw, and a dashboard that shows the next card. *Analysis only, not b
 | 6 | Export predictions for the dashboard (`web/data/predictions.json`) | done |
 | 7 | Connect the dashboard (`web/index.html` renders from the JSON) | done: see [screenshots](#the-dashboard) |
 | 8 | Weekly automation + deploy (GitHub Actions + GitHub Pages) | done: see [Weekly refresh](#weekly-refresh) |
+| + | Backup results from Wikipedia when the ufcstats data stalls | done: see [Data](#data), [reports/backfill.md](reports/backfill.md) |
+| + | Live record: saved predictions graded against real results | done: see [reports/live_record.md](reports/live_record.md); first graded card: UFC 335 (12 Dec 2026) |
 
 ## Setup
 
@@ -32,15 +34,17 @@ python -m venv .venv
 ```powershell
 python -m src.ingest      # get the raw CSVs (downloads from GitHub if data/raw/ufc_data is empty)
 python -m src.clean       # build the tidy tables in data/processed/ and reports/data_report.md
+python -m src.backfill    # results newer than the ufcstats data, from Wikipedia -> reports/backfill.md
 python -m src.elo         # tune + replay Elo ratings -> reports/elo_report.md
 python -m src.features    # pre-fight features + two-sided model table -> reports/features_report.md
 python -m src.train       # choose, train + calibrate models -> models/, reports/model_selection.md
-                          # (runs the three steps above first if their outputs are missing)
+                          # (runs the steps above first if their outputs are missing)
 python -m src.odds        # betting odds (benchmark only) matched to our bouts -> reports/odds_matching.md
 python -m src.evaluate    # the one honest test on 2024+ -> reports/evaluation.md, model_card.md, charts
 python -m src.upcoming   # the next card + current odds, names matched to ufcstats IDs -> reports/upcoming_matching.md
 python -m src.export     # everything the dashboard shows -> web/data/predictions.json, reports/upcoming_predictions.md
                          # (runs src.evaluate first if its outputs are missing or older than the model)
+python -m src.live       # grade saved predictions against results -> reports/live_record.md (src.export does this too)
 python -m pytest          # parsing, data-integrity, Elo, leakage, odds, export and model tests
 ```
 
@@ -65,9 +69,18 @@ and go to <http://localhost:8765>.
 - **Fights and fighters:** [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats)
   (GPL-3.0), which scrapes the official stats site ufcstats.com. Its refreshes stopped after
   22 November 2026 (ufcstats.com now puts automated visitors behind a browser check, which this
-  project doesn't try to get around). The weekly run keeps pulling the CSVs, so new results arrive
-  as soon as the source resumes; until then the dashboard lists the completed events the data is
-  missing (from Wikipedia's "Past events" table, once an event is more than 2 days old).
+  project doesn't try to get around). The weekly run keeps pulling the CSVs, so the detailed stats
+  arrive as soon as the source resumes.
+- **Backup results (`src/backfill.py`):** until then, each completed event newer than the ufcstats
+  data is read from its Wikipedia page's Results section (winner, method, round, time), names are
+  matched to ufcstats IDs with the card rules below, and the bouts are added as bouts *without*
+  detailed stats. They count for Elo, records, streaks, finishes and time since the last fight; the
+  career and recent-form striking and grappling rates don't change (the last-3 and last-5 versions
+  rest on one fewer bout with stats). An event is only used once every bout on it has a result.
+  When ufcstats catches up, its rows replace the backup ones. Every bout and name match is in
+  [reports/backfill.md](reports/backfill.md). The dashboard says which events came from Wikipedia,
+  and lists any completed event with no results at all (from Wikipedia's "Past events" table,
+  once it is more than 2 days old).
 - Fighters are identified by the ID in their ufcstats URL, never by name.
 - `data/reference/name_aliases.csv` lists hand-checked misspellings; every same-name decision
   the cleaner makes is written to `reports/duplicate_name_assignments.csv` for review.
@@ -84,9 +97,11 @@ and go to <http://localhost:8765>.
 - **Current odds:** the BestFightOdds front page (its robots.txt allows it), at most one request
   every 6 hours, cached in `data/raw/upcoming/`. For each fighter we keep the median price across the
   sportsbooks that quote both fighters. *Analysis only, not betting advice.*
-- Card names are matched to ufcstats IDs: a similar name (at least 0.90), or the same surname with a
-  short form of the first name (Chris / Christopher, "Jr." ignored). Fighters with a recent UFC bout
-  come first, then ufcstats profiles with no bouts yet (signed debutants). Every decision is in
+- Card names are matched to ufcstats IDs: a similar name (at least 0.90), the same surname with a
+  short form of the first name (Chris / Christopher, "Jr." ignored), or the same name parts in another
+  order (Park Jun-yong / JunYong Park). Fighters with a recent UFC bout come first, then ufcstats
+  profiles with no bouts yet (signed debutants), then a fighter whose last bout was in the same weight
+  class (the UFC has a flyweight and a middleweight Bruno Silva). Every decision is in
   `reports/upcoming_matching.md`; `data/reference/upcoming_overrides.csv` (`name,fighter_id`, or
   `new`) can overrule one.
 
@@ -98,9 +113,10 @@ and go to <http://localhost:8765>.
 (KO/TKO, submission or decision). It's a chance, not a pick: 60% means that in many fights like
 this one, the favourite should lose about 4 in 10.
 
-**What it knows.** Every UFC bout and fighter from ufcstats.com since 1994, round by round. For each
-bout it only ever uses what was known *before* fight night: a fight never sees its own result or
-anything that happened later. Automated tests check this.
+**What it knows.** Every UFC bout and fighter from ufcstats.com since 1994, round by round, plus
+the results (not the detailed stats) of any newer events from Wikipedia while ufcstats is behind.
+For each bout it only ever uses what was known *before* fight night: a fight never sees its own
+result or anything that happened later. Automated tests check this.
 
 **Step 1: a rating.** Every fighter starts at 1500 Elo points (the chess rating system). After
 each bout the winner takes points from the loser: more for beating someone highly rated, more for
@@ -126,6 +142,13 @@ gave the favourite about 74%, they won 82%. The betting market was
 better still (70% of winners on the bouts with odds). That's expected: bookmakers also know about
 injuries, weight cuts, training camps and fighters' careers outside the UFC. Full details, with
 uncertainty ranges, are in the [model card](reports/model_card.md).
+
+**Step 5: the live test.** Those test fights had already happened when the model was built, and the
+test was also used to choose between two versions, so its score is slightly flattering. The clean
+check is the future: since December 2026 every prediction is saved before the fight (with its date in
+the git history) and graded once the result is in. The dashboard's Track record page keeps that
+running score next to the betting market's. One card is a small sample, so it means more after many
+events.
 
 **What it can't see.** A fighter's record before the UFC (so debutants are close to a coin flip for
 the model), injuries, short-notice replacements, and anything else that never shows up in the
@@ -186,12 +209,22 @@ division); `track_record` (the Step 5 test: summary, by year, calibration and th
 from the copy of the model frozen at the end of 2022); `upcoming_events`; `sources`; and in `model`,
 the weights, the groups, the test scores and both training windows (`trained_from`–`trained_through`
 for the copy making the predictions, `tested_copy_trained` for the copy the backtest scored).
-`data_status` lists completed events the fight data doesn't have yet, which the dashboard shows as a
-notice. Missing numbers are written as `null`, never `NaN`, which browsers can't read.
+`data_status` says how current the history is (detailed stats through, results through, which
+events came from Wikipedia, which completed events are missing), which the dashboard shows as a
+notice. `live_record` is the live grading below. Missing numbers are written as `null`, never `NaN`,
+which browsers can't read.
 
 **Prediction log.** Every export also appends the card's predictions to `data/prediction_log.csv`
-(one row per bout per day), so each prediction is on record before the fight and can be graded
-afterwards.
+(one row per bout per day), so each prediction is on record before the fight, and the weekly commit
+puts its date in the git history.
+
+**Live record (`src/live.py`).** Every export grades the log: for each bout, the *last* prediction
+saved before fight day (a prediction saved on fight day itself is never graded) is checked against
+the result, found by date and fighter IDs (a fighter whose temporary debut ID was later replaced by a
+ufcstats ID is matched by name). Only bouts with a winner are graded; draws, no contests and
+cancelled bouts are listed. It reports picks right, log loss and Brier score, and the betting market
+on the same bouts. Unlike the backtest, these bouts happened after the model was built, so this is
+the clean test going forward. Details per bout: [reports/live_record.md](reports/live_record.md).
 
 ## The dashboard
 
@@ -209,7 +242,7 @@ it shows what went wrong and how to make it (`python -m src.export`).
 | Fighters | The 26 fighters' top three skills; click for the full profile |
 | Market | Model vs the bookmakers' no-margin chance for each bout; type other odds to recompute |
 | Model lab | The walk-through (`contributions`, which add up to `score`; ÷ T gives the win %), the S-curve, how far each group of stats moves a typical prediction, and the Elo rankings for the card or any division |
-| Track record | The Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
+| Track record | The live record (saved predictions graded after each card, against the betting market), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
 
 Things worth knowing:
 
@@ -236,11 +269,14 @@ anyone's PC.
 Each run:
 
 1. pulls the latest ufcstats CSVs (`src.ingest --refresh`);
-2. rebuilds the tables, Elo ratings and features (`src.clean`, `src.elo`, `src.features`, `src.odds`);
+2. rebuilds the tables, adds backup results from Wikipedia for events newer than the ufcstats data,
+   and rebuilds the Elo ratings and features (`src.clean`, `src.backfill`, `src.elo`, `src.features`,
+   `src.odds`);
 3. retrains the model (`src.train`) on the first scheduled run of each month, when asked to, or
    if no saved model exists; every other week it re-scores with the saved model in `models/`;
 4. reruns the honest test (`src.evaluate`), so the track record includes every new event;
-5. fetches the next card and current odds and scores it (`src.export --refresh`);
+5. fetches the next card and current odds, scores it, and grades every saved prediction whose fight
+   now has a result (`src.export --refresh`, which runs `src.live`);
 6. runs the tests (`pytest`): if anything fails, nothing is committed or published and the site
    keeps the last good version;
 7. commits the new `web/data/predictions.json`, `data/prediction_log.csv`, `reports/` and `models/`,
@@ -248,9 +284,10 @@ Each run:
 8. publishes `web/` to GitHub Pages.
 
 Each run fetches about ten pages in total: the CSVs and the odds file from GitHub (the odds file at most
-once a month), two Wikipedia pages and one BestFightOdds page. If BestFightOdds is down or refuses the
+once a month), a few Wikipedia pages (the events list, the next card, and one page per event the
+ufcstats data is missing) and one BestFightOdds page. If BestFightOdds is down or refuses the
 request, the card is still scored and the page shows "odds unavailable this update". Each run's
-summary (event, missing events, odds) is on its page in the Actions tab.
+summary (event, backup and missing events, odds, live record) is on its page in the Actions tab.
 
 Before going live, a clean copy holding only the committed files ran the weekly steps in 45 seconds
 and produced exactly the same predictions as the development machine; the monthly retrain path

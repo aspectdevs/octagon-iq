@@ -18,25 +18,25 @@
 ## How it was built and tested
 - **Training:** bouts 2005-2022. Features and settings chosen by rolling yearly checks inside those years.
 - **Validation:** 2023, used to compare finished models and set the calibration number.
-- **Test:** 1,539 decided bouts, 2024-01-13 to 2026-11-21, first scored on 2026-12-09.
+- **Test:** 1,553 decided bouts, 2024-01-13 to 2026-12-05, first scored on 2026-12-09.
 - Every input uses only information available before the bout; automated tests check this (deleting later fights or scrambling a bout's own result changes nothing).
 - **Two decisions, both on record** (`reports/model_selection.md`, `reports/test_run_log.json`):
   1. *Before the test*, a 7-feature logistic model was picked (Age, Elo, striking defense, debut, control time, reach, losses by finish). LightGBM had looked better on 2023 alone but tied over 2015-2023.
-  2. *After the test*, the dashboard switched to the 60-feature logistic model, which beat the 7-feature model by 0.0090 log loss per bout (95% range 0.0038 to 0.0142). The project rule is to add complexity only when it measurably improves test log loss. Because the test was used for this choice, the 60-feature model's test score below is slightly flattering; the 7-feature score is the fully clean one. The next untouched check is the live record on fights after Nov 21, 2026.
+  2. *After the test*, the dashboard switched to the 60-feature logistic model, which beat the 7-feature model by 0.0082 log loss per bout (95% range 0.0032 to 0.0134). The project rule is to add complexity only when it measurably improves test log loss. Because the test was used for this choice, the 60-feature model's test score below is slightly flattering; the 7-feature score is the fully clean one. The next untouched check is the live record on fights after Nov 21, 2026.
 
 ## Results on the test years
 
 | | Log loss | Brier | Accuracy |
 |---|---|---|---|
-| **Octagon IQ dashboard (60 features)** - chosen after the test | 0.6392 | 0.2241 | 64.0% |
-| Pre-registered pick (7 features) - clean | 0.6483 | 0.2284 | 61.7% |
-| Elo only (baseline) | 0.6794 | 0.2432 | 55.4% |
+| **Octagon IQ dashboard (60 features)** - chosen after the test | 0.6389 | 0.2240 | 64.0% |
+| Pre-registered pick (7 features) - clean | 0.6471 | 0.2278 | 62.0% |
+| Elo only (baseline) | 0.6784 | 0.2428 | 55.6% |
 | Coin flip | 0.6931 | 0.2500 | 50% |
 
-**Against the betting market** on the 996 test bouts that have odds (2024-01-13 to 2026-03-28): market log loss 0.5816 (accuracy 69.7%) vs Octagon IQ 0.6317 (65.0%) and the 7-feature pick 0.6403 (63.0%). **The market was better** (difference +0.0501 per bout, 95% range +0.0323 to +0.0674). This is expected: odds include news a stats model can't see (injuries, short-notice replacements, weight cuts, camp changes) and the views of many sharp bettors.
+**Against the betting market** on the 996 test bouts that have odds (2024-01-13 to 2026-03-28): market log loss 0.5816 (accuracy 69.7%) vs Octagon IQ 0.6317 (65.0%) and the 7-feature pick 0.6403 (63.0%). **The market was better** (difference +0.0501 per bout, 95% range +0.0324 to +0.0678). This is expected: odds include news a stats model can't see (injuries, short-notice replacements, weight cuts, camp changes) and the views of many sharp bettors.
 
 **Other findings:**
-- LightGBM (gradient-boosted trees) scored about the same as the dashboard model (+0.0004 per bout, 95% range -0.0047 to +0.0054), so the explainable model loses nothing.
+- LightGBM (gradient-boosted trees) scored about the same as the dashboard model (+0.0000 per bout, 95% range -0.0049 to +0.0050), so the explainable model loses nothing.
 - The calibration number (T = 1.016) slightly hurt on the test years: without it the model scored 0.0003 better per bout. Left as is, because T was fixed on 2023 before the test.
 
 Charts: `reports/calibration.png`, `reports/group_importance.png`, `reports/feature_weights.png`. Full tables: `reports/evaluation.md`.

@@ -346,8 +346,9 @@ def make_win(spec: dict):
 def ensure_upstream() -> None:
     """Run Steps 1-3 if their outputs are missing (so a fresh clone works end to end)."""
     if not (PROCESSED / "fights.parquet").exists():
-        from . import clean
+        from . import backfill, clean
         clean.build_all()
+        backfill.main([])                    # results newer than the ufcstats data, from Wikipedia
     if not (PROCESSED / "elo_params.json").exists():
         from . import elo
         elo.main()

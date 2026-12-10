@@ -26,7 +26,7 @@ Check: the odds file's winner agrees with ours in 7,141 of 7,143 decided bouts (
 | 2023 | 504 | 504 | 416 | 520 |
 | 2024 | 513 | 513 | 383 | 517 |
 | 2025 | 520 | 520 | 506 | 520 |
-| 2026 | 116 | 116 | 115 | 519 |
+| 2026 | 116 | 116 | 115 | 533 |
 
 Unmatched odds rows (15), first 15:
 

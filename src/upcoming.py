@@ -170,13 +170,19 @@ def parse_scheduled(wikitext: str) -> list[dict]:
 
 
 def parse_past(wikitext: str) -> list[dict]:
-    """Rows of the 'Past events' table (completed events): name and date, newest first."""
+    """Rows of the 'Past events' table (completed events): name, page and date, newest first."""
     events = []
     for full in _table_rows(wikitext, 'id="Past events"', 7):     # # | Event | Date | Venue | Location | Att. | Ref.
         date = wiki_date(full[2])
         if date:
-            events.append({"name": plain(full[1]), "date": date})
+            events.append({"name": plain(full[1]), "page": link_target(full[1]), "date": date})
     return sorted(events, key=lambda e: e["date"], reverse=True)
+
+
+def card_division(weight_class: str) -> str:
+    """'Catchweight (165 lbs)' -> 'Catch Weight' (the ufcstats name); others unchanged."""
+    w = re.sub(r"\s*\(.*?\)", "", plain(weight_class)).strip()
+    return "Catch Weight" if w.lower().replace(" ", "").startswith("catchweight") else w
 
 
 UNANNOUNCED = {"", "TBA", "TBD", "TBC", "OPPONENT TBA", "OPPONENT TBD"}
@@ -304,12 +310,27 @@ def slug(name: str) -> str:
     return "new-" + name_key(name).replace(" ", "-")
 
 
+def reordered(ta: list[str], tb: list[str]) -> bool:
+    """The same name with the family name in another place: 'Park Jun-yong' = 'JunYong Park'.
+    One part is shared, and the other parts spell the same thing once the spaces are removed."""
+    for t in set(ta) & set(tb):
+        ra, rb = "".join(x for x in ta if x != t), "".join(x for x in tb if x != t)
+        if len(t) >= 2 and len(ra) >= 3 and ra == rb:
+            return True
+    return False
+
+
 def same_person(a: str, b: str) -> bool:
     """Same surname, and first names equal or one a short form of the other
-    ('Chris Ewert' = 'Christopher Ewert'); suffixes like 'Jr.' are ignored."""
+    ('Chris Ewert' = 'Christopher Ewert'), or the same parts in another order
+    ('Park Jun-yong' = 'JunYong Park'); suffixes like 'Jr.' are ignored."""
     ta = [t for t in name_key(a).split() if t not in SUFFIXES]
     tb = [t for t in name_key(b).split() if t not in SUFFIXES]
-    if len(ta) < 2 or len(tb) < 2 or ta[-1] != tb[-1]:
+    if len(ta) < 2 or len(tb) < 2:
+        return False
+    if reordered(ta, tb):
+        return True
+    if ta[-1] != tb[-1]:
         return False
     fa, fb = ta[0], tb[0]
     return fa == fb or (min(len(fa), len(fb)) >= 3 and (fa.startswith(fb) or fb.startswith(fa)))
@@ -327,17 +348,29 @@ def candidates(card_name: str, names: dict[str, set]) -> list[tuple[float, str, 
     return sorted(out, reverse=True)
 
 
-def match_fighters(bouts: list[dict], event_date: dt.date) -> pd.DataFrame:
+def last_fights(fights: pd.DataFrame) -> pd.Series:
+    """Date of each fighter's most recent bout in the fight table."""
+    return pd.concat([fights[["red_id", "date"]].set_axis(["fighter_id", "date"], axis=1),
+                      fights[["blue_id", "date"]].set_axis(["fighter_id", "date"], axis=1)]).groupby("fighter_id").date.max()
+
+
+def match_fighters(bouts: list[dict], event_date: dt.date, fights: pd.DataFrame | None = None,
+                   fighters: pd.DataFrame | None = None) -> pd.DataFrame:
     """Give every card name a ufcstats fighter_id (or a debut id) and record why.
 
     A candidate must have a similar name (>= MATCH_SIM) or pass same_person(). Among
     candidates we prefer, in order: fighters with a UFC bout in the last ACTIVE_YEARS,
     then ufcstats profiles with no UFC bouts yet (signed debutants), then anyone older;
-    ties go to the higher similarity, then the most recent fight.
+    then a fighter whose last bout was in this bout's weight class (two Bruno Silvas: one
+    flyweight, one middleweight); then the higher similarity, then the most recent fight. The fight and fighter tables
+    default to the processed files (src/backfill.py passes them in, to match past results).
     """
-    fighters = pd.read_parquet(PROCESSED / "fighters.parquet").set_index("fighter_id")
-    fights = pd.read_parquet(PROCESSED / "fights.parquet")
-    cur = pd.read_parquet(PROCESSED / "elo_current.parquet").set_index("fighter_id")
+    fighters = (pd.read_parquet(PROCESSED / "fighters.parquet") if fighters is None else fighters).set_index("fighter_id")
+    fights = pd.read_parquet(PROCESSED / "fights.parquet") if fights is None else fights
+    last = last_fights(fights)
+    last_div = pd.concat([fights[["date", "bout_seq", "red_id", "division"]].set_axis(["date", "bout_seq", "fighter_id", "division"], axis=1),
+                          fights[["date", "bout_seq", "blue_id", "division"]].set_axis(["date", "bout_seq", "fighter_id", "division"], axis=1)]) \
+        .sort_values(["date", "bout_seq"]).groupby("fighter_id").division.last()
     names: dict[str, set] = {}
     for fid, f in fighters.iterrows():
         names[fid] = {name_key(n) for n in (f["name"], f["alt_name"]) if isinstance(n, str) and n}
@@ -352,12 +385,14 @@ def match_fighters(bouts: list[dict], event_date: dt.date) -> pd.DataFrame:
     cutoff = pd.Timestamp(event_date) - pd.DateOffset(years=ACTIVE_YEARS)
 
     def tier(fid):
-        if fid in cur.index:
-            return 0 if cur.loc[fid, "last_fight"] >= cutoff else 2
+        if fid in last.index:
+            return 0 if last[fid] >= cutoff else 2
         return 1                                   # profile only: no UFC bout yet
 
     rows = []
     for bt in bouts:
+        div = card_division(bt.get("weight_class", ""))
+        other_div = lambda fid: int(div in last_div.values and fid in last_div.index and last_div[fid] != div)
         for corner in ("red", "blue"):
             nm = bt[f"{corner}_name"]
             cands = candidates(nm, names)
@@ -366,14 +401,14 @@ def match_fighters(bouts: list[dict], event_date: dt.date) -> pd.DataFrame:
                 fid = slug(nm) if over[nm] == "new" else over[nm]
                 why = "override file"
             elif good:
-                best = min(good, key=lambda c: (tier(c[1]), -round(c[0], 2),
-                                                -(cur.loc[c[1], "last_fight"].value if c[1] in cur.index else 0)))
+                best = min(good, key=lambda c: (tier(c[1]), other_div(c[1]), -round(c[0], 2),
+                                                -(last[c[1]].value if c[1] in last.index else 0)))
                 fid = best[1]
                 n_alt = sum(1 for c in good if c[1] != fid)
                 why = {0: "matched", 1: "matched a ufcstats profile with no UFC bouts yet (debut)",
                        2: f"matched, but last UFC bout was over {ACTIVE_YEARS} years ago - check"}[tier(fid)]
                 if not best[0] >= MATCH_SIM:
-                    why += " (short form of first name)"
+                    why += " (by name rule: short form of the first name, or name parts in another order)"
                 if n_alt:
                     why += f"; {n_alt} other similar name(s) passed over"
             else:
@@ -384,7 +419,7 @@ def match_fighters(bouts: list[dict], event_date: dt.date) -> pd.DataFrame:
             rows.append({"bout": len(rows) // 2, "corner": corner, "card_name": nm, "fighter_id": fid, "decision": why,
                          "ufcstats_name": fighters.loc[fid, "name"] if known else None,
                          "similarity": None if sim is None else round(sim, 3),
-                         "last_fight": cur.loc[fid, "last_fight"].date() if fid in cur.index else None,
+                         "last_fight": last[fid].date() if fid in last.index else None,
                          "closest_other": f"{fighters.loc[other[1], 'name'] if other[1] in fighters.index else other[1]} "
                                           f"({other[0]:.2f})" if other else ""})
             bt[f"{corner}_id"] = fid
@@ -439,8 +474,10 @@ def write_report(card: dict) -> None:
          f"{sum(1 for b in card['bouts'] if b['odds_red'] is not None)} of {len(card['bouts'])} bouts have prices. "
          "Analysis only, not betting advice.", "",
          f"Rule: a card name matches a ufcstats fighter if the names are at least {MATCH_SIM} similar, or the surname is "
-         "the same and one first name is a short form of the other (Chris / Christopher; 'Jr.' ignored). Preferred: "
-         f"fighters with a UFC bout in the last {ACTIVE_YEARS} years, then ufcstats profiles with no UFC bouts yet. "
+         "the same and one first name is a short form of the other (Chris / Christopher; 'Jr.' ignored), or the same "
+         "name parts come in another order (Park Jun-yong / JunYong Park). Preferred: "
+         f"fighters with a UFC bout in the last {ACTIVE_YEARS} years, then ufcstats profiles with no UFC bouts yet, "
+         "then a fighter whose last bout was in the same weight class. "
          "No match at all means a UFC debut with no profile. "
          "Fix any row with `data/reference/upcoming_overrides.csv` (columns: name, fighter_id - or 'new').", "",
          "| Bout | Corner | Card name | Decision | ufcstats id | ufcstats name | Similarity | Last UFC bout | Next-closest name |",

@@ -72,6 +72,7 @@ jobs:
       - name: Rebuild tables, Elo ratings and features
         run: |
           python -m src.clean
+          python -m src.backfill        # results newer than the ufcstats data, from Wikipedia
           python -m src.elo
           python -m src.features
           python -m src.odds
@@ -83,7 +84,7 @@ jobs:
       - name: Re-run the honest test (track record)
         run: python -m src.evaluate
 
-      - name: Score the next card (Wikipedia card + BestFightOdds prices)
+      - name: Score the next card and grade past predictions (live record)
         run: python -m src.export --refresh
 
       - name: Run the tests (nothing is published if any fail)
@@ -96,9 +97,12 @@ jobs:
           d = json.load(open("web/data/predictions.json", encoding="utf-8"))
           s = d["data_status"]
           print(f"**{d['event']['name']}** ({d['event']['date']}): {len(d['bouts'])} bouts scored.")
-          print(f"Fight data through {s['results_through']}; "
-                f"{len(s['missing_events'])} completed event(s) missing: "
+          print(f"Detailed stats through {s['stats_through']}; results through {s['results_through']}"
+                + (" (backup from Wikipedia: " + ", ".join(e["name"] for e in s["backup_events"]) + ")" if s["backup_events"] else "")
+                + f"; {len(s['missing_events'])} completed event(s) missing: "
                 + (", ".join(e["name"] for e in s["missing_events"]) or "none") + ".")
+          L = d["live_record"]
+          print(f"Live record: {L['correct']} of {L['graded']} picks right" + (f" ({100 * L['accuracy']:.1f}%)." if L["graded"] else "."))
           print("Odds: " + (f"fetched {d['sources']['odds_fetched_at']}" if d["sources"]["odds_fetched_at"]
                             else f"unavailable ({d['sources'].get('odds_error')})") + ".")
           EOF
