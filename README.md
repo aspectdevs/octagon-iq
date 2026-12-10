@@ -252,9 +252,12 @@ once a month), two Wikipedia pages and one BestFightOdds page. If BestFightOdds 
 request, the card is still scored and the page shows "odds unavailable this update". Each run's
 summary (event, missing events, odds) is on its page in the Actions tab.
 
-Rehearsed before going live: a clean copy holding only the committed files ran the weekly steps
-in 45 seconds and produced exactly the same predictions as this machine; the monthly retrain path
-(about 35 seconds more) reproduced the same model.
+Before going live, a clean copy holding only the committed files ran the weekly steps in 45 seconds
+and produced exactly the same predictions as the development machine; the monthly retrain path
+(about 35 seconds more) reproduced the same model. The first run on GitHub (10 December 2026,
+started by hand with retraining) passed every step in about 3 minutes and published in 9 seconds.
+It gave the same chances for every bout, and its test metrics matched to 13 decimal places (only
+the charts' pixels differ, because Linux draws fonts differently).
 
 GitHub pauses scheduled workflows in a repository with no activity for 60 days and emails the owner;
 the weekly commits should count as activity, and if it is ever paused, one click on the Actions tab
