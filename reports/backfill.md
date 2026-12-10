@@ -47,13 +47,13 @@ Source: https://en.wikipedia.org/wiki/UFC_Fight_Night%3A_Adesanya_vs._Kopylov
 | Hecher Sosa | matched | ec3bd30378d63dd1 | Hecher Sosa | 1.0 |
 | Elves Brener | matched | 48a9a128784d53d1 | Elves Brener | 1.0 |
 | Mateusz Rębecki | matched | 849c5d9979df5357 | Mateusz Rebecki | 1.0 |
-| Matthieu Letho Duclos | matched (short form of first name) | ec322adbabbfa6e7 | Matthieu Duclos | 0.833 |
+| Matthieu Letho Duclos | matched (by name rule: short form of the first name, or name parts in another order) | ec322adbabbfa6e7 | Matthieu Duclos | 0.833 |
 | Modestino Rodrigues | matched a ufcstats profile with no UFC bouts yet (debut) | 48e43b65f7838878 | Modestino Rodrigues | 1.0 |
 | Jafel Filho | matched | 65adf3856c4d9256 | Jafel Filho | 1.0 |
-| Bruno Gustavo da Silva | matched (short form of first name); 1 other similar name(s) passed over | 294aa73dbf37d281 | Bruno Silva | 0.667 |
+| Bruno Gustavo da Silva | matched (by name rule: short form of the first name, or name parts in another order); 1 other similar name(s) passed over | 294aa73dbf37d281 | Bruno Silva | 0.667 |
 | Pavel Andrusca | matched | 93f9c19ae41d2a97 | Pavel Andrusca | 1.0 |
 | Mehemmedeli Osmanli | matched | 2bbdbc925f4323ac | Mahammadali Osmanli | 1.0 |
-| Park Jun-yong | matched (short form of first name) | 285ae0b4a68221f4 | JunYong Park | 0.64 |
+| Park Jun-yong | matched (by name rule: short form of the first name, or name parts in another order) | 285ae0b4a68221f4 | JunYong Park | 0.64 |
 | Marco Tulio | matched | 9384e71bca6c409d | Marco Tulio | 1.0 |
 | Anvarbek Daniyalbekov | matched a ufcstats profile with no UFC bouts yet (debut) | 859e0dafd04fe1ca | Anvarbek Daniyalbekov | 1.0 |
 | Robert Bryczek | matched | f96856f9d69fd7e4 | Robert Bryczek | 1.0 |
