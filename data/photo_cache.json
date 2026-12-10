@@ -4170,6 +4170,16 @@
 "Takenori Sato (fighter)"
 ]
 },
+"279093302a6f44b3": {
+"checked": "2026-12-10",
+"lead": "Yukinakai-gordeau.jpg",
+"page": "Gerard Gordeau",
+"qid": "Q5550016",
+"tried": [
+"Gerard Gordeau",
+"Gerard Gordeau (fighter)"
+]
+},
 "279566840aa55bf2": {
 "checked": "2026-12-10",
 "lead": "Pavlovich_vs_Volkov_face2face.png",
@@ -16303,6 +16313,16 @@
 "Onassis Parungao (fighter)"
 ]
 },
+"96eff1a628adcc7f": {
+"checked": "2026-12-10",
+"lead": null,
+"page": null,
+"qid": null,
+"tried": [
+"Teila Tuli",
+"Teila Tuli (fighter)"
+]
+},
 "970beed85bc46b63": {
 "checked": "2026-12-10",
 "lead": null,
@@ -17819,6 +17839,16 @@
 "tried": [
 "Isaac Dulgarian",
 "Isaac Dulgarian (fighter)"
+]
+},
+"a5c53b3ddb31cc7d": {
+"checked": "2026-12-10",
+"lead": null,
+"page": "Art Jimmerson",
+"qid": "Q4796909",
+"tried": [
+"Art Jimmerson",
+"Art Jimmerson (fighter)"
 ]
 },
 "a66395395b5f1394": {
@@ -30211,13 +30241,14 @@
 "Ed_Herman_2022_(cropped).jpg": {
 "artist": "Spc. Ellison Schuman",
 "checked": "2026-12-10",
-"fx": 55,
-"fy": 11,
+"fx": 46,
+"fy": 17,
 "h": 486,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
 "sharp": 366.4,
+"v": 2,
 "w": 365
 },
 "Eddie_Alvarez.jpg": {
@@ -30537,13 +30568,14 @@
 "Fiziev_2023.png": {
 "artist": "SPORTS UZ",
 "checked": "2026-12-10",
-"fx": 48,
-"fy": 20,
+"fx": 46,
+"fy": 25,
 "h": 502,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
 "sharp": 34.5,
+"v": 2,
 "w": 386
 },
 "Flickr_-_Official_U.S._Navy_Imagery_-_Ultimate_Fighting_Championship_(UFC)_fighter_Keith_Jardine_demonstrates_grappling_moves_during_an_exhibition_in_the_hangar_bay..jpg": {
@@ -36811,6 +36843,15 @@
 "sharp": 4361.1,
 "w": 3017
 },
+"Taylor_Wiley_(6142489357)_(cropped).jpg": {
+"artist": "Michele Meyer from Honolulu, Hawaii, USA",
+"checked": "2026-12-10",
+"h": 350,
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"mime": "image/jpeg",
+"w": 350
+},
 "Team_Impact_comes_to_Okinawa_DVIDS378412.jpg": {
 "artist": "Cpl. Anthony Ward Jr",
 "checked": "2026-12-10",
@@ -38152,6 +38193,15 @@
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
 "mime": "image/jpeg",
 "w": 178
+},
+"Yukinakai-gordeau.jpg": {
+"artist": "北大柔道部",
+"checked": "2026-12-10",
+"h": 288,
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"mime": "image/jpeg",
+"w": 236
 },
 "Zabit_Magomedsharipov_at_UFC_Fight_Night_136.jpg": {
 "artist": "MMAnytt",

@@ -1,17 +1,11 @@
 {
- "generated_at": "2026-12-10T07:40:42Z",
+ "generated_at": "2026-12-10T20:28:53Z",
  "disclaimer": "Analysis only, not betting advice.",
  "data_through": "2026-12-05",
  "data_status": {
   "results_through": "2026-12-05",
-  "stats_through": "2026-11-21",
-  "backup_events": [
-   {
-    "name": "UFC Fight Night: Adesanya vs. Kopylov",
-    "date": "2026-12-05",
-    "bouts": 14
-   }
-  ],
+  "stats_through": "2026-12-05",
+  "backup_events": [],
   "checked_on": "2026-12-10",
   "missing_events": [],
   "rule": "Missing: completed UFC events listed on Wikipedia, more than 2 days old, that are later than the last event with results. Their results, ratings and stats are not in the model's inputs yet. Backup: events after the last ufcstats event whose results (winner, method, round) were read from Wikipedia; they count for ratings and records, not for striking or grappling rates."
@@ -23,8 +17,8 @@
   "description": "Logistic regression on red-minus-blue differences of 60 pre-fight features, no intercept, then divided by a temperature fitted on 2023 bouts.",
   "temperature": 1.0164,
   "test_log_loss": 0.6389,
-  "test_accuracy": 0.6401,
-  "test_bouts": 1553,
+  "test_accuracy": 0.6398,
+  "test_bouts": 1552,
   "test_period": [
    "2024-01-13",
    "2026-12-05"
@@ -33,7 +27,7 @@
   "preregistered": {
    "name": "7-feature logistic + calibration",
    "test_log_loss": 0.6471,
-   "test_accuracy": 0.6201
+   "test_accuracy": 0.6198
   },
   "market_same_bouts": {
    "n": 996,
@@ -496,7 +490,7 @@
      "Age"
     ],
     "n_features": 1,
-    "avg_push_test": 0.2431
+    "avg_push_test": 0.2429
    },
    {
     "group": "UFC debut",
@@ -505,7 +499,7 @@
      "UFC debut"
     ],
     "n_features": 1,
-    "avg_push_test": 0.0501
+    "avg_push_test": 0.0499
    },
    {
     "group": "Strength of past opponents",
@@ -552,7 +546,7 @@
      "Sig. strikes landed / min"
     ],
     "n_features": 4,
-    "avg_push_test": 0.0944
+    "avg_push_test": 0.0945
    },
    {
     "group": "Striking accuracy",
@@ -571,7 +565,7 @@
      "Sig. strikes absorbed / min"
     ],
     "n_features": 8,
-    "avg_push_test": 0.1537
+    "avg_push_test": 0.1538
    },
    {
     "group": "Finishing power",
@@ -602,7 +596,7 @@
      "Takedown accuracy"
     ],
     "n_features": 8,
-    "avg_push_test": 0.0575
+    "avg_push_test": 0.0576
    },
    {
     "group": "Takedown defense",
@@ -611,7 +605,7 @@
      "Takedown defense"
     ],
     "n_features": 4,
-    "avg_push_test": 0.0409
+    "avg_push_test": 0.041
    },
    {
     "group": "Control and submissions",
@@ -670,18 +664,18 @@
     "wrestling": 81,
     "grappling": 98,
     "defense": 12,
-    "cardio": 36
+    "cardio": 37
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
     "slpm": 3.2816,
     "str_acc": 0.5495,
     "kd15": 0.4061,
     "ko_rate": 0.1105,
-    "td15": 2.2514,
+    "td15": 2.2515,
     "td_acc": 0.3969,
     "ctrl_share": 0.3389,
     "sub15": 2.4942,
@@ -730,20 +724,20 @@
     "power": 87,
     "wrestling": 46,
     "grappling": 55,
-    "defense": 41,
+    "defense": 42,
     "cardio": 24
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
-    "slpm": 3.9769,
+    "slpm": 3.9768,
     "str_acc": 0.4697,
     "kd15": 0.7259,
     "ko_rate": 0.3818,
-    "td15": 0.9688,
-    "td_acc": 0.4431,
+    "td15": 0.9691,
+    "td_acc": 0.4432,
     "ctrl_share": 0.1197,
     "sub15": 0.9709,
     "str_def": 0.4802,
@@ -912,7 +906,7 @@
     "striking": 50,
     "power": 60,
     "wrestling": 58,
-    "grappling": 44,
+    "grappling": 45,
     "defense": 86,
     "cardio": 43
    },
@@ -921,17 +915,17 @@
     "fighters": 68
    },
    "skills_inputs": {
-    "slpm": 3.8596,
+    "slpm": 3.8595,
     "str_acc": 0.4407,
     "kd15": 0.1756,
     "ko_rate": 0.1421,
     "td15": 1.4055,
     "td_acc": 0.4108,
     "ctrl_share": 0.1813,
-    "sub15": 0.3912,
+    "sub15": 0.3914,
     "str_def": 0.5975,
-    "td_def": 0.6725,
-    "late_vs_r1": 1.2255,
+    "td_def": 0.6724,
+    "late_vs_r1": 1.2256,
     "dec_win_rate": 0.5047
    },
    "tape": {
@@ -982,17 +976,17 @@
     "fighters": 68
    },
    "skills_inputs": {
-    "slpm": 4.5456,
+    "slpm": 4.5454,
     "str_acc": 0.4935,
     "kd15": 0.2989,
     "ko_rate": 0.1839,
     "td15": 0.5336,
     "td_acc": 0.17,
     "ctrl_share": 0.0687,
-    "sub15": 0.4593,
+    "sub15": 0.4596,
     "str_def": 0.5547,
     "td_def": 0.668,
-    "late_vs_r1": 1.5579,
+    "late_vs_r1": 1.558,
     "dec_win_rate": 0.5056
    },
    "tape": {
@@ -1032,22 +1026,22 @@
    ],
    "skills": {
     "striking": 98,
-    "power": 50,
+    "power": 51,
     "wrestling": 57,
     "grappling": 31,
-    "defense": 86,
-    "cardio": 75
+    "defense": 87,
+    "cardio": 76
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
     "slpm": 6.4866,
     "str_acc": 0.534,
-    "kd15": 0.3248,
+    "kd15": 0.3249,
     "ko_rate": 0.1576,
-    "td15": 1.2537,
+    "td15": 1.2538,
     "td_acc": 0.4441,
     "ctrl_share": 0.1443,
     "sub15": 0.2879,
@@ -1093,22 +1087,22 @@
    ],
    "skills": {
     "striking": 91,
-    "power": 35,
+    "power": 34,
     "wrestling": 68,
-    "grappling": 39,
-    "defense": 61,
+    "grappling": 40,
+    "defense": 60,
     "cardio": 87
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
     "slpm": 5.188,
     "str_acc": 0.53,
     "kd15": 0.1643,
     "ko_rate": 0.16,
-    "td15": 2.0278,
+    "td15": 2.0279,
     "td_acc": 0.3464,
     "ctrl_share": 0.3393,
     "sub15": 0.0379,
@@ -1153,29 +1147,29 @@
     1623
    ],
    "skills": {
-    "striking": 84,
+    "striking": 86,
     "power": 99,
-    "wrestling": 35,
-    "grappling": 54,
-    "defense": 53,
+    "wrestling": 33,
+    "grappling": 52,
+    "defense": 54,
     "cardio": 63
    },
    "skills_pool": {
     "division": "Light Heavyweight",
-    "fighters": 65
+    "fighters": 66
    },
    "skills_inputs": {
-    "slpm": 4.4073,
-    "str_acc": 0.5697,
-    "kd15": 2.878,
-    "ko_rate": 0.8153,
-    "td15": 0.7078,
-    "td_acc": 0.2621,
-    "ctrl_share": 0.1462,
-    "sub15": 0.2353,
-    "str_def": 0.4645,
-    "td_def": 0.79,
-    "late_vs_r1": 1.0675,
+    "slpm": 4.4013,
+    "str_acc": 0.5692,
+    "kd15": 2.8752,
+    "ko_rate": 0.8152,
+    "td15": 0.7136,
+    "td_acc": 0.2635,
+    "ctrl_share": 0.1464,
+    "sub15": 0.235,
+    "str_def": 0.4651,
+    "td_def": 0.7894,
+    "late_vs_r1": 1.0701,
     "dec_win_rate": 0.5316
    },
    "tape": {
@@ -1245,11 +1239,11 @@
     1579
    ],
    "skills": {
-    "striking": 51,
-    "power": 51,
-    "wrestling": 84,
+    "striking": 53,
+    "power": 50,
+    "wrestling": 83,
     "grappling": 57,
-    "defense": 84,
+    "defense": 83,
     "cardio": 11
    },
    "skills_pool": {
@@ -1257,17 +1251,17 @@
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 4.6186,
-    "str_acc": 0.4322,
-    "kd15": 0.2314,
+    "slpm": 4.6185,
+    "str_acc": 0.4321,
+    "kd15": 0.2313,
     "ko_rate": 0.106,
-    "td15": 2.7267,
+    "td15": 2.7277,
     "td_acc": 0.4634,
     "ctrl_share": 0.2046,
-    "sub15": 0.3406,
+    "sub15": 0.3404,
     "str_def": 0.5865,
-    "td_def": 0.7418,
-    "late_vs_r1": 0.8108,
+    "td_def": 0.7417,
+    "late_vs_r1": 0.8107,
     "dec_win_rate": 0.5041
    },
    "tape": {
@@ -1308,8 +1302,8 @@
    "skills": {
     "striking": 97,
     "power": 85,
-    "wrestling": 67,
-    "grappling": 14,
+    "wrestling": 65,
+    "grappling": 15,
     "defense": 98,
     "cardio": 95
    },
@@ -1318,17 +1312,17 @@
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 6.2419,
-    "str_acc": 0.5303,
-    "kd15": 0.4863,
+    "slpm": 6.2414,
+    "str_acc": 0.5302,
+    "kd15": 0.4861,
     "ko_rate": 0.3886,
-    "td15": 1.6991,
-    "td_acc": 0.481,
-    "ctrl_share": 0.1087,
-    "sub15": 0.1665,
+    "td15": 1.7029,
+    "td_acc": 0.4805,
+    "ctrl_share": 0.1088,
+    "sub15": 0.166,
     "str_def": 0.6118,
-    "td_def": 0.9039,
-    "late_vs_r1": 1.6777,
+    "td_def": 0.9034,
+    "late_vs_r1": 1.6766,
     "dec_win_rate": 0.7682
    },
    "tape": {
@@ -1376,19 +1370,19 @@
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
-    "slpm": 4.3084,
+    "slpm": 4.3083,
     "str_acc": 0.4746,
     "kd15": 0.1584,
     "ko_rate": 0.1466,
-    "td15": 2.6756,
+    "td15": 2.6758,
     "td_acc": 0.3448,
-    "ctrl_share": 0.3386,
+    "ctrl_share": 0.3387,
     "sub15": 1.8818,
-    "str_def": 0.4311,
-    "td_def": 0.5268,
+    "str_def": 0.431,
+    "td_def": 0.5267,
     "late_vs_r1": 0.8278,
     "dec_win_rate": 0.5092
    },
@@ -1428,8 +1422,8 @@
     1676
    ],
    "skills": {
-    "striking": 96,
-    "power": 65,
+    "striking": 97,
+    "power": 66,
     "wrestling": 38,
     "grappling": 53,
     "defense": 76,
@@ -1437,20 +1431,20 @@
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 128
+    "fighters": 129
    },
    "skills_inputs": {
-    "slpm": 6.226,
+    "slpm": 6.2259,
     "str_acc": 0.533,
     "kd15": 0.251,
     "ko_rate": 0.3142,
-    "td15": 1.1769,
-    "td_acc": 0.3074,
+    "td15": 1.1773,
+    "td_acc": 0.3075,
     "ctrl_share": 0.1715,
     "sub15": 0.4596,
     "str_def": 0.5193,
-    "td_def": 0.7851,
-    "late_vs_r1": 1.6708,
+    "td_def": 0.785,
+    "late_vs_r1": 1.6709,
     "dec_win_rate": 0.773
    },
    "tape": {
@@ -1493,25 +1487,25 @@
     "power": 78,
     "wrestling": 8,
     "grappling": 3,
-    "defense": 85,
-    "cardio": 75
+    "defense": 84,
+    "cardio": 76
    },
    "skills_pool": {
     "division": "Bantamweight",
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 4.3829,
-    "str_acc": 0.5673,
-    "kd15": 0.4367,
+    "slpm": 4.3828,
+    "str_acc": 0.5672,
+    "kd15": 0.4366,
     "ko_rate": 0.1979,
-    "td15": 0.3937,
+    "td15": 0.3944,
     "td_acc": 0.3212,
-    "ctrl_share": 0.0542,
-    "sub15": 0.1006,
+    "ctrl_share": 0.0543,
+    "sub15": 0.1005,
     "str_def": 0.6276,
-    "td_def": 0.6779,
-    "late_vs_r1": 1.2363,
+    "td_def": 0.6778,
+    "late_vs_r1": 1.2361,
     "dec_win_rate": 0.6851
    },
    "tape": {
@@ -1552,7 +1546,7 @@
    "skills": {
     "striking": 98,
     "power": 91,
-    "wrestling": 71,
+    "wrestling": 69,
     "grappling": 53,
     "defense": 86,
     "cardio": 90
@@ -1562,17 +1556,17 @@
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 6.9519,
-    "str_acc": 0.5372,
-    "kd15": 0.5458,
+    "slpm": 6.9514,
+    "str_acc": 0.5371,
+    "kd15": 0.5456,
     "ko_rate": 0.3886,
-    "td15": 2.3104,
-    "td_acc": 0.3862,
-    "ctrl_share": 0.2654,
-    "sub15": 0.1868,
+    "td15": 2.3147,
+    "td_acc": 0.3861,
+    "ctrl_share": 0.2655,
+    "sub15": 0.1863,
     "str_def": 0.5802,
-    "td_def": 0.8074,
-    "late_vs_r1": 1.3921,
+    "td_def": 0.8072,
+    "late_vs_r1": 1.3915,
     "dec_win_rate": 0.7682
    },
    "tape": {
@@ -1642,29 +1636,29 @@
     1434
    ],
    "skills": {
-    "striking": 52,
-    "power": 62,
+    "striking": 53,
+    "power": 64,
     "wrestling": 13,
     "grappling": 4,
-    "defense": 68,
-    "cardio": 9
+    "defense": 69,
+    "cardio": 10
    },
    "skills_pool": {
     "division": "Light Heavyweight",
-    "fighters": 65
+    "fighters": 66
    },
    "skills_inputs": {
-    "slpm": 3.6078,
-    "str_acc": 0.5142,
-    "kd15": 0.5246,
+    "slpm": 3.6058,
+    "str_acc": 0.5141,
+    "kd15": 0.5236,
     "ko_rate": 0.3261,
-    "td15": 0.232,
-    "td_acc": 0.3433,
-    "ctrl_share": 0.0465,
-    "sub15": 0.0771,
-    "str_def": 0.5194,
-    "td_def": 0.7222,
-    "late_vs_r1": 0.8393,
+    "td15": 0.2339,
+    "td_acc": 0.3449,
+    "ctrl_share": 0.0466,
+    "sub15": 0.077,
+    "str_def": 0.5196,
+    "td_def": 0.722,
+    "late_vs_r1": 0.8406,
     "dec_win_rate": 0.2658
    },
    "tape": {
@@ -1837,17 +1831,17 @@
     "fighters": 124
    },
    "skills_inputs": {
-    "slpm": 3.9261,
-    "str_acc": 0.4788,
-    "kd15": 0.988,
+    "slpm": 3.9265,
+    "str_acc": 0.4789,
+    "kd15": 0.9876,
     "ko_rate": 0.3639,
-    "td15": 0.4381,
-    "td_acc": 0.2179,
-    "ctrl_share": 0.089,
-    "sub15": 0.1326,
-    "str_def": 0.5145,
-    "td_def": 0.4847,
-    "late_vs_r1": 1.3955,
+    "td15": 0.4386,
+    "td_acc": 0.2181,
+    "ctrl_share": 0.0889,
+    "sub15": 0.1322,
+    "str_def": 0.5144,
+    "td_def": 0.4846,
+    "late_vs_r1": 1.3954,
     "dec_win_rate": 0.2983
    },
    "tape": {
@@ -1887,7 +1881,7 @@
    ],
    "skills": {
     "striking": 56,
-    "power": 80,
+    "power": 79,
     "wrestling": 25,
     "grappling": 12,
     "defense": 92,
@@ -1898,17 +1892,17 @@
     "fighters": 124
    },
    "skills_inputs": {
-    "slpm": 3.7874,
-    "str_acc": 0.4794,
-    "kd15": 0.571,
+    "slpm": 3.788,
+    "str_acc": 0.4795,
+    "kd15": 0.5705,
     "ko_rate": 0.2958,
-    "td15": 0.619,
-    "td_acc": 0.3862,
-    "ctrl_share": 0.0781,
-    "sub15": 0.1873,
-    "str_def": 0.6018,
-    "td_def": 0.7325,
-    "late_vs_r1": 1.0438,
+    "td15": 0.6197,
+    "td_acc": 0.3864,
+    "ctrl_share": 0.078,
+    "sub15": 0.1868,
+    "str_def": 0.6017,
+    "td_def": 0.7323,
+    "late_vs_r1": 1.0437,
     "dec_win_rate": 0.2983
    },
    "tape": {
@@ -2112,17 +2106,17 @@
     "fighters": 68
    },
    "skills_inputs": {
-    "slpm": 3.9795,
-    "str_acc": 0.4754,
-    "kd15": 0.2279,
+    "slpm": 3.9778,
+    "str_acc": 0.4753,
+    "kd15": 0.2276,
     "ko_rate": 0.0634,
-    "td15": 1.1688,
-    "td_acc": 0.3806,
+    "td15": 1.1692,
+    "td_acc": 0.3808,
     "ctrl_share": 0.1347,
-    "sub15": 0.4486,
+    "sub15": 0.4517,
     "str_def": 0.5687,
-    "td_def": 0.5209,
-    "late_vs_r1": 1.1787,
+    "td_def": 0.5208,
+    "late_vs_r1": 1.1794,
     "dec_win_rate": 0.5617
    },
    "tape": {
@@ -2294,10 +2288,10 @@
    },
    "odds": {
     "red": 150,
-    "blue": -186,
+    "blue": -180,
     "books": 7,
-    "p_red_no_vig": 0.3808,
-    "margin": 0.0503
+    "p_red_no_vig": 0.3836,
+    "margin": 0.0429
    },
    "contributions": [
     {
@@ -2428,11 +2422,11 @@
     "blue_ko": 0.0753
    },
    "odds": {
-    "red": -235,
+    "red": -240,
     "blue": 190,
     "books": 7,
-    "p_red_no_vig": 0.6704,
-    "margin": 0.0463
+    "p_red_no_vig": 0.6718,
+    "margin": 0.0507
    },
    "contributions": [
     {
@@ -2698,11 +2692,11 @@
     "blue_ko": 0.0802
    },
    "odds": {
-    "red": -1000,
-    "blue": 600,
+    "red": -1200,
+    "blue": 750,
     "books": 7,
-    "p_red_no_vig": 0.8642,
-    "margin": 0.0519
+    "p_red_no_vig": 0.887,
+    "margin": 0.0407
    },
    "contributions": [
     {
@@ -3508,11 +3502,11 @@
     "blue_ko": 0.2982
    },
    "odds": {
-    "red": -157,
+    "red": -162,
     "blue": 130,
     "books": 7,
-    "p_red_no_vig": 0.5842,
-    "margin": 0.0457
+    "p_red_no_vig": 0.5871,
+    "margin": 0.0531
    },
    "contributions": [
     {
@@ -3643,11 +3637,11 @@
     "blue_ko": 0.2685
    },
    "odds": {
-    "red": 205,
+    "red": 210,
     "blue": -265,
     "books": 7,
-    "p_red_no_vig": 0.3111,
-    "margin": 0.0539
+    "p_red_no_vig": 0.3076,
+    "margin": 0.0486
    },
    "contributions": [
     {
@@ -3778,11 +3772,11 @@
     "blue_ko": 0.1699
    },
    "odds": {
-    "red": -220,
+    "red": -219,
     "blue": 175,
     "books": 7,
-    "p_red_no_vig": 0.6541,
-    "margin": 0.0511
+    "p_red_no_vig": 0.6537,
+    "margin": 0.0502
    },
    "contributions": [
     {
@@ -4390,7 +4384,7 @@
        1775,
        1752,
        1715,
-       1729
+       1730
       ],
       "record": "11-4-0",
       "last_fight": "2025-04-12"
@@ -5747,28 +5741,28 @@
    "2026-12-05"
   ],
   "dashboard": {
-   "n": 1553,
-   "log_loss": 0.6389023693999465,
-   "brier": 0.22397724486183154,
-   "accuracy": 0.6400515132002575,
-   "ll_lo": 0.6265759824343908,
-   "ll_hi": 0.6510549042570665
+   "n": 1552,
+   "log_loss": 0.6389027867146441,
+   "brier": 0.22397814023888168,
+   "accuracy": 0.6398195876288659,
+   "ll_lo": 0.6265404703867856,
+   "ll_hi": 0.6515101578416999
   },
   "preregistered": {
-   "n": 1553,
-   "log_loss": 0.6471277103866268,
-   "brier": 0.22779281193656412,
-   "accuracy": 0.6200901481004507,
-   "ll_lo": 0.6349571472247881,
-   "ll_hi": 0.6587461977781652
+   "n": 1552,
+   "log_loss": 0.6471379435633989,
+   "brier": 0.22779841616348873,
+   "accuracy": 0.6198453608247423,
+   "ll_lo": 0.6358230785719746,
+   "ll_hi": 0.6580684573564745
   },
   "elo_formula": {
-   "n": 1553,
-   "log_loss": 0.6783862013279957,
-   "brier": 0.2427706781141467,
-   "accuracy": 0.5556986477784932,
-   "ll_lo": 0.6683916018111156,
-   "ll_hi": 0.688625426288497
+   "n": 1552,
+   "log_loss": 0.6784701366316617,
+   "brier": 0.24281237646335768,
+   "accuracy": 0.5554123711340206,
+   "ll_lo": 0.6684659149620982,
+   "ll_hi": 0.6887578267768737
   },
   "with_odds": {
    "market": {
@@ -5776,24 +5770,24 @@
     "log_loss": 0.5815651277667395,
     "brier": 0.1986054939275768,
     "accuracy": 0.697289156626506,
-    "ll_lo": 0.5599074303266703,
-    "ll_hi": 0.6045067824802478
+    "ll_lo": 0.560023895872158,
+    "ll_hi": 0.604320608351941
    },
    "dashboard": {
     "n": 996,
-    "log_loss": 0.6317040188326775,
-    "brier": 0.22076683778597161,
+    "log_loss": 0.6317040965359645,
+    "brier": 0.2207668683151369,
     "accuracy": 0.6495983935742972,
-    "ll_lo": 0.6163438673444739,
-    "ll_hi": 0.6472038792819884
+    "ll_lo": 0.6169919295076917,
+    "ll_hi": 0.6477769847705915
    },
    "preregistered": {
     "n": 996,
-    "log_loss": 0.6402521904637869,
-    "brier": 0.22457098652989677,
+    "log_loss": 0.6402522691723147,
+    "brier": 0.22457102056523554,
     "accuracy": 0.6295180722891566,
-    "ll_lo": 0.6260228587554569,
-    "ll_hi": 0.6548379669018644
+    "ll_lo": 0.6258640222694094,
+    "ll_hi": 0.6542520897541152
    }
   },
   "market": {
@@ -5803,14 +5797,14 @@
     "2026-03-28"
    ],
    "dash_vs_market": {
-    "diff": 0.050138891065938024,
-    "lo": 0.032365630897107284,
-    "hi": 0.06775971587530194
+    "diff": 0.05013896876922499,
+    "lo": 0.03281418425621951,
+    "hi": 0.06740047461433064
    },
    "prereg_vs_market": {
-    "diff": 0.05868706269704732,
-    "lo": 0.040420850223437346,
-    "hi": 0.07664208994616058
+    "diff": 0.0586871414055753,
+    "lo": 0.04024314176347116,
+    "hi": 0.0765553604525732
    },
    "same_pick": 0.7700803212851406,
    "overround_median": 0.0416285917352015
@@ -5819,89 +5813,89 @@
    {
     "year": 2024,
     "n": 513,
-    "dash": 0.6382791289820048,
-    "prereg": 0.6495270000499203,
-    "elo": 0.6761139898534413,
-    "refit": 0.6375815045131269,
+    "dash": 0.6382792133262865,
+    "prereg": 0.6495270988461719,
+    "elo": 0.6761142055287126,
+    "refit": 0.6375651803990852,
     "acc": 0.6296296296296297,
     "n_odds": 383,
     "market": 0.5890858947514519,
-    "dash_on_odds": 0.63606885303806
+    "dash_on_odds": 0.6360689997666128
    },
    {
     "year": 2025,
     "n": 513,
-    "dash": 0.6341552242324188,
-    "prereg": 0.6411560735180709,
-    "elo": 0.6748606266668756,
-    "refit": 0.6312146078444356,
+    "dash": 0.6341551821396337,
+    "prereg": 0.641156067589164,
+    "elo": 0.6748606427411026,
+    "refit": 0.6312161311571961,
     "acc": 0.6647173489278753,
     "n_odds": 499,
     "market": 0.5894842140034845,
-    "dash_on_odds": 0.631974793019296
+    "dash_on_odds": 0.6319747787784309
    },
    {
     "year": 2026,
-    "n": 527,
-    "dash": 0.6441300881956693,
-    "prereg": 0.6506051565276127,
-    "elo": 0.6840299665796106,
-    "refit": 0.6394755612487516,
-    "acc": 0.6261859582542695,
+    "n": 526,
+    "dash": 0.64414121693367,
+    "prereg": 0.6506418707776954,
+    "elo": 0.6842881271671556,
+    "refit": 0.6394375750477413,
+    "acc": 0.6254752851711026,
     "n_odds": 114,
     "market": 0.5216346208607692,
-    "dash_on_odds": 0.6158544765538698
+    "dash_on_odds": 0.6158547248137796
    }
   ],
   "calibration": {
    "dashboard": [
     {
-     "pred": 0.306213301752125,
-     "actual": 0.2948717948717949,
+     "pred": 0.30622126623145984,
+     "actual": 0.28846153846153844,
      "n": 156
     },
     {
-     "pred": 0.3877101865661344,
+     "pred": 0.38788117368512426,
      "actual": 0.3225806451612903,
      "n": 155
     },
     {
-     "pred": 0.43298273158720724,
+     "pred": 0.4329828465009995,
      "actual": 0.45806451612903226,
      "n": 155
     },
     {
-     "pred": 0.47274799315904775,
-     "actual": 0.45161290322580644,
+     "pred": 0.47281370966369174,
+     "actual": 0.44516129032258067,
      "n": 155
     },
     {
-     "pred": 0.5092747606267162,
-     "actual": 0.5705128205128205,
-     "n": 156
+     "pred": 0.5093446764651951,
+     "actual": 0.5612903225806452,
+     "n": 155
     },
     {
-     "pred": 0.543231329378318,
+     "pred": 0.5432313348243345,
      "actual": 0.6,
      "n": 155
     },
     {
-     "pred": 0.5762680379005948,
+     "pred": 0.5762681420774998,
      "actual": 0.6387096774193548,
      "n": 155
     },
     {
-     "pred": 0.6113039168485189,
-     "actual": 0.6516129032258065,
+     "pred": 0.6114459061695501,
+     "actual": 0.6451612903225806,
      "n": 155
     },
     {
-     "pred": 0.6597181153753743,
+     "pred": 0.659754486527623,
      "actual": 0.6967741935483871,
      "n": 155
     },
     {
-     "pred": 0.7404312673246464,
+     "pred": 0.7404313090852616,
      "actual": 0.8269230769230769,
      "n": 156
     }
@@ -5960,13 +5954,13 @@
    ]
   },
   "method": {
-   "n": 1550,
-   "model": 1.5813912843121682,
-   "baseline": 1.6569133330067436,
-   "model_top_hit": 0.3412903225806452,
+   "n": 1549,
+   "model": 1.5813738028881432,
+   "baseline": 1.6570893258781974,
+   "model_top_hit": 0.34151065203357006,
    "n_market": 935,
    "market": 1.5393815126089134,
-   "model_same": 1.5587877352193145
+   "model_same": 1.5587878185473858
   },
   "recent_events": [
    {
@@ -6350,7 +6344,7 @@
       "blue_id": "239d8e5359022f3b",
       "red_name": "Aljamain Sterling",
       "blue_name": "Kevin Vallejos",
-      "p_red": 0.5161,
+      "p_red": 0.5162,
       "p_market": null,
       "red_won": 0,
       "correct": false
@@ -6382,53 +6376,43 @@
       "correct": true
      },
      {
-      "red_id": "285ae0b4a68221f4",
-      "blue_id": "9384e71bca6c409d",
-      "red_name": "Park Jun-yong",
-      "blue_name": "Marco Tulio",
-      "p_red": 0.4811,
+      "red_id": "9384e71bca6c409d",
+      "blue_id": "285ae0b4a68221f4",
+      "red_name": "Marco Tulio",
+      "blue_name": "JunYong Park",
+      "p_red": 0.5189,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": false
      },
      {
       "red_id": "93f9c19ae41d2a97",
       "blue_id": "2bbdbc925f4323ac",
       "red_name": "Pavel Andrusca",
-      "blue_name": "Mehemmedeli Osmanli",
+      "blue_name": "Mahammadali Osmanli",
       "p_red": 0.7397,
       "p_market": null,
       "red_won": 1,
       "correct": true
      },
      {
-      "red_id": "65adf3856c4d9256",
-      "blue_id": "294aa73dbf37d281",
-      "red_name": "Jafel Filho",
-      "blue_name": "Bruno Gustavo da Silva",
-      "p_red": 0.6124,
+      "red_id": "294aa73dbf37d281",
+      "blue_id": "65adf3856c4d9256",
+      "red_name": "Bruno Silva",
+      "blue_name": "Jafel Filho",
+      "p_red": 0.3876,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      },
      {
-      "red_id": "ec322adbabbfa6e7",
-      "blue_id": "48e43b65f7838878",
-      "red_name": "Matthieu Letho Duclos",
-      "blue_name": "Modestino Rodrigues",
-      "p_red": 0.5282,
+      "red_id": "849c5d9979df5357",
+      "blue_id": "48a9a128784d53d1",
+      "red_name": "Mateusz Rebecki",
+      "blue_name": "Elves Brener",
+      "p_red": 0.5011,
       "p_market": null,
-      "red_won": 1,
-      "correct": true
-     },
-     {
-      "red_id": "48a9a128784d53d1",
-      "blue_id": "849c5d9979df5357",
-      "red_name": "Elves Brener",
-      "blue_name": "Mateusz Rębecki",
-      "p_red": 0.4989,
-      "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": false
      },
      {
@@ -6455,7 +6439,7 @@
       "red_id": "bc5a51159ec2fdf2",
       "blue_id": "cd13728ae1151f46",
       "red_name": "Magomed Tuchalov",
-      "blue_name": "Ion Cuțelaba",
+      "blue_name": "Ion Cutelaba",
       "p_red": 0.5621,
       "p_market": null,
       "red_won": 1,
@@ -6502,13 +6486,13 @@
       "correct": false
      },
      {
-      "red_id": "9d83f6da776ff7d6",
-      "blue_id": "1338e2c7480bdf9e",
-      "red_name": "Roman Kopylov",
-      "blue_name": "Israel Adesanya",
-      "p_red": 0.3599,
+      "red_id": "1338e2c7480bdf9e",
+      "blue_id": "9d83f6da776ff7d6",
+      "red_name": "Israel Adesanya",
+      "blue_name": "Roman Kopylov",
+      "p_red": 0.6401,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": false
      }
     ]
@@ -6543,7 +6527,7 @@
       "blue_name": "Diego Lopes",
       "p_red": 0.4727,
       "p_market": 0.5748,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6560,7 +6544,7 @@
       "blue_name": "Sergei Pavlovich",
       "p_red": 0.4867,
       "p_market": 0.3808,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6577,7 +6561,7 @@
       "blue_name": "Charles Johnson",
       "p_red": 0.6783,
       "p_market": 0.6704,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6594,7 +6578,7 @@
       "blue_name": "Jared Gordon",
       "p_red": 0.6131,
       "p_market": 0.6792,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6611,7 +6595,7 @@
       "blue_name": "Christopher Ewert",
       "p_red": 0.8092,
       "p_market": 0.8642,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6628,7 +6612,7 @@
       "blue_name": "Ethyn Ewing",
       "p_red": 0.3492,
       "p_market": 0.3015,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6645,7 +6629,7 @@
       "blue_name": "Chris Padilla",
       "p_red": 0.5119,
       "p_market": 0.3808,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6662,7 +6646,7 @@
       "blue_name": "Cody Haddon",
       "p_red": 0.3569,
       "p_market": 0.2678,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6679,7 +6663,7 @@
       "blue_name": "Junior Tafa",
       "p_red": 0.5131,
       "p_market": 0.7373,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6696,7 +6680,7 @@
       "blue_name": "Michelle Montague",
       "p_red": 0.5955,
       "p_market": 0.4119,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6713,7 +6697,7 @@
       "blue_name": "John Yannis",
       "p_red": 0.3981,
       "p_market": 0.5842,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6730,7 +6714,7 @@
       "blue_name": "Shanelle Dyer",
       "p_red": 0.163,
       "p_market": 0.3111,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6747,7 +6731,7 @@
       "blue_name": "Nilson Rojas",
       "p_red": 0.4763,
       "p_market": 0.6541,
-      "predicted_at": "2026-12-10T07:38:06Z",
+      "predicted_at": "2026-12-10T07:40:42Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6792,10 +6776,10 @@
   "card": "https://en.wikipedia.org/wiki/UFC_335",
   "card_license": "Wikipedia text, CC BY-SA 4.0",
   "odds": "BestFightOdds (median of the sportsbooks quoting both fighters)",
-  "odds_fetched_at": "2026-12-10T07:40:35+00:00",
+  "odds_fetched_at": "2026-12-10T20:28:46+00:00",
   "odds_error": null,
   "odds_matchups_found": 13,
-  "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot; results after 2026-11-21 from Wikipedia event pages (no detailed stats)",
+  "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot",
   "historical_odds": "Ultimate UFC Dataset (shortlikeafox/ultimate_ufc_dataset)"
  },
  "methods_order": [

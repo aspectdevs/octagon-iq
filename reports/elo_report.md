@@ -39,4 +39,4 @@ For reference, a coin flip scores log loss 0.6931, Brier 0.25, accuracy 50%. Tes
 | 15 | Magomed Ankalaev | 1817 | 1834 | 17 | Light Heavyweight | 1754 > 1778 > 1799 > 1834 > 1799 > 1817 |
 
 ## Rating spread
-- Active fighters: 927; Elo median 1538, 10th-90th percentile 1419-1695, max 2012.
+- Active fighters: 926; Elo median 1538, 10th-90th percentile 1419-1695, max 2012.
