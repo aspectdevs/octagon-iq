@@ -28,6 +28,19 @@ button{cursor:pointer;border:0;background:none}
 <body>
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+/* Background: a few large, soft white shapes drifting very slowly behind everything (decoration only;
+   off for visitors who ask for reduced motion, by the rule above). */
+.app{position:relative;z-index:1}
+.fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fx i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(239,231,218,.075),rgba(239,231,218,0));
+ filter:blur(30px);will-change:transform;animation:drift 46s ease-in-out infinite alternate}
+.fx i:nth-child(1){width:62vmax;height:62vmax;left:-12vmax;top:-18vmax}
+.fx i:nth-child(2){width:48vmax;height:48vmax;right:-14vmax;top:22vh;animation-duration:58s;animation-delay:-20s}
+.fx i:nth-child(3){width:54vmax;height:40vmax;left:28vw;bottom:-22vmax;animation-duration:66s;animation-delay:-34s}
+.fx i:nth-child(4){width:30vmax;height:30vmax;left:44vw;top:6vh;animation-duration:40s;animation-delay:-8s;opacity:.7}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}
+ 50%{transform:translate3d(6vw,4vh,0) scale(1.12) rotate(25deg)}
+ 100%{transform:translate3d(-4vw,8vh,0) scale(.94) rotate(-15deg)}}
 aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .ws{display:flex;gap:10px;align-items:center;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:12px;background:rgba(239,231,218,.04);margin-bottom:8px}
 .mk{width:30px;height:30px;border-radius:8px;background:var(--ver);display:grid;place-items:center;font:italic 22px var(--serif)}
@@ -56,6 +69,7 @@ main{padding:22px 32px 48px;display:grid;gap:24px;align-content:start}
 .ttl small{color:var(--mute);font-size:13px}.ttl h1{margin:6px 0 0;font:400 clamp(38px,5vw,60px)/1 var(--serif);letter-spacing:-.01em}.ttl h1 em{color:var(--ver)}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:12px;gap:6px;border-right:0;border-bottom:1px solid var(--line)}aside .grp,aside .ev,aside .ec,aside .srch,aside .xtra{display:none}.ws{margin:0;flex:none}.nav{flex:none}main{padding:18px 16px 40px}}
 </style>
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
 <aside>
   <div class="ws"><div class="mk">O</div><div style="flex:1"><div class="serif" style="font-size:21px;line-height:1.1">Octagon IQ</div><div class="faint" style="font-size:11px">Fight analytics</div></div></div>
