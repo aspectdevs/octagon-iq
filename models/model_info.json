@@ -67,7 +67,7 @@
     ],
     "C": 0.003
   },
-  "temperature": 1.016445572442277,
+  "temperature": 1.0164455724412467,
   "train_start": "2005-01-01",
   "valid_year": "2023",
   "test_from": "2024-01-01",
@@ -101,13 +101,13 @@
       {
         "step": 3,
         "feature": "d_str_def_ewm",
-        "cv_log_loss": 0.6635650051884018,
+        "cv_log_loss": 0.6635650051884017,
         "added": true
       },
       {
         "step": 4,
         "feature": "d_debut",
-        "cv_log_loss": 0.6604770791193221,
+        "cv_log_loss": 0.6604770791193222,
         "added": true
       },
       {
@@ -147,13 +147,13 @@
     },
     "C_full": 0.003,
     "C_full_grid": {
-      "0.003": 0.6589771266353012,
-      "0.01": 0.6592509547453161,
-      "0.03": 0.6604890492049148,
-      "0.1": 0.6622607549354901,
-      "0.3": 0.6638985194020104,
-      "1.0": 0.6648591062526571,
-      "3.0": 0.6654625929445684
+      "0.003": 0.6589771266353015,
+      "0.01": 0.6592509547453119,
+      "0.03": 0.6604890492049671,
+      "0.1": 0.6622607549350642,
+      "0.3": 0.6638985188472504,
+      "1.0": 0.6648590155600012,
+      "3.0": 0.6654702186487845
     },
     "starts": {
       "2001-01-01": 0.6579008711315448,
@@ -211,7 +211,7 @@
       "Baseline A: Elo formula": 0.6826650680811774,
       "Baseline B: logistic on Elo diff": 0.6817523496797181,
       "Main: logistic, 7 features": 0.6577416195598862,
-      "Full: logistic, all 60 features": 0.6589771266353012,
+      "Full: logistic, all 60 features": 0.6589771266353015,
       "Challenger: LightGBM": 0.6584175506400104
     },
     "yearly": [
@@ -232,7 +232,7 @@
       {
         "year": 2017,
         "n": 446,
-        "logreg": 0.6573264599880394,
+        "logreg": 0.6573264599880393,
         "lightgbm": 0.6565767887769567,
         "blend": 0.6544129341133694
       },
@@ -274,9 +274,9 @@
       {
         "year": 2023,
         "n": 504,
-        "logreg": 0.6629143815179418,
+        "logreg": 0.662914381517942,
         "lightgbm": 0.6518446076666937,
-        "blend": 0.6557781082454643
+        "blend": 0.6557781082454642
       }
     ],
     "valid": {
@@ -294,14 +294,14 @@
       },
       "Main: logistic, 7 features": {
         "n": 504,
-        "log_loss": 0.6629143815179418,
+        "log_loss": 0.662914381517942,
         "brier": 0.23576457409047194,
         "accuracy": 0.5654761904761905
       },
       "Full: logistic, all 60 features": {
         "n": 504,
-        "log_loss": 0.6582080015226714,
-        "brier": 0.23362922079895718,
+        "log_loss": 0.6582080015226711,
+        "brier": 0.23362922079895704,
         "accuracy": 0.5813492063492064
       },
       "Challenger: LightGBM": {
@@ -313,42 +313,42 @@
       "Main: logistic, 7 features + calibration (T=1.08, fit on 2023)": {
         "n": 504,
         "log_loss": 0.6627354623877009,
-        "brier": 0.2356036095315193,
+        "brier": 0.2356036095315192,
         "accuracy": 0.5654761904761905
       },
       "Full: logistic, all 60 features + calibration (T=1.02, fit on 2023)": {
         "n": 504,
-        "log_loss": 0.6581995777179819,
-        "brier": 0.23360591311487905,
+        "log_loss": 0.6581995777179817,
+        "brier": 0.2336059131148801,
         "accuracy": 0.5813492063492064
       }
     },
     "comparisons": {
       "Full: logistic, all 60 features": {
-        "gain_vs_main": 0.004706379995270554,
-        "bootstrap_se": 0.004870455817148782,
+        "gain_vs_main": 0.004706379995270823,
+        "bootstrap_se": 0.004870455817148803,
         "beats_main_beyond_noise": false
       },
       "Challenger: LightGBM": {
-        "gain_vs_main": 0.011069773851248191,
+        "gain_vs_main": 0.011069773851248195,
         "bootstrap_se": 0.005079437799336611,
         "beats_main_beyond_noise": true
       }
     },
     "chosen": "Full: logistic, all 60 features",
     "preregistered": "Main: logistic, 7 features",
-    "temperature": 1.016445572442277,
+    "temperature": 1.0164455724412467,
     "temperatures": {
-      "Baseline A: Elo formula": 1.3662069169202258,
+      "Baseline A: Elo formula": 1.366206916920209,
       "Baseline B: logistic on Elo diff": 1.1120172436751663,
-      "Main: logistic, 7 features": 1.0806664450544552,
-      "Full: logistic, all 60 features": 1.016445572442277,
+      "Main: logistic, 7 features": 1.0806664450545367,
+      "Full: logistic, all 60 features": 1.0164455724412467,
       "Challenger: LightGBM": 0.9013774220231878
     },
     "method": {
       "C": 0.01,
       "cv": {
-        "0.01": 0.9702361997475482,
+        "0.01": 0.970236199747548,
         "0.03": 0.9719435488126064,
         "0.1": 0.9729601072159978,
         "0.3": 0.9733244963504316,
@@ -361,8 +361,8 @@
       },
       "valid_cond_log_loss": 1.0044556597636893,
       "valid_cond_log_loss_baseline": 1.0401100448694738,
-      "valid_six_log_loss": 1.6617056203626346,
-      "valid_six_log_loss_baseline": 1.697360005468419,
+      "valid_six_log_loss": 1.6617056203626335,
+      "valid_six_log_loss_baseline": 1.6973600054684177,
       "valid_pred_shares": {
         "KO/TKO": 0.3353,
         "Submission": 0.172,
