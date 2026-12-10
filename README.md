@@ -126,14 +126,32 @@ and go to <http://localhost:8765>.
   request; CC BY-SA 4.0). Names are matched to ufcstats IDs: an exact name that belongs to one fighter
   is taken as is, anything else goes through the card's matcher. Roster names with no ufcstats
   profile yet are listed without stats.
-- **Photos:** the lead image of each fighter's Wikipedia article, only when it is freely licensed
-  (Wikimedia Commons; CC BY, CC BY-SA, CC0 or public domain), with author and licence on each
-  fighter's sheet. Former fighters are looked up only with at least 5 UFC bouts, and an article only
-  counts if its short description says "martial artist" (so a politician with the same name is
-  skipped). Lookups are kept in `data/photo_cache.json` and re-checked after 90 days, so a weekly run
-  only asks about new names; requests are paced and wait when Wikipedia asks. Photos are shown in the
-  site's green and turn to full colour on hover; fighters without one show a figure in their stance
-  (mirrored for southpaws).
+- **Photos:** freely licensed images on Wikimedia Commons only (CC BY, CC BY-SA, CC0 or public
+  domain), with author and licence on each fighter's sheet. For each fighter, in order: the lead image
+  of their Wikipedia article (an article only counts if its short description says "martial artist",
+  so a politician with the same name is skipped), their Wikidata photo (one query for every MMA
+  fighter on Wikidata; matched by the article, the UFC athlete ID or a name only one fighter has), or a
+  file in their Commons category that names them and no one else. A photo must be at least 360 px on
+  its short side. Wide or smaller photos, and every champion's photo, are downloaded once at 500 px to
+  check that they are sharp and to find the face: the person is the largest skin-coloured area high in
+  the frame (standard YCbCr skin bounds, wide enough for dark skin under coloured arena light), and
+  the face is the top of it on its centre line (so raised arms don't count). The page then
+  places the photo so the face sits in the middle across and a third of the way down, as far as the
+  photo allows. A fighter's photos are tried in that order and the first good one wins, so most need no
+  download. Everything is kept in `data/photo_cache.json` and re-checked after 90 days, so a weekly run
+  only asks about new names and photos. Requests are paced (one every 3 seconds) and wait when
+  Wikimedia asks; after 10 refusals the run stops downloading. Champions are checked first, then the
+  current roster. A photo that could not be checked yet is shown only if it is at least 500 px and not
+  wide (framed from the top centre) and is checked on a later run; other unchecked photos are left out
+  until then. `data/reference/photo_overrides.csv` fixes photos by hand: `fighter` is the name as the
+  site shows it or a ufcstats fighter ID; `commons_file` (optional) is a freely licensed file on Commons,
+  tried first and checked like the rest; `fx`, `fy` (optional) are where the face is, in percent across
+  and down, for the rare photo the check gets wrong (a large skin-toned background such as gold
+  curtains); `note` says why. The page loads Wikimedia's standard thumbnail
+  sizes (500 to 1920 px) and lets the browser pick the smallest sharp one; if a size is refused it falls
+  back to 500 px, then to the figure. Most current fighters have no free photo (their pictures belong to
+  the UFC or to photographers), so they show a figure in their stance (mirrored for southpaws) with
+  their initials.
 - **Search** looks at every fighter (name and nickname, ignoring accents) and allows a typo or two per
   word, so "Islam Makachev" finds Islam Makhachev.
 
@@ -271,7 +289,7 @@ it shows what went wrong and how to make it (`python -m src.export`).
 |---|---|
 | Predictions | Win % (`p_red`), method of victory (`methods`), skill radar (`skills`), model vs market (`odds`), tale of the tape (`tape`) for the chosen bout |
 | Overview / Fight card | Every bout on the card with the model's pick, records, nicknames and the consensus odds |
-| Fighters | A character-select roster: the current champions as slanted panels that open on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile |
+| Fighters | A character-select roster: the current champions as tall slanted panels with their names above, opening on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile |
 | Market | Model vs the bookmakers' no-margin chance for each bout; type other odds to recompute |
 | Model lab | The walk-through (`contributions`, which add up to `score`; ÷ T gives the win %), the S-curve, how far each group of stats moves a typical prediction, and the Elo rankings for the card or any division |
 | Track record | The live record (saved predictions graded after each card, against the betting market), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |

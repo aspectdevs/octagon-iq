@@ -57,7 +57,7 @@ aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16p
 .cd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cd div{background:rgba(239,231,218,.05);border-radius:8px;text-align:center;padding:7px 0 6px}.cd b{display:block;font:22px/1 var(--serif)}.cd small{font-size:10px;color:var(--faint)}
 .rds{display:flex;gap:3px}.rds span{flex:1;height:4px;border-radius:2px;background:rgba(239,231,218,.15)}.rds span.d{background:var(--bone)}
 .btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:9px 14px;border-radius:10px;font-weight:500;font-size:13px}
-.btn.bone{background:var(--bone);color:var(--green)}.btn.red{background:var(--ver);color:var(--bone)}.btn.ghost{border:1px solid var(--line);background:rgba(239,231,218,.04)}
+.btn.bone{background:var(--bone);color:var(--green)}.btn.red{background:var(--ver);color:var(--bone)}.btn.ghost{border:1px solid var(--line);background:rgba(239,231,218,.04)}a.btn{text-decoration:none}a.btn.ghost{color:var(--bone)}
 main{padding:22px 32px 48px;display:grid;gap:24px;align-content:start}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .crumb{display:flex;gap:10px;align-items:center;color:var(--mute)}.crumb b{color:var(--bone);font-weight:500}
@@ -128,34 +128,33 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(239,231,218,.03)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fc{text-align:left;display:grid;gap:10px}.fc:hover{border-color:rgba(239,231,218,.25)}
 .sk{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;font-size:12px}.sk div{height:4px;border-radius:2px;background:rgba(239,231,218,.08)}.sk span{display:block;height:4px;border-radius:2px;background:var(--bone)}
 /* ---------- Fighters page: a character-select roster ----------
-   Slanted panels; photos are shown in the site's green (the colour comes back on hover). */
-.sel{display:flex;gap:10px;height:clamp(300px,54vh,470px);perspective:1400px;margin:6px 0 28px;padding:0 12px;
+   Slanted champion panels with their names above, then every fighter A-Z. Photos in their own colours. */
+.sel{--ph:clamp(340px,58vh,540px);display:flex;gap:12px;perspective:1400px;margin:10px 0 30px;padding:0 calc(var(--ph)*.065);
  transform:translateY(calc(var(--sy,0)*.18px));opacity:calc(1 - var(--sy,0)/900)}
 .sel[hidden]{display:none}
-.cp{--rx:0deg;--ry:0deg;position:relative;flex:1 1 0;padding:0;border-radius:16px;overflow:hidden;text-align:left;
- border:2px solid rgba(239,231,218,.1);background:linear-gradient(170deg,#24564a,#0f372b 55%,#071f18);
- transform:skewX(-7deg) rotateX(var(--rx)) rotateY(var(--ry));
- transition:flex-grow .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,transform .25s ease-out;
- animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
-.cp:hover,.cp:focus-visible{flex-grow:4.2;border-color:var(--bone);box-shadow:0 22px 60px rgba(0,0,0,.5)}
-.cp .ph{position:absolute;inset:0 -24%;transform:skewX(7deg)}
-.cp .ab{position:absolute;top:12px;left:14px;z-index:3;font:400 19px/1 var(--serif);letter-spacing:.02em;color:rgba(239,231,218,.85);transform:skewX(7deg)}
-.cp .spine{position:absolute;left:50%;bottom:16px;z-index:3;writing-mode:vertical-rl;transform:skewX(7deg) rotate(180deg) translateX(50%);
- font:400 24px/1 var(--serif);white-space:nowrap;transition:opacity .3s}
-.cp .lbl{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 26px 16px 30px;transform:skewX(7deg);opacity:0;translate:0 10px;
- transition:opacity .35s .1s,translate .45s .1s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
-.cp:hover .spine,.cp:focus-visible .spine{opacity:0}
-.cp:hover .lbl,.cp:focus-visible .lbl{opacity:1;translate:0 0}
-.cp .lbl b{display:block;font:400 32px/.95 var(--serif);margin:8px 0 6px}.cp .lbl b small{display:block;font-size:.55em;color:var(--mute)}
+.cp{--rx:0deg;--ry:0deg;position:relative;flex:1 1 0;min-width:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;
+ transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
+.cp:hover,.cp:focus-visible{flex-grow:3.2;outline:0}
+.cp .cap{height:74px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;translate:calc(var(--ph)*.06) 0;padding-right:4px}
+.cp .cap i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.12em;color:#c9d2cc;white-space:nowrap}
+.cp .cap i em{font-style:normal;color:#ff6a5c;display:none}
+.cp .cap b{font:400 21px/1.05 var(--serif);color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.cp .cap b small{font-size:.62em;color:#c9d2cc;display:none}
+.cp .cap s{text-decoration:none;font-size:12px;color:#c9d2cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;margin-top:3px}
+.cp:hover .cap i em,.cp:focus-visible .cap i em,.cp:hover .cap s,.cp:focus-visible .cap s{display:inline}
+.cp:hover .cap s,.cp:focus-visible .cap s{display:block}
+.cp:hover .cap b,.cp:focus-visible .cap b{font-size:28px}.cp:hover .cap b small,.cp:focus-visible .cap b small{display:inline}
+.cp .pan{position:relative;height:var(--ph);border-radius:16px;overflow:hidden;border:2px solid rgba(239,231,218,.12);background:#0c2d23;
+ transform:skewX(-7deg) rotateX(var(--rx)) rotateY(var(--ry));transition:border-color .3s,box-shadow .3s,transform .25s ease-out}
+.cp:hover .pan,.cp:focus-visible .pan{border-color:var(--bone);box-shadow:0 22px 60px rgba(0,0,0,.5)}
+.cp .ph{position:absolute;inset:0 calc(var(--ph)*-.066);transform:skewX(7deg)}
 .belt{display:inline-block;background:var(--ver);color:var(--bone);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:5px}
-.duo{position:absolute;inset:0;background:linear-gradient(180deg,#9fb8ab,#2f6152 50%,#0c2d23)}
-.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.12);
- transition:filter .5s,scale .7s cubic-bezier(.2,.8,.2,1)}
-.duo::before{content:"";position:absolute;inset:0;z-index:1;background:#3f8f74;mix-blend-mode:color;transition:opacity .5s}
-.duo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(7,31,24,0) 45%,rgba(7,31,24,.6) 72%,rgba(7,31,24,.96))}
-.cp:hover .duo img,.cp:focus-visible .duo img,.fk:hover .duo img,.fk:focus-visible .duo img,.fsh-pic .duo img{filter:none;scale:1.05}
-.cp:hover .duo::before,.cp:focus-visible .duo::before,.fk:hover .duo::before,.fk:focus-visible .duo::before,.fsh-pic .duo::before{opacity:0}
-.sil{position:absolute;inset:10% 8% 0;width:84%;height:90%;color:rgba(239,231,218,.16)}
+.duo{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#2a5d50,#0f372b 60%,#081f19)}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.duo img.ok{opacity:1}
+.fk .duo::after,.fsh-pic .duo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,31,24,0) 62%,rgba(7,31,24,.7))}
+.duo .ini{position:absolute;left:12%;top:9%;font:400 clamp(26px,32%,64px)/1 var(--serif);color:rgba(239,231,218,.5);letter-spacing:.02em}
+.sil{position:absolute;inset:16% 6% 0;width:88%;height:84%;color:rgba(239,231,218,.3)}
 .sil.sw{scale:-1 1}
 .fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .fsearch{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(239,231,218,.04)}
@@ -172,7 +171,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(239,231,218,.03)}
 .lsec.in .fk{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j)*28ms)}
 .fk .pic{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);transform:skewX(-5deg);background:#0c2d23;
  transition:border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.fk .pic .in{position:absolute;inset:0 -12%;transform:skewX(5deg)}
+.fk .pic .in{position:absolute;inset:0 -6.5%;transform:skewX(5deg)}
 .fk:hover .pic,.fk:focus-visible .pic{translate:0 -7px;border-color:rgba(239,231,218,.55);box-shadow:0 16px 36px rgba(0,0,0,.45)}
 .fk.isch .pic{border-color:rgba(232,57,43,.6)}
 .fk .pic .belt{position:absolute;top:8px;right:14px;z-index:3;transform:skewX(5deg)}
@@ -183,10 +182,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(239,231,218,.03)}
 .fsh{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
 .fsh-pic{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid rgba(239,231,218,.2);
  transform:perspective(900px) skewX(-5deg) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
-.fsh-pic .in{position:absolute;inset:0 -12%;transform:skewX(5deg)}
+.fsh-pic .in{position:absolute;inset:0 -6.5%;transform:skewX(5deg)}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .sgrid div{background:rgba(239,231,218,.05);border-radius:10px;padding:9px 12px}.sgrid b{display:block;font:400 24px/1.1 var(--serif)}.sgrid small{font-size:11px;color:var(--mute)}
-@media (max-width:640px){.fsh{grid-template-columns:1fr}.fsh-pic{max-width:220px}.sel{height:320px;gap:8px;padding:0 14px 10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.cp{flex:0 0 68px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:210px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.fsh{grid-template-columns:1fr}.fsh-pic{max-width:220px}.sel{--ph:300px;gap:10px;padding:0 14px 10px 30px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.cp{flex:0 0 84px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:220px}.cp .cap b{font-size:17px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .modal{position:fixed;inset:0;background:rgba(3,14,10,.7);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}.modal .card{width:min(720px,100%);max-height:90vh;overflow:auto;position:relative}
 input.odd{width:84px;background:rgba(239,231,218,.05);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;text-align:right}
 .steps{display:grid;gap:0}.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}.step i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(239,231,218,.3);flex:none;display:grid;place-items:center;font-size:11px;font-style:normal}
@@ -337,8 +336,26 @@ const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 const surname=n=>{const p=String(n).split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w));return p.length>1?p[p.length-1]:p[0]||n};
 const ABBR={"Heavyweight":"HW","Light Heavyweight":"LHW","Middleweight":"MW","Welterweight":"WW","Lightweight":"LW","Featherweight":"FW","Bantamweight":"BW","Flyweight":"FLW","Women's Bantamweight":"BW","Women's Flyweight":"FLW","Women's Strawweight":"SW","Women's Featherweight":"FW"};
 const SIL=`<symbol id="sil" viewBox="0 0 100 140"><g fill="currentColor"><circle cx="52" cy="21" r="11"/><path d="M47 30h10l1 7H46z"/><path d="M33 41q19-9 38 0l-5 36q-14 5-28 0z"/><path d="M36 74h32l3 17H55l-3-7-3 7H33z"/><circle cx="81" cy="37" r="7.5"/><circle cx="58" cy="32" r="7"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M67 45l10 14 4-21M37 46l4 15 16-28" stroke-width="9"/><path d="M42 89 35 110 28 132M62 89l8 21 8 22" stroke-width="12"/></g></symbol>`;
-const pic=f=>f.photo?`<div class="duo"><img loading="lazy" alt="" src="${esc(f.photo.src)}" title="Photo: ${esc(f.photo.credit)}, ${esc(f.photo.license)} (Wikimedia Commons)"></div>`
- :`<div class="duo" style="background:linear-gradient(180deg,#1a463a,#0c2d23)"><svg class="sil${f.stance==="Southpaw"?" sw":""}" aria-hidden="true"><use href="#sil"/></svg></div>`;
+// Photos: Wikimedia's standard thumbnail widths, the browser picks the smallest sharp one for the box
+// (w x h CSS px; a wide photo filling a tall box needs more width). Cropped around the fighter (fx, fy).
+// If a size is refused, the 500 px copy is tried, then the figure is shown. Once loaded, the photo is
+// placed so the face (fx, fy) sits in the middle across and a third of the way down, as far as the photo
+// allows without empty edges; again whenever the box changes size (champion panels open on hover).
+const STEPS=[500,960,1280,1920];
+const noPic=f=>`<svg class="sil${f.stance==="Southpaw"?" sw":""}" aria-hidden="true"><use href="#sil"/></svg><span class="ini">${esc(f.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</span>`;
+const pic=(f,w=200,h=270)=>{const p=f.photo;if(!p)return`<div class="duo">${noPic(f)}</div>`;
+ const need=Math.ceil(Math.max(w,h*p.w/p.h)),small=p.w>500?`${p.thumb}500px-${p.name}`:p.orig;
+ const set=STEPS.filter(s=>s<p.w).map(s=>`${p.thumb}${s}px-${p.name} ${s}w`).concat(p.w<=1920?[`${p.orig} ${p.w}w`]:[]);
+ return`<div class="duo" data-id="${f.id}"><img loading="lazy" decoding="async" alt="" src="${esc(small)}" srcset="${esc(set.join(", "))}" sizes="${need}px" data-small="${esc(small)}" data-fx="${p.fx}" data-fy="${p.fy}" style="object-position:${p.fx}% ${p.fy}%" title="Photo: ${esc(p.credit)}, ${esc(p.license)} (Wikimedia Commons)"></div>`};
+const frame=im=>{const W=im.clientWidth,H=im.clientHeight,w=im.naturalWidth,h=im.naturalHeight;if(!W||!H||!w||!h)return;
+ const s=Math.max(W/w,H/h),at=(f,r,t)=>r<1.002?50:Math.min(100,Math.max(0,(f*r-t)/(r-1)*100));
+ im.style.objectPosition=`${at(im.dataset.fx/100,w*s/W,.5).toFixed(1)}% ${at(im.dataset.fy/100,h*s/H,1/3).toFixed(1)}%`};
+const RO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>e.target.isConnected?frame(e.target):RO.unobserve(e.target))):null;
+document.addEventListener("load",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("duo"))return;
+ frame(im);im.classList.add("ok");RO&&RO.observe(im)},true);
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("duo"))return;
+ if(!im.dataset.fb&&im.dataset.small&&im.src!==im.dataset.small){im.dataset.fb=1;im.removeAttribute("srcset");im.src=im.dataset.small;return}
+ const d=im.parentNode,f=FX&&FX.by[d.dataset.id];im.remove();if(f)d.innerHTML=noPic(f)},true);
 // Search: every word typed must appear in the name or nickname, or be within a typo or two of one
 // of its words ("makachev" finds Makhachev). Exact matches come first.
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
@@ -352,7 +369,7 @@ V.fighters=()=>{
  if(!FX){loadFX();return ttl("Every UFC fighter, past and present","Choose your <em>fighter</em>")+`</div><div class="card" aria-busy="true">${FXERR?`<p style="margin:0 0 12px">Couldn't load data/fighters.json (${esc(FXERR)}).</p><button class="btn bone" data-act="fxretry">Try again</button>`:`<span class="muted">Loading every UFC fighter…</span>`}</div>`}
  const c=FX.counts,divs=["All divisions",...Object.keys(ABBR).filter(d=>FX.fighters.some(f=>f.division===d))];
  const champs=FX.champions.map((ch,i)=>{const f=FX.by[ch.id];if(!f)return"";const[first,...rest]=f.name.split(" ");
-  return`<button class="cp tilt" data-fx="${f.id}" style="--i:${i}" aria-label="${esc(f.name)}, ${esc(ch.division)} champion"><div class="ph">${pic(f)}</div><span class="ab">${ch.division.startsWith("Women")?"W·":""}${ABBR[ch.division]||""}</span><span class="spine">${esc(f.sur)}</span><span class="lbl"><span class="belt">Champion</span><b>${rest.length?`<small>${esc(first)}</small>${esc(rest.join(" "))}`:esc(first)}</b><span class="muted" style="font-size:12px;white-space:normal;display:block">${line(f.record&&f.record+" UFC",f.stance)}</span></span></button>`}).join("");
+  return`<button class="cp tilt" data-fx="${f.id}" style="--i:${i}" aria-label="${esc(f.name)}, ${esc(ch.division)} champion"><span class="cap"><i>${ch.division.startsWith("Women")?"W·":""}${ABBR[ch.division]||""}<em> · CHAMPION</em></i><b>${rest.length?`<small>${esc(first)} </small>${esc(rest.join(" "))}`:esc(first)}</b><s>${line(f.record&&f.record+" UFC",f.stance)}</s></span><div class="pan"><div class="ph">${pic(f,440,560)}</div></div></button>`}).join("");
  return ttl(`${c.fighters.toLocaleString()} UFC fighters since 1993 · ${c.active} on the current roster · ${FX.champions.length} champions`,"Choose your <em>fighter</em>")+`</div>
  <svg width="0" height="0" style="position:absolute" aria-hidden="true">${SIL}</svg>
  <div class="sel" id="sel"${S.fq?" hidden":""}>${champs}</div>
@@ -360,8 +377,8 @@ V.fighters=()=>{
   <div class="seg" data-g="fscope">${["Current roster","All-time"].map(x=>`<button class="${S.fscope===x?"on":""}">${x}</button>`).join("")}</div></div>
  <div class="seg" data-g="fdiv" style="flex-wrap:wrap;margin-top:8px">${divs.map(x=>`<button class="${S.fdiv===x?"on":""}">${esc(x)}</button>`).join("")}</div>
  <div class="az" id="az"></div><div id="fgrid"></div>
- <p class="faint" style="font-size:12px;margin:26px 0 0">Records, ratings and career numbers are UFC bouts only, from the ufcstats.com data (${esc(FX.stats_source.split(", ")[0])}). Roster and champions: Wikipedia's <a href="${esc(FX.roster_source.split(" ")[0])}" target="_blank" rel="noopener" style="color:inherit">List of current UFC fighters</a> (CC BY-SA 4.0). Photos: freely licensed images from Wikimedia Commons, shown colour-filtered; ${c.photos} fighters have one, the rest show a figure in their stance. Credits are on each fighter.</p>`};
-const fxCard=(f,j)=>`<button class="fk tilt${f.champion?" isch":""}${f.active?"":" old"}" data-fx="${f.id}" style="--j:${Math.min(j,14)}"><div class="pic"><div class="in">${pic(f)}</div>${f.champion?`<span class="belt">Champ</span>`:""}${f.stance?`<span class="fst">${esc(f.stance)}</span>`:""}</div><div><div class="fnm">${esc(f.name)}</div><small>${line(f.record,f.division?f.division.replace("Women's ","W. "):"",f.active?"":"former")}</small></div></button>`;
+ <p class="faint" style="font-size:12px;margin:26px 0 0">Records, ratings and career numbers are UFC bouts only, from the ufcstats.com data (${esc(FX.stats_source.split(", ")[0])}). Roster and champions: Wikipedia's <a href="${esc(FX.roster_source.split(" ")[0])}" target="_blank" rel="noopener" style="color:inherit">List of current UFC fighters</a> (CC BY-SA 4.0). Photos: freely licensed images from Wikimedia Commons; ${c.photos.toLocaleString()} fighters have one. Most current fighters' photos are owned by the UFC and can't be reused, so those show a figure in their stance. Credits are on each fighter.</p>`};
+const fxCard=(f,j)=>`<button class="fk tilt${f.champion?" isch":""}${f.active?"":" old"}" data-fx="${f.id}" style="--j:${Math.min(j,14)}"><div class="pic"><div class="in">${pic(f,200,270)}</div>${f.champion?`<span class="belt">Champ</span>`:""}${f.stance?`<span class="fst">${esc(f.stance)}</span>`:""}</div><div><div class="fnm">${esc(f.name)}</div><small>${line(f.record,f.division?f.division.replace("Women's ","W. "):"",f.active?"":"former")}</small></div></button>`;
 const paintGrid=()=>{const g=$("#fgrid");if(!g||!FX)return;const list=fxList(),groups={};
  if(S.fq.trim()){const best=[...list].sort((a,b)=>b.score-a.score||(b.active-a.active)||(b.ufc_fights-a.ufc_fights)).slice(0,120);
   $("#az").innerHTML=`<span class="faint" style="font-size:12px">${list.length.toLocaleString()} match${list.length===1?"":"es"}${list.length>120?", best 120 shown":""}${best.length&&best[0].score<3?" · closest spellings":""}</span>`;
@@ -379,10 +396,10 @@ const sheet=id=>{const f=FX.by[id];if(!f)return;const v=(x,u="")=>x==null?"—":
  const st=[["UFC record",v(f.record)],["Rating (Elo)",v(f.elo)],["Peak rating",v(f.elo_peak)],["UFC fights",v(f.ufc_fights)],["Last fight",f.last_fight?day(f.last_fight,{month:"short",year:"numeric"}):"—"],["Age",v(f.age)],
   ["Height",ft(f.height_in)],["Reach",v(f.reach_in,"″")],["Stance",v(f.stance)],["Strikes landed / min",v(f.sig_per_min)],["Striking accuracy",v(f.sig_acc_pct,"%")],["Strikes absorbed / min",v(f.absorbed_per_min)],
   ["Takedowns / 15 min",v(f.td_per_15)],["Takedown defense",v(f.td_def_pct,"%")],["Sub attempts / 15 min",v(f.sub_per_15)],["KO/TKO wins",v(f.ko_wins)],["Decision wins",v(f.dec_wins)],["Status",f.active?"Current roster":"Former fighter"]];
- $("#mbody").innerHTML=`<div class="fsh"><div><div class="fsh-pic tilt"><div class="in">${pic(f)}</div></div>${f.photo?`<p class="faint" style="font-size:11px;margin:10px 0 0">Photo: <a href="${esc(f.photo.file_page)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.credit)}</a>, ${f.photo.license_url?`<a href="${esc(f.photo.license_url)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.license)}</a>`:esc(f.photo.license)}, colour-filtered on the page.</p>`:""}</div>
+ $("#mbody").innerHTML=`<div class="fsh"><div><div class="fsh-pic tilt"><div class="in">${pic(f,250,330)}</div></div>${f.photo?`<p class="faint" style="font-size:11px;margin:10px 0 0">Photo: <a href="${esc(f.photo.file_page)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.credit)}</a>, ${f.photo.license_url?`<a href="${esc(f.photo.license_url)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.license)}</a>`:esc(f.photo.license)}.</p>`:""}</div>
  <div><div class="isch" style="margin-bottom:6px;align-items:flex-start"><div>${f.champion?`<span class="belt">${esc(f.champion)} champion</span>`:""}<div class="serif" style="font-size:40px;line-height:1;margin-top:8px">${esc(f.name)}</div><div class="muted">${line(f.nickname&&`“${esc(f.nickname)}”`,esc(f.division||"Open weight era"))}</div></div><button class="ib" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2;background:var(--card)" onclick="document.getElementById('modal').classList.remove('on')">✕</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${F[f.id]?`<button class="btn bone" data-f="${f.id}">On this week's card: skills and breakdown</button>`:""}${f.ufcstats_url?`<a class="btn ghost" href="${esc(f.ufcstats_url)}" target="_blank" rel="noopener">ufcstats.com</a>`:""}${f.wiki?`<a class="btn ghost" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikipedia</a>`:""}</div>
  <div class="sgrid">${st.map(([k,x])=>`<div><b>${esc(String(x))}</b><small>${k}</small></div>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${F[f.id]?`<button class="btn bone" data-f="${f.id}">On this week's card: skills and breakdown</button>`:""}${f.ufcstats_url?`<a class="btn ghost" href="${esc(f.ufcstats_url)}" target="_blank" rel="noopener">ufcstats.com</a>`:""}${f.wiki?`<a class="btn ghost" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikipedia</a>`:""}</div>
  <p class="faint" style="font-size:11.5px;margin:12px 0 0">UFC bouts only. Rates are per minute or per 15 minutes of UFC fight time.</p></div></div>`;
  $("#modal").classList.add("on")};
 // 3D tilt: the panel under the pointer leans toward it

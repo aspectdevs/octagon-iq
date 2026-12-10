@@ -4,6 +4,7 @@ import json
 
 import pandas as pd
 import pytest
+import requests
 
 from src import roster as R
 
@@ -130,42 +131,185 @@ def test_clean_artist():
     assert R.clean_artist("Bob Bob Smith") == "Bob Bob Smith"
 
 
-def test_photos_rules_and_cache(tmp_path, monkeypatch):
+def test_file_urls():
+    orig, thumb = R.file_urls("JiriProchazka2022.png")
+    assert orig == "https://upload.wikimedia.org/wikipedia/commons/7/74/JiriProchazka2022.png"
+    assert thumb == "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/JiriProchazka2022.png/"
+    assert R.file_urls("Luke_Rockhold_2025.jpg")[0].endswith("/3/3c/Luke_Rockhold_2025.jpg")
+
+
+def test_wikidata_match():
+    people = [
+        {"qid": "Q1", "label": "Jon Jones", "images": ["JJ.jpg"], "category": None, "ufc": "jon-jones", "article": "Jon Jones"},
+        {"qid": "Q2", "label": "Ana Example", "images": ["AE.jpg"], "category": None, "ufc": "ana-example", "article": None},
+        {"qid": "Q3", "label": "Bruno Silva", "images": ["B1.jpg"], "category": None, "ufc": None, "article": None},
+        {"qid": "Q4", "label": "Kai Kara", "images": ["K.jpg"], "category": "Kai Kara", "ufc": "kai-kara-france", "article": None},
+        {"qid": "Q5", "label": "Not A Ufc Guy", "images": ["N.jpg"], "category": None, "ufc": None, "article": None},
+    ]
+    who = {"a": {"name": "Jon Jones", "qid": "Q1", "page": "Jon Jones"},          # by the article's item
+           "b": {"name": "Ana Example", "qid": None, "page": None},             # by UFC athlete ID
+           "c": {"name": "Bruno Silva", "qid": None, "page": None},             # two of them here: no guess
+           "c2": {"name": "Bruno Silva", "qid": None, "page": None},
+           "d": {"name": "Kai Kara", "qid": None, "page": None},                # unique name, item has a UFC ID
+           "e": {"name": "Not A Ufc Guy", "qid": None, "page": None},           # name only, no UFC ID: no guess
+           "f": {"name": "Someone Else", "qid": "Q999", "page": "Someone Else"}}
+    m = R.wikidata_match(people, who)
+    assert {k: v["qid"] for k, v in m.items()} == {"a": "Q1", "b": "Q2", "d": "Q4"}
+
+
+def _photo(w, h, sharp=True):
+    """A test photo: dark background, a skin-coloured head up and to the right, noisy if sharp."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import numpy as np
+    rng = np.random.default_rng(0)
+    a = (rng.random((h, w, 3)) * 60 + 20).astype("uint8")
+    im = Image.fromarray(a)
+    d = ImageDraw.Draw(im)
+    d.ellipse([int(w * .62), int(h * .12), int(w * .82), int(h * .32)], fill=(224, 172, 140))
+    return im if sharp else im.filter(ImageFilter.GaussianBlur(4))
+
+
+def test_analyse_finds_the_head_and_blur():
+    a = R.analyse(_photo(600, 400))
+    assert 62 <= a["fx"] <= 82 and 10 <= a["fy"] <= 32
+    assert a["sharp"] > R.MIN_SHARP > R.analyse(_photo(600, 400, sharp=False))["sharp"]
+    assert R.analyse(_photo(300, 300).convert("L").convert("RGB"))["fx"] == 50     # no skin colour: top centre
+
+
+def test_analyse_ignores_raised_arms():
+    """A fighter celebrating: arms up to the top corners, head in the middle. The face is found on the
+    body's centre line, not at the hands."""
+    from PIL import ImageDraw
+    im = _photo(500, 500)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 500, 500], fill=(30, 30, 30))
+    skin = (205, 150, 120)
+    d.rectangle([150, 220, 330, 500], fill=skin)                  # torso
+    d.ellipse([190, 110, 290, 230], fill=skin)                    # head, centre (240, 170)
+    d.polygon([(150, 240), (175, 230), (70, 0), (30, 0)], fill=skin)    # left arm up
+    d.polygon([(330, 240), (305, 230), (430, 0), (470, 0)], fill=skin)  # right arm up
+    a = R.analyse(im)
+    assert 40 <= a["fx"] <= 56 and 24 <= a["fy"] <= 40, a
+
+
+def test_analyse_finds_dark_skin_under_coloured_light():
+    """Dark skin with a yellow cast (measured on a real arena photo: hue about 40 degrees) is still
+    found, and preferred over a smaller, lighter face of someone at the edge of the frame."""
+    from PIL import ImageDraw
+    im = _photo(500, 700)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 500, 700], fill=(25, 35, 80))                 # dark blue arena
+    d.ellipse([110, 30, 310, 330], fill=(124, 109, 78))               # the fighter, centre (210, 180)
+    d.rectangle([150, 300, 270, 380], fill=(110, 95, 68))             # neck
+    d.ellipse([440, 140, 500, 230], fill=(220, 175, 150))             # someone behind, at the edge
+    a = R.analyse(im)
+    assert 32 <= a["fx"] <= 52 and 10 <= a["fy"] <= 32, a
+
+
+def test_photos_choose_the_best_free_photo(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "PHOTO_CACHE", tmp_path / "photo_cache.json")
-    asked = []
-
-    def fake_pages(titles, refresh=False):
-        asked.append(list(titles))
-        db = {"A Fighter": {"page": "A Fighter", "description": "American mixed martial artist",
-                            "thumb": "https://upload.wikimedia.org/a.jpg", "file": "A.jpg"},
-              "Same Name": {"page": "Same Name", "description": "American politician",       # wrong person
-                            "thumb": "https://upload.wikimedia.org/p.jpg", "file": "P.jpg"},
-              "Same Name (fighter)": {"page": "Same Name (fighter)", "description": "Brazilian mixed martial artist",
-                                      "thumb": "https://upload.wikimedia.org/s.jpg", "file": "S.jpg"},
-              "No Licence": {"page": "No Licence", "description": "mixed martial artist",
-                             "thumb": "https://upload.wikimedia.org/n.jpg", "file": "N.jpg"},
-              "No Photo": {"page": "No Photo", "description": "mixed martial artist", "thumb": None, "file": None}}
-        return {t: db[t] for t in titles if t in db}
-
-    monkeypatch.setattr(R, "lookup_pages", fake_pages)
-    monkeypatch.setattr(R, "credits", lambda files, refresh=False: {
-        f: {"artist": "Someone", "license": "" if f == "N.jpg" else "CC BY 4.0", "license_url": ""} for f in files})
-    want = {"a": ["A Fighter", "A Fighter (fighter)"], "s": ["Same Name", "Same Name (fighter)"],
-            "n": ["No Licence"], "x": ["No Photo"], "z": ["Nobody", "Nobody (fighter)"]}
+    calls = []
+    pages = {"A Fighter": {"page": "A Fighter", "description": "American mixed martial artist", "file": "Small.jpg", "qid": "QA"},
+             "Same Name": {"page": "Same Name", "description": "American politician", "file": "P.jpg", "qid": "QP"},
+             "Same Name (fighter)": {"page": "Same Name (fighter)", "description": "mixed martial artist", "file": "S.jpg", "qid": "QS"},
+             "Blurry": {"page": "Blurry", "description": "mixed martial artist", "file": "Soft.jpg", "qid": None}}
+    monkeypatch.setattr(R, "lookup_pages", lambda titles, refresh=False: calls.append(("wiki", sorted(titles))) or
+                        {t: pages[t] for t in titles if t in pages})
+    monkeypatch.setattr(R, "wikidata_people", lambda refresh=False: [
+        {"qid": "QA", "label": "A Fighter", "images": ["Big.jpg"], "category": None, "ufc": None, "article": "A Fighter"},
+        {"qid": "QC", "label": "Cat Person", "images": [], "category": "Cat Person", "ufc": "cat-person", "article": None}])
+    info = {"Small.jpg": (300, 300, "CC BY 4.0"), "Big.jpg": (1200, 900, "CC BY-SA 4.0"), "S.jpg": (800, 1000, "CC0"),
+            "Soft.jpg": (500, 700, "CC BY 2.0"), "Cat_Person_2019.jpg": (900, 1200, "CC BY 2.0"), "NoLicence.jpg": (900, 900, "")}
+    monkeypatch.setattr(R, "file_info", lambda files, refresh=False: calls.append(("info", sorted(files))) or {
+        f: {"w": info[f][0], "h": info[f][1], "mime": "image/jpeg", "artist": "Someone", "license": info[f][2],
+            "license_url": ""} for f in files if f in info})
+    monkeypatch.setattr(R, "category_files", lambda cat, refresh=False: ["NoLicence.jpg", "Cat_Person_2019.jpg"])
+    monkeypatch.setattr(R, "_download", lambda url: calls.append(("img", url)) or _photo(400, 300, sharp="Soft" not in url))
+    want = {"a": {"name": "A Fighter", "titles": ["A Fighter", "A Fighter (fighter)"]},
+            "s": {"name": "Same Name", "titles": ["Same Name", "Same Name (fighter)"]},
+            "b": {"name": "Blurry", "titles": ["Blurry"]},
+            "c": {"name": "Cat Person", "titles": ["Cat Person", "Cat Person (fighter)"]},
+            "z": {"name": "Nobody", "titles": ["Nobody", "Nobody (fighter)"]}}
     got = R.photos(want, dt.date(2026, 12, 10))
-    assert got["a"]["photo"]["src"].endswith("a.jpg") and got["a"]["page"] == "A Fighter"
-    assert got["s"]["photo"]["src"].endswith("s.jpg")              # the politician's page was skipped
-    assert got["n"]["photo"] is None                                 # no licence -> no photo
-    assert got["x"]["photo"] is None and got["x"]["page"] == "No Photo"
-    assert got["z"]["photo"] is None and got["z"]["page"] is None
-    # second choices are asked only when the first isn't a fighter's page
-    assert sorted(asked[1]) == ["Nobody (fighter)", "Same Name (fighter)"]
-    # a second run within PHOTO_RECHECK_DAYS asks nothing; after it, everything is checked again
-    asked.clear()
-    R.photos(want, dt.date(2027, 1, 10))
-    assert asked == []
-    R.photos(want, dt.date(2027, 6, 1))
-    assert asked
+    assert got["a"]["photo"]["orig"].endswith("/Big.jpg")             # the lead image is too small: Wikidata's photo
+    assert got["a"]["page"] == "A Fighter"
+    assert got["s"]["photo"]["orig"].endswith("/S.jpg")               # the politician's page was skipped
+    assert (got["s"]["photo"]["fx"], got["s"]["photo"]["fy"]) == (50, 25)   # large and upright: not downloaded
+    assert not any("S.jpg" in c[1] for c in calls if c[0] == "img")
+    assert got["b"]["photo"] is None and got["b"]["page"] == "Blurry"  # its only photo is blurry
+    assert got["c"]["photo"]["orig"].endswith("/Cat_Person_2019.jpg")  # from the Commons category
+    assert got["z"] == {"page": None, "photo": None}
+    ph = got["a"]["photo"]
+    assert 60 <= ph["fx"] <= 85 and ph["credit"] == "Someone" and ph["license"] == "CC BY-SA 4.0"
+    # a second run asks nothing new: every lookup and check is in the cache
+    calls.clear()
+    assert R.photos(want, dt.date(2027, 1, 10)) == got
+    assert [c for c in calls if c[0] != "wiki"] == [] and calls == []
+
+
+def test_photos_stop_when_wikimedia_refuses(tmp_path, monkeypatch):
+    """After MAX_REFUSED 'too many requests' answers nothing more is downloaded, champions and the
+    roster first. A photo that could not be checked is shown for now only if it is large and not wide
+    (framed from the top centre, marked pending); the rest are left out. The next run checks them."""
+    monkeypatch.setattr(R, "PHOTO_CACHE", tmp_path / "photo_cache.json")
+    monkeypatch.setattr(R, "MAX_REFUSED", 2)
+    monkeypatch.setattr(R, "lookup_pages", lambda titles, refresh=False: {
+        t: {"page": t, "description": "mixed martial artist", "file": f"{t}.jpg", "qid": None} for t in titles})
+    monkeypatch.setattr(R, "wikidata_people", lambda refresh=False: [])
+    size = {"u.jpg": (600, 800)}                                     # upright, 600 px: may wait for its check
+    monkeypatch.setattr(R, "file_info", lambda files, refresh=False: {
+        f: {"w": size.get(f, (900, 600))[0], "h": size.get(f, (900, 600))[1], "mime": "image/jpeg", "artist": "",
+            "license": "CC0", "license_url": ""} for f in files})
+    tries = []
+
+    def refuse(url):
+        tries.append(url)
+        r = requests.Response()
+        r.status_code = 429
+        raise requests.HTTPError("429 Client Error: Too Many Requests", response=r)
+    monkeypatch.setattr(R, "_download", refuse)
+    want = {k: {"name": k, "titles": [k], "prio": 2} for k in "pqrsu"}
+    want["s"].update(prio=0, frame=True)                             # the champion is tried first
+    got = R.photos(want, dt.date(2026, 12, 10))
+    assert len(tries) == 2 and "/s.jpg/" in tries[0]
+    assert [k for k, v in got.items() if v["photo"]] == ["u"]
+    assert (got["u"]["photo"]["fx"], got["u"]["photo"]["fy"]) == (50, 25)
+    monkeypatch.setattr(R, "_download", lambda url: _photo(400, 300))   # next run: Wikimedia answers again
+    got = R.photos(want, dt.date(2026, 12, 17))
+    assert all(v["photo"] for v in got.values())
+    assert got["u"]["photo"]["fx"] > 60                               # now checked: framed on the face
+    assert "pending" not in json.loads(R.PHOTO_CACHE.read_text(encoding="utf-8"))["files"]["u.jpg"]
+
+
+def test_read_overrides(tmp_path):
+    f = tmp_path / "o.csv"
+    f.write_text("fighter,commons_file,fx,fy,note\nJosé Aldo,File:Jose Aldo 2019.jpg,,,x\nBruno Silva,B.jpg,,,two of them\n"
+                 "id9,Other.jpg,,,by id\nNobody,N.jpg,,,\nFace Only,,55,20,the check picks the curtains\n", encoding="utf-8")
+    want = {"id1": {"name": "Jose Aldo"}, "id2": {"name": "Bruno Silva"}, "id3": {"name": "Bruno Silva"},
+            "id9": {"name": "Some One"}, "id4": {"name": "Face Only"}}
+    assert R.read_overrides(want, f) == {"id1": {"file": "Jose_Aldo_2019.jpg", "fx": None, "fy": None},
+                                         "id9": {"file": "Other.jpg", "fx": None, "fy": None},
+                                         "id4": {"file": None, "fx": 55, "fy": 20}}
+    assert R.read_overrides(want, tmp_path / "missing.csv") == {}
+    old = tmp_path / "old.csv"                                         # the first version had no fx, fy columns
+    old.write_text("fighter,commons_file,note\nid9,Other.jpg,\n", encoding="utf-8")
+    assert R.read_overrides(want, old) == {"id9": {"file": "Other.jpg", "fx": None, "fy": None}}
+
+
+def test_photos_use_a_face_position_set_by_hand(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "PHOTO_CACHE", tmp_path / "photo_cache.json")
+    monkeypatch.setattr(R, "lookup_pages", lambda titles, refresh=False: {
+        t: {"page": t, "description": "mixed martial artist", "file": "Lead.jpg", "qid": None} for t in titles})
+    monkeypatch.setattr(R, "wikidata_people", lambda refresh=False: [])
+    monkeypatch.setattr(R, "file_info", lambda files, refresh=False: {
+        f: {"w": 900, "h": 600, "mime": "image/jpeg", "artist": "", "license": "" if f == "Other.jpg" else "CC0",
+            "license_url": ""} for f in files})
+    monkeypatch.setattr(R, "_download", lambda url: _photo(400, 300))
+    monkeypatch.setattr(R, "read_overrides", lambda wanted: {"g": {"file": None, "fx": 55, "fy": 20},
+                                                             "h": {"file": "Other.jpg", "fx": 10, "fy": 10}})
+    got = R.photos({"g": {"name": "G", "titles": ["G"]}, "h": {"name": "H", "titles": ["H"]}}, dt.date(2026, 12, 10))
+    assert (got["g"]["photo"]["fx"], got["g"]["photo"]["fy"]) == (55, 20)
+    assert got["h"]["photo"]["fx"] > 60          # set for Other.jpg, which has no free licence: the lead photo is used, framed by its check
 
 
 def test_build_on_the_real_tables(monkeypatch):
