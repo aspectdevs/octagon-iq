@@ -1,0 +1,54 @@
+name,fight_id,date,division,chosen_id,chosen_weight_lb,chosen_nickname,source,scores
+Anthony Romero,041f9b7dd3542fa6,2026-10-03,Featherweight,4419acb81e6f0ea4,145.0,The Bully,weight_age_rule,4419acb81e6f0ea4=0; 6f81399074fcdbba=10
+Bruno Silva,57ff0eb2351979c4,2019-10-05,Bantamweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=10; 12ebd7d157e91701=50
+Bruno Silva,1a2d13834696c4ab,2020-03-14,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,dbb5d682a2d7f584,2020-10-10,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,55bf7f19a132e0fc,2021-03-20,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,b381dc272b32ce03,2021-05-22,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,bb1ac382e0277b3f,2021-06-19,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,fefa96b6d939ffea,2021-10-16,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,9039762cb9f4abdb,2021-12-11,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,226884e46a10865d,2022-03-12,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,38b6ef176439c39b,2022-08-13,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,c3af2b6ab1262fef,2023-03-11,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,d00d5ef4ae0ac01b,2023-04-22,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,9124740fe7816d70,2023-06-24,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,539732694ab2c8d6,2023-10-21,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,77992b8727382373,2024-03-30,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,94541dd979e0b4bd,2024-07-20,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,bde635a4f345bc3e,2024-10-26,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,1a635a5e4551e7d5,2024-12-14,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,6ecfa439ef900bcc,2025-05-10,Middleweight,12ebd7d157e91701,185.0,Blindado,weight_age_rule,12ebd7d157e91701=0; 294aa73dbf37d281=60
+Bruno Silva,b6a87389bdc36a00,2025-06-07,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,668a44403a130043,2025-10-18,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,fc9168fd102e2e66,2026-03-14,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Bruno Silva,20d74ed23d3e9b3a,2026-06-06,Flyweight,294aa73dbf37d281,125.0,Bulldog,weight_age_rule,294aa73dbf37d281=0; 12ebd7d157e91701=60
+Jean Silva,0494ebcee93e717b,2024-01-13,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=77.642
+Jean Silva,2b7883b304b3df1c,2024-06-29,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=82.2416
+Jean Silva,54de03e04f571735,2024-07-13,Lightweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=10; 9211aae062b799d6=72.6249
+Jean Silva,8ef7723b6a8b45e1,2025-02-22,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=88.7577
+Jean Silva,8c540eb4afe8c43e,2025-04-12,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=90.0992
+Jean Silva,de1a3734be60e6a1,2025-09-13,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=94.3155
+Jean Silva,836a188a90e479a5,2026-01-24,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=97.9569
+Jean Silva,034c04e480d87b8f,2026-09-12,Featherweight,52ef95b5860fb28c,145.0,Lord,weight_age_rule,52ef95b5860fb28c=0; 9211aae062b799d6=104.281
+Joey Gomez,18cdc16fc7ab7ce1,2016-01-17,Bantamweight,0778f94eb5d588a5,135.0,KO King,weight_age_rule,0778f94eb5d588a5=0; 3a28e1e641366308=20
+Joey Gomez,187681b2843174b5,2016-09-17,Bantamweight,0778f94eb5d588a5,135.0,KO King,weight_age_rule,0778f94eb5d588a5=0; 3a28e1e641366308=20
+Jose Montanha,64829a32c78ab656,2026-08-08,Heavyweight,4e30f2761b6bd3b5,265.0,Montanha,weight_age_rule,4e30f2761b6bd3b5=0; 1f8cd7634e8286ff=39.1821
+Michael McDonald,c67473192bda50d8,2011-03-26,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=131.3
+Michael McDonald,556952a9520d0ae0,2011-05-28,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=133.025
+Michael McDonald,52f77a9f9eb66ab7,2011-11-19,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=137.817
+Michael McDonald,33a93002fef6c89d,2012-04-21,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=142.033
+Michael McDonald,3dbf17b9946d26db,2013-02-16,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=150.274
+Michael McDonald,8e41d022b55277ae,2013-08-17,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=155.257
+Michael McDonald,00566b4d89565373,2013-12-14,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=158.515
+Michael McDonald,a19d619f1b9bee7b,2016-01-02,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=179.021
+Michael McDonald,08c6b88ac22717ed,2016-07-13,Bantamweight,d0314416a7f26527,135.0,Mayday,weight_age_rule,d0314416a7f26527=0; d52ef694108f8235=184.305
+Mike Davis,c2bcdcc472228768,2019-04-27,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,6a0217099efee13f,2019-10-12,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,031e6624f96aceb8,2021-01-20,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,330506571d2778b1,2022-10-01,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,4f20f3ada1489823,2024-03-16,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,775788423f5eeb99,2025-02-01,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,7f33fbdc35afd721,2025-07-12,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Mike Davis,3859314324918eeb,2026-07-25,Lightweight,fb3e61720be4690c,155.0,Beast Boy,weight_age_rule,fb3e61720be4690c=0; c8661e204c66f325=50
+Victor Valenzuela,2e7f8d0ad385876d,2026-04-25,Welterweight,078695e385ec2f57,170.0,Psicosis,weight_age_rule,078695e385ec2f57=0; de277a4abcfeea46=15

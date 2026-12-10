@@ -1,0 +1,14 @@
+# Downloaded inputs: every run fetches them fresh, and they aren't ours to republish
+# (ufcstats CSVs, the historical odds file, cached Wikipedia / BestFightOdds pages).
+data/raw/
+
+# Rebuilt from data/raw by the pipeline on every run
+data/processed/
+
+# Python and tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.claude/

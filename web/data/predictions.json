@@ -1,0 +1,6541 @@
+{
+ "generated_at": "2026-12-10T05:00:42Z",
+ "disclaimer": "Analysis only, not betting advice.",
+ "data_through": "2026-11-21",
+ "data_status": {
+  "results_through": "2026-11-21",
+  "checked_on": "2026-12-09",
+  "missing_events": [
+   {
+    "name": "UFC Fight Night: Adesanya vs. Kopylov",
+    "date": "2026-12-05"
+   }
+  ],
+  "rule": "Completed UFC events listed on Wikipedia, more than 2 days old, that are later than the last event in the fight data. Their results, ratings and stats are not in the model's inputs yet."
+ },
+ "model": {
+  "name": "logreg-calibrated",
+  "kind": "logreg",
+  "n_features": 60,
+  "description": "Logistic regression on red-minus-blue differences of 60 pre-fight features, no intercept, then divided by a temperature fitted on 2023 bouts.",
+  "temperature": 1.0164,
+  "test_log_loss": 0.6392,
+  "test_accuracy": 0.64,
+  "test_bouts": 1539,
+  "test_period": [
+   "2024-01-13",
+   "2026-11-21"
+  ],
+  "chosen_after_test": true,
+  "preregistered": {
+   "name": "7-feature logistic + calibration",
+   "test_log_loss": 0.6483,
+   "test_accuracy": 0.6173
+  },
+  "market_same_bouts": {
+   "n": 996,
+   "market_log_loss": 0.5816,
+   "model_log_loss": 0.6317,
+   "market_accuracy": 0.6973,
+   "model_accuracy": 0.6496
+  },
+  "trained_from": "2005-01-01",
+  "trained_through": "2026-11-21",
+  "train_bouts": 8426,
+  "tested_copy_trained": [
+   "2005-01-01",
+   "2022"
+  ],
+  "weights_note": "Weight = change in the score for a typical-sized difference (one standard deviation of red minus blue). Related features share credit, so read the group totals.",
+  "weights": [
+   {
+    "feature": "Age",
+    "code": "d_age",
+    "group": "Age",
+    "weight": -0.3309,
+    "typical_difference": "5.3 years"
+   },
+   {
+    "feature": "Elo rating",
+    "code": "d_elo",
+    "group": "Elo and record",
+    "weight": 0.2725,
+    "typical_difference": "74 Elo points"
+   },
+   {
+    "feature": "UFC debut",
+    "code": "d_debut",
+    "group": "UFC debut",
+    "weight": -0.1326,
+    "typical_difference": "one fighter is, the other isn't"
+   },
+   {
+    "feature": "Avg. opponent Elo",
+    "code": "d_opp_elo_avg",
+    "group": "Strength of past opponents",
+    "weight": 0.1246,
+    "typical_difference": "49 Elo points"
+   },
+   {
+    "feature": "Sig. strikes absorbed / min (last 5)",
+    "code": "d_sapm_l5",
+    "group": "Striking defense",
+    "weight": -0.0921,
+    "typical_difference": "2.10"
+   },
+   {
+    "feature": "UFC win rate",
+    "code": "d_win_rate",
+    "group": "Elo and record",
+    "weight": -0.0859,
+    "typical_difference": "27 percentage points"
+   },
+   {
+    "feature": "Takedowns / 15 min (career)",
+    "code": "d_td15_car",
+    "group": "Takedowns",
+    "weight": 0.0841,
+    "typical_difference": "2.20"
+   },
+   {
+    "feature": "Win streak",
+    "code": "d_win_streak",
+    "group": "Elo and record",
+    "weight": 0.0671,
+    "typical_difference": "1.85"
+   },
+   {
+    "feature": "Reach",
+    "code": "d_reach_in",
+    "group": "Size (height and reach)",
+    "weight": 0.0644,
+    "typical_difference": "3.2 inches"
+   },
+   {
+    "feature": "Sig. strikes landed / min (career)",
+    "code": "d_slpm_car",
+    "group": "Striking output",
+    "weight": 0.0617,
+    "typical_difference": "2.33"
+   },
+   {
+    "feature": "Southpaw",
+    "code": "d_southpaw",
+    "group": "Stance",
+    "weight": 0.0587,
+    "typical_difference": "one fighter is, the other isn't"
+   },
+   {
+    "feature": "Takedowns / 15 min (last 3)",
+    "code": "d_td15_l3",
+    "group": "Takedowns",
+    "weight": -0.0559,
+    "typical_difference": "2.40"
+   },
+   {
+    "feature": "Takedowns / 15 min (recent form)",
+    "code": "d_td15_ewm",
+    "group": "Takedowns",
+    "weight": 0.053,
+    "typical_difference": "2.23"
+   },
+   {
+    "feature": "Losses by finish (share)",
+    "code": "d_finished_loss_share",
+    "group": "Durability",
+    "weight": -0.053,
+    "typical_difference": "39 percentage points"
+   },
+   {
+    "feature": "Sig. strikes absorbed / min (recent form)",
+    "code": "d_sapm_ewm",
+    "group": "Striking defense",
+    "weight": -0.0503,
+    "typical_difference": "2.06"
+   },
+   {
+    "feature": "Takedown accuracy (last 5)",
+    "code": "d_td_acc_l5",
+    "group": "Takedowns",
+    "weight": -0.0461,
+    "typical_difference": "29 percentage points"
+   },
+   {
+    "feature": "Striking defense (recent form)",
+    "code": "d_str_def_ewm",
+    "group": "Striking defense",
+    "weight": 0.0442,
+    "typical_difference": "12 percentage points"
+   },
+   {
+    "feature": "Sig. strikes landed / min (recent form)",
+    "code": "d_slpm_ewm",
+    "group": "Striking output",
+    "weight": 0.042,
+    "typical_difference": "2.37"
+   },
+   {
+    "feature": "Takedowns / 15 min (last 5)",
+    "code": "d_td15_l5",
+    "group": "Takedowns",
+    "weight": 0.0414,
+    "typical_difference": "2.28"
+   },
+   {
+    "feature": "Striking defense (last 5)",
+    "code": "d_str_def_l5",
+    "group": "Striking defense",
+    "weight": 0.0414,
+    "typical_difference": "12 percentage points"
+   },
+   {
+    "feature": "Knockdowns / 15 min (last 5)",
+    "code": "d_kd15_l5",
+    "group": "Finishing power",
+    "weight": -0.0384,
+    "typical_difference": "3.94"
+   },
+   {
+    "feature": "UFC fights",
+    "code": "d_n_fights",
+    "group": "Elo and record",
+    "weight": -0.036,
+    "typical_difference": "6.89"
+   },
+   {
+    "feature": "Striking accuracy (career)",
+    "code": "d_str_acc_car",
+    "group": "Striking accuracy",
+    "weight": 0.0321,
+    "typical_difference": "12 percentage points"
+   },
+   {
+    "feature": "Wins by finish (share)",
+    "code": "d_finish_win_share",
+    "group": "Finishing power",
+    "weight": 0.0307,
+    "typical_difference": "36 percentage points"
+   },
+   {
+    "feature": "Takedown accuracy (career)",
+    "code": "d_td_acc_car",
+    "group": "Takedowns",
+    "weight": 0.0306,
+    "typical_difference": "26 percentage points"
+   },
+   {
+    "feature": "Sub attempts / 15 min (career)",
+    "code": "d_sub15_car",
+    "group": "Control and submissions",
+    "weight": -0.0304,
+    "typical_difference": "1.78"
+   },
+   {
+    "feature": "Days since last fight",
+    "code": "d_days_since_last",
+    "group": "Time since last fight",
+    "weight": -0.0302,
+    "typical_difference": "241 days"
+   },
+   {
+    "feature": "Knockdowns / 15 min (career)",
+    "code": "d_kd15_car",
+    "group": "Finishing power",
+    "weight": -0.0301,
+    "typical_difference": "3.92"
+   },
+   {
+    "feature": "Striking defense (career)",
+    "code": "d_str_def_car",
+    "group": "Striking defense",
+    "weight": 0.0294,
+    "typical_difference": "12 percentage points"
+   },
+   {
+    "feature": "Takedown defense (last 3)",
+    "code": "d_td_def_l3",
+    "group": "Takedown defense",
+    "weight": 0.0286,
+    "typical_difference": "31 percentage points"
+   },
+   {
+    "feature": "Sig. strikes landed / min (last 3)",
+    "code": "d_slpm_l3",
+    "group": "Striking output",
+    "weight": 0.0282,
+    "typical_difference": "2.57"
+   },
+   {
+    "feature": "UFC losses",
+    "code": "d_losses",
+    "group": "Elo and record",
+    "weight": -0.028,
+    "typical_difference": "3.00"
+   },
+   {
+    "feature": "Takedown defense (last 5)",
+    "code": "d_td_def_l5",
+    "group": "Takedown defense",
+    "weight": 0.0278,
+    "typical_difference": "29 percentage points"
+   },
+   {
+    "feature": "Wins by submission (share)",
+    "code": "d_sub_win_share",
+    "group": "Finishing power",
+    "weight": 0.0271,
+    "typical_difference": "31 percentage points"
+   },
+   {
+    "feature": "Striking accuracy (recent form)",
+    "code": "d_str_acc_ewm",
+    "group": "Striking accuracy",
+    "weight": 0.0247,
+    "typical_difference": "12 percentage points"
+   },
+   {
+    "feature": "Control time share (recent form)",
+    "code": "d_ctrl_share_ewm",
+    "group": "Control and submissions",
+    "weight": 0.0246,
+    "typical_difference": "20 percentage points"
+   },
+   {
+    "feature": "Knockdowns / 15 min (recent form)",
+    "code": "d_kd15_ewm",
+    "group": "Finishing power",
+    "weight": -0.0236,
+    "typical_difference": "3.92"
+   },
+   {
+    "feature": "Sub attempts / 15 min (last 5)",
+    "code": "d_sub15_l5",
+    "group": "Control and submissions",
+    "weight": -0.0234,
+    "typical_difference": "1.79"
+   },
+   {
+    "feature": "Switch stance",
+    "code": "d_switch",
+    "group": "Stance",
+    "weight": 0.0233,
+    "typical_difference": "one fighter is, the other isn't"
+   },
+   {
+    "feature": "Sig. strikes absorbed / min (career)",
+    "code": "d_sapm_car",
+    "group": "Striking defense",
+    "weight": -0.0222,
+    "typical_difference": "2.00"
+   },
+   {
+    "feature": "Takedown accuracy (last 3)",
+    "code": "d_td_acc_l3",
+    "group": "Takedowns",
+    "weight": -0.0212,
+    "typical_difference": "31 percentage points"
+   },
+   {
+    "feature": "Sig. strikes absorbed / min (last 3)",
+    "code": "d_sapm_l3",
+    "group": "Striking defense",
+    "weight": -0.0212,
+    "typical_difference": "2.25"
+   },
+   {
+    "feature": "Striking defense (last 3)",
+    "code": "d_str_def_l3",
+    "group": "Striking defense",
+    "weight": -0.0207,
+    "typical_difference": "13 percentage points"
+   },
+   {
+    "feature": "Takedown defense (career)",
+    "code": "d_td_def_car",
+    "group": "Takedown defense",
+    "weight": 0.017,
+    "typical_difference": "27 percentage points"
+   },
+   {
+    "feature": "Height",
+    "code": "d_height_in",
+    "group": "Size (height and reach)",
+    "weight": 0.0163,
+    "typical_difference": "2.5 inches"
+   },
+   {
+    "feature": "Control time share (last 3)",
+    "code": "d_ctrl_share_l3",
+    "group": "Control and submissions",
+    "weight": -0.0152,
+    "typical_difference": "22 percentage points"
+   },
+   {
+    "feature": "Knockdowns / 15 min (last 3)",
+    "code": "d_kd15_l3",
+    "group": "Finishing power",
+    "weight": 0.0144,
+    "typical_difference": "3.99"
+   },
+   {
+    "feature": "UFC wins",
+    "code": "d_wins",
+    "group": "Elo and record",
+    "weight": -0.0143,
+    "typical_difference": "4.21"
+   },
+   {
+    "feature": "UFC minutes fought",
+    "code": "d_minutes_car",
+    "group": "Elo and record",
+    "weight": 0.0135,
+    "typical_difference": "81.33"
+   },
+   {
+    "feature": "Sub attempts / 15 min (recent form)",
+    "code": "d_sub15_ewm",
+    "group": "Control and submissions",
+    "weight": 0.0125,
+    "typical_difference": "1.77"
+   },
+   {
+    "feature": "Sig. strikes landed / min (last 5)",
+    "code": "d_slpm_l5",
+    "group": "Striking output",
+    "weight": 0.0109,
+    "typical_difference": "2.42"
+   },
+   {
+    "feature": "Control time share (last 5)",
+    "code": "d_ctrl_share_l5",
+    "group": "Control and submissions",
+    "weight": 0.0097,
+    "typical_difference": "21 percentage points"
+   },
+   {
+    "feature": "Wins by KO/TKO (share)",
+    "code": "d_ko_win_share",
+    "group": "Finishing power",
+    "weight": 0.0075,
+    "typical_difference": "34 percentage points"
+   },
+   {
+    "feature": "Losing streak",
+    "code": "d_loss_streak",
+    "group": "Elo and record",
+    "weight": 0.0075,
+    "typical_difference": "0.99"
+   },
+   {
+    "feature": "Control time share (career)",
+    "code": "d_ctrl_share_car",
+    "group": "Control and submissions",
+    "weight": -0.0067,
+    "typical_difference": "20 percentage points"
+   },
+   {
+    "feature": "Takedown accuracy (recent form)",
+    "code": "d_td_acc_ewm",
+    "group": "Takedowns",
+    "weight": -0.0065,
+    "typical_difference": "27 percentage points"
+   },
+   {
+    "feature": "Sub attempts / 15 min (last 3)",
+    "code": "d_sub15_l3",
+    "group": "Control and submissions",
+    "weight": -0.0057,
+    "typical_difference": "1.89"
+   },
+   {
+    "feature": "Takedown defense (recent form)",
+    "code": "d_td_def_ewm",
+    "group": "Takedown defense",
+    "weight": 0.0054,
+    "typical_difference": "27 percentage points"
+   },
+   {
+    "feature": "Striking accuracy (last 3)",
+    "code": "d_str_acc_l3",
+    "group": "Striking accuracy",
+    "weight": -0.0048,
+    "typical_difference": "13 percentage points"
+   },
+   {
+    "feature": "Striking accuracy (last 5)",
+    "code": "d_str_acc_l5",
+    "group": "Striking accuracy",
+    "weight": -0.0043,
+    "typical_difference": "12 percentage points"
+   }
+  ],
+  "groups": [
+   {
+    "group": "Elo and record",
+    "shows": "Elo rating",
+    "includes": [
+     "Elo rating",
+     "UFC fights",
+     "UFC wins",
+     "UFC losses",
+     "UFC minutes fought",
+     "UFC win rate",
+     "Win streak",
+     "Losing streak"
+    ],
+    "n_features": 8,
+    "avg_push_test": 0.1772
+   },
+   {
+    "group": "Age",
+    "shows": "Age on fight night",
+    "includes": [
+     "Age"
+    ],
+    "n_features": 1,
+    "avg_push_test": 0.2435
+   },
+   {
+    "group": "UFC debut",
+    "shows": "UFC debut",
+    "includes": [
+     "UFC debut"
+    ],
+    "n_features": 1,
+    "avg_push_test": 0.0497
+   },
+   {
+    "group": "Strength of past opponents",
+    "shows": "Average Elo of past UFC opponents",
+    "includes": [
+     "Avg. opponent Elo"
+    ],
+    "n_features": 1,
+    "avg_push_test": 0.0904
+   },
+   {
+    "group": "Time since last fight",
+    "shows": "Days since last UFC bout",
+    "includes": [
+     "Days since last fight"
+    ],
+    "n_features": 1,
+    "avg_push_test": 0.0078
+   },
+   {
+    "group": "Size (height and reach)",
+    "shows": "Reach",
+    "includes": [
+     "Height",
+     "Reach"
+    ],
+    "n_features": 2,
+    "avg_push_test": 0.0609
+   },
+   {
+    "group": "Stance",
+    "shows": "Stance",
+    "includes": [
+     "Southpaw",
+     "Switch stance"
+    ],
+    "n_features": 2,
+    "avg_push_test": 0.04
+   },
+   {
+    "group": "Striking output",
+    "shows": "Sig. strikes landed per minute (UFC career)",
+    "includes": [
+     "Sig. strikes landed / min"
+    ],
+    "n_features": 4,
+    "avg_push_test": 0.0943
+   },
+   {
+    "group": "Striking accuracy",
+    "shows": "Striking accuracy (UFC career)",
+    "includes": [
+     "Striking accuracy"
+    ],
+    "n_features": 4,
+    "avg_push_test": 0.0178
+   },
+   {
+    "group": "Striking defense",
+    "shows": "Striking defense (UFC career)",
+    "includes": [
+     "Striking defense",
+     "Sig. strikes absorbed / min"
+    ],
+    "n_features": 8,
+    "avg_push_test": 0.1535
+   },
+   {
+    "group": "Finishing power",
+    "shows": "Share of UFC wins by finish",
+    "includes": [
+     "Wins by finish (share)",
+     "Wins by KO/TKO (share)",
+     "Wins by submission (share)",
+     "Knockdowns / 15 min"
+    ],
+    "n_features": 7,
+    "avg_push_test": 0.0315
+   },
+   {
+    "group": "Durability",
+    "shows": "Share of UFC losses by finish",
+    "includes": [
+     "Losses by finish (share)"
+    ],
+    "n_features": 1,
+    "avg_push_test": 0.0365
+   },
+   {
+    "group": "Takedowns",
+    "shows": "Takedowns per 15 min (UFC career)",
+    "includes": [
+     "Takedowns / 15 min",
+     "Takedown accuracy"
+    ],
+    "n_features": 8,
+    "avg_push_test": 0.0573
+   },
+   {
+    "group": "Takedown defense",
+    "shows": "Takedown defense (UFC career)",
+    "includes": [
+     "Takedown defense"
+    ],
+    "n_features": 4,
+    "avg_push_test": 0.0411
+   },
+   {
+    "group": "Control and submissions",
+    "shows": "Share of fight time in control (UFC career)",
+    "includes": [
+     "Control time share",
+     "Sub attempts / 15 min"
+    ],
+    "n_features": 8,
+    "avg_push_test": 0.0265
+   }
+  ]
+ },
+ "event": {
+  "name": "UFC 335: Oliveira vs. Lopes",
+  "date": "2026-12-12",
+  "location": "Las Vegas, NV",
+  "venue": "T-Mobile Arena"
+ },
+ "fighters": [
+  {
+   "id": "07225ba28ae309b6",
+   "name": "Charles Oliveira",
+   "ufcstats_name": "Charles Oliveira",
+   "nickname": "Do Bronxs",
+   "record": "25-11-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 1,
+   "ufc_fights": 37,
+   "debut": false,
+   "last_fight": "2026-03-07",
+   "age": 37,
+   "height_in": 70.0,
+   "reach_in": 74.0,
+   "stance": "Orthodox",
+   "division": "Lightweight",
+   "elo": 1868,
+   "elo_history": [
+    1874,
+    1830,
+    1842,
+    1808,
+    1832,
+    1868
+   ],
+   "skills": {
+    "striking": 59,
+    "power": 50,
+    "wrestling": 81,
+    "grappling": 98,
+    "defense": 12,
+    "cardio": 36
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 3.2818,
+    "str_acc": 0.5495,
+    "kd15": 0.406,
+    "ko_rate": 0.1105,
+    "td15": 2.2516,
+    "td_acc": 0.3969,
+    "ctrl_share": 0.3389,
+    "sub15": 2.4942,
+    "str_def": 0.4933,
+    "td_def": 0.5561,
+    "late_vs_r1": 0.804,
+    "dec_win_rate": 0.6492
+   },
+   "tape": {
+    "sig_str_per_min": 3.23,
+    "str_acc_pct": 56.0,
+    "td_per_15": 2.29,
+    "td_def_pct": 55.0,
+    "sub_att_per_15": 2.59,
+    "finish_rate_pct": 84.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/07225ba28ae309b6"
+  },
+  {
+   "id": "f166e93d04a8c274",
+   "name": "Diego Lopes",
+   "ufcstats_name": "Diego Lopes",
+   "nickname": "",
+   "record": "7-3-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 10,
+   "debut": false,
+   "last_fight": "2026-06-14",
+   "age": 31,
+   "height_in": 71.0,
+   "reach_in": 72.0,
+   "stance": "Orthodox",
+   "division": "Lightweight",
+   "elo": 1730,
+   "elo_history": [
+    1672,
+    1710,
+    1688,
+    1721,
+    1700,
+    1730
+   ],
+   "skills": {
+    "striking": 42,
+    "power": 88,
+    "wrestling": 46,
+    "grappling": 55,
+    "defense": 40,
+    "cardio": 24
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 3.9773,
+    "str_acc": 0.4697,
+    "kd15": 0.7258,
+    "ko_rate": 0.3816,
+    "td15": 0.9695,
+    "td_acc": 0.4431,
+    "ctrl_share": 0.1197,
+    "sub15": 0.9711,
+    "str_def": 0.4802,
+    "td_def": 0.7305,
+    "late_vs_r1": 1.0153,
+    "dec_win_rate": 0.4241
+   },
+   "tape": {
+    "sig_str_per_min": 3.94,
+    "str_acc_pct": 47.0,
+    "td_per_15": 0.9,
+    "td_def_pct": 74.0,
+    "sub_att_per_15": 1.02,
+    "finish_rate_pct": 71.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/f166e93d04a8c274"
+  },
+  {
+   "id": "e5549c82bfb5582d",
+   "name": "Alex Pereira",
+   "ufcstats_name": "Alex Pereira",
+   "nickname": "Poatan",
+   "record": "10-3-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 13,
+   "debut": false,
+   "last_fight": "2026-06-14",
+   "age": 39,
+   "height_in": 76.0,
+   "reach_in": 79.0,
+   "stance": "Orthodox",
+   "division": "Heavyweight",
+   "elo": 1802,
+   "elo_history": [
+    1796,
+    1820,
+    1836,
+    1801,
+    1836,
+    1802
+   ],
+   "skills": {
+    "striking": 95,
+    "power": 89,
+    "wrestling": 12,
+    "grappling": 27,
+    "defense": 80,
+    "cardio": 82
+   },
+   "skills_pool": {
+    "division": "Heavyweight",
+    "fighters": 71
+   },
+   "skills_inputs": {
+    "slpm": 4.9086,
+    "str_acc": 0.6043,
+    "kd15": 0.721,
+    "ko_rate": 0.593,
+    "td15": 0.2207,
+    "td_acc": 0.4378,
+    "ctrl_share": 0.0365,
+    "sub15": 0.2194,
+    "str_def": 0.5249,
+    "td_def": 0.7917,
+    "late_vs_r1": 1.2158,
+    "dec_win_rate": 0.652
+   },
+   "tape": {
+    "sig_str_per_min": 5.01,
+    "str_acc_pct": 61.0,
+    "td_per_15": 0.11,
+    "td_def_pct": 80.0,
+    "sub_att_per_15": 0.22,
+    "finish_rate_pct": 80.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/e5549c82bfb5582d"
+  },
+  {
+   "id": "f14cf73e51b29254",
+   "name": "Sergei Pavlovich",
+   "ufcstats_name": "Sergei Pavlovich",
+   "nickname": "",
+   "record": "9-3-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 12,
+   "debut": false,
+   "last_fight": "2026-05-30",
+   "age": 34,
+   "height_in": 75.0,
+   "reach_in": 84.0,
+   "stance": "Southpaw",
+   "division": "Heavyweight",
+   "elo": 1747,
+   "elo_history": [
+    1726,
+    1692,
+    1666,
+    1699,
+    1728,
+    1747
+   ],
+   "skills": {
+    "striking": 35,
+    "power": 96,
+    "wrestling": 29,
+    "grappling": 11,
+    "defense": 85,
+    "cardio": 41
+   },
+   "skills_pool": {
+    "division": "Heavyweight",
+    "fighters": 71
+   },
+   "skills_inputs": {
+    "slpm": 4.3953,
+    "str_acc": 0.4571,
+    "kd15": 1.6084,
+    "ko_rate": 0.5616,
+    "td15": 0.6251,
+    "td_acc": 0.2923,
+    "ctrl_share": 0.1356,
+    "sub15": 0.0488,
+    "str_def": 0.5541,
+    "td_def": 0.7151,
+    "late_vs_r1": 0.7454,
+    "dec_win_rate": 0.652
+   },
+   "tape": {
+    "sig_str_per_min": 4.49,
+    "str_acc_pct": 45.0,
+    "td_per_15": 0.47,
+    "td_def_pct": 75.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 78.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/f14cf73e51b29254"
+  },
+  {
+   "id": "792be9a24df82ed6",
+   "name": "Brandon Moreno",
+   "ufcstats_name": "Brandon Moreno",
+   "nickname": "The Assassin Baby",
+   "record": "12-7-2",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 21,
+   "debut": false,
+   "last_fight": "2026-09-12",
+   "age": 33,
+   "height_in": 67.0,
+   "reach_in": 70.0,
+   "stance": "Orthodox",
+   "division": "Flyweight",
+   "elo": 1669,
+   "elo_history": [
+    1677,
+    1708,
+    1730,
+    1694,
+    1648,
+    1669
+   ],
+   "skills": {
+    "striking": 49,
+    "power": 57,
+    "wrestling": 59,
+    "grappling": 45,
+    "defense": 86,
+    "cardio": 43
+   },
+   "skills_pool": {
+    "division": "Flyweight",
+    "fighters": 67
+   },
+   "skills_inputs": {
+    "slpm": 3.8605,
+    "str_acc": 0.4407,
+    "kd15": 0.1757,
+    "ko_rate": 0.1422,
+    "td15": 1.4053,
+    "td_acc": 0.4107,
+    "ctrl_share": 0.1812,
+    "sub15": 0.3907,
+    "str_def": 0.5975,
+    "td_def": 0.6726,
+    "late_vs_r1": 1.2256,
+    "dec_win_rate": 0.5051
+   },
+   "tape": {
+    "sig_str_per_min": 3.86,
+    "str_acc_pct": 44.0,
+    "td_per_15": 1.39,
+    "td_def_pct": 67.0,
+    "sub_att_per_15": 0.38,
+    "finish_rate_pct": 50.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/792be9a24df82ed6"
+  },
+  {
+   "id": "814e5233e2acf2ee",
+   "name": "Charles Johnson",
+   "ufcstats_name": "Charles Johnson",
+   "nickname": "InnerG",
+   "record": "9-7-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 16,
+   "debut": false,
+   "last_fight": "2026-08-15",
+   "age": 35,
+   "height_in": 69.0,
+   "reach_in": 70.0,
+   "stance": "Switch",
+   "division": "Flyweight",
+   "elo": 1591,
+   "elo_history": [
+    1558,
+    1592,
+    1558,
+    1589,
+    1565,
+    1591
+   ],
+   "skills": {
+    "striking": 93,
+    "power": 72,
+    "wrestling": 5,
+    "grappling": 14,
+    "defense": 66,
+    "cardio": 61
+   },
+   "skills_pool": {
+    "division": "Flyweight",
+    "fighters": 67
+   },
+   "skills_inputs": {
+    "slpm": 4.5471,
+    "str_acc": 0.4935,
+    "kd15": 0.2991,
+    "ko_rate": 0.1841,
+    "td15": 0.5331,
+    "td_acc": 0.1698,
+    "ctrl_share": 0.0686,
+    "sub15": 0.4585,
+    "str_def": 0.5547,
+    "td_def": 0.668,
+    "late_vs_r1": 1.5583,
+    "dec_win_rate": 0.506
+   },
+   "tape": {
+    "sig_str_per_min": 4.6,
+    "str_acc_pct": 50.0,
+    "td_per_15": 0.44,
+    "td_def_pct": 67.0,
+    "sub_att_per_15": 0.44,
+    "finish_rate_pct": 44.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/814e5233e2acf2ee"
+  },
+  {
+   "id": "887961364be5ceb3",
+   "name": "King Green",
+   "ufcstats_name": "King Green",
+   "nickname": "",
+   "record": "17-13-1",
+   "record_scope": "UFC bouts only",
+   "no_contests": 1,
+   "ufc_fights": 32,
+   "debut": false,
+   "last_fight": "2026-10-03",
+   "age": 40,
+   "height_in": 70.0,
+   "reach_in": 71.0,
+   "stance": "Orthodox",
+   "division": "Lightweight",
+   "elo": 1645,
+   "elo_history": [
+    1595,
+    1618,
+    1641,
+    1659,
+    1684,
+    1645
+   ],
+   "skills": {
+    "striking": 98,
+    "power": 51,
+    "wrestling": 57,
+    "grappling": 30,
+    "defense": 86,
+    "cardio": 77
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 6.4867,
+    "str_acc": 0.534,
+    "kd15": 0.3248,
+    "ko_rate": 0.1575,
+    "td15": 1.254,
+    "td_acc": 0.444,
+    "ctrl_share": 0.1443,
+    "sub15": 0.2879,
+    "str_def": 0.6115,
+    "td_def": 0.6908,
+    "late_vs_r1": 1.2945,
+    "dec_win_rate": 0.5965
+   },
+   "tape": {
+    "sig_str_per_min": 6.59,
+    "str_acc_pct": 54.0,
+    "td_per_15": 1.24,
+    "td_def_pct": 69.0,
+    "sub_att_per_15": 0.28,
+    "finish_rate_pct": 47.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/887961364be5ceb3"
+  },
+  {
+   "id": "7026eca45f65377b",
+   "name": "Jared Gordon",
+   "ufcstats_name": "Jared Gordon",
+   "nickname": "Flash",
+   "record": "9-9-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 1,
+   "ufc_fights": 19,
+   "debut": false,
+   "last_fight": "2026-11-14",
+   "age": 38,
+   "height_in": 69.0,
+   "reach_in": 68.0,
+   "stance": "Orthodox",
+   "division": "Lightweight",
+   "elo": 1537,
+   "elo_history": [
+    1631,
+    1599,
+    1630,
+    1593,
+    1562,
+    1537
+   ],
+   "skills": {
+    "striking": 91,
+    "power": 35,
+    "wrestling": 68,
+    "grappling": 40,
+    "defense": 61,
+    "cardio": 89
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 5.1883,
+    "str_acc": 0.53,
+    "kd15": 0.1643,
+    "ko_rate": 0.1599,
+    "td15": 2.0281,
+    "td_acc": 0.3464,
+    "ctrl_share": 0.3393,
+    "sub15": 0.038,
+    "str_def": 0.5553,
+    "td_def": 0.6081,
+    "late_vs_r1": 1.3536,
+    "dec_win_rate": 0.6544
+   },
+   "tape": {
+    "sig_str_per_min": 5.26,
+    "str_acc_pct": 53.0,
+    "td_per_15": 2.06,
+    "td_def_pct": 60.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 33.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/7026eca45f65377b"
+  },
+  {
+   "id": "fdd22e895a70e4a8",
+   "name": "Damian Pinas",
+   "ufcstats_name": "Damian Pinas",
+   "nickname": "The Baba Yaga",
+   "record": "3-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 3,
+   "debut": false,
+   "last_fight": "2026-10-03",
+   "age": 24,
+   "height_in": 73.0,
+   "reach_in": 79.0,
+   "stance": "Orthodox",
+   "division": "Light Heavyweight",
+   "elo": 1623,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1548,
+    1594,
+    1623
+   ],
+   "skills": {
+    "striking": 84,
+    "power": 99,
+    "wrestling": 35,
+    "grappling": 54,
+    "defense": 53,
+    "cardio": 64
+   },
+   "skills_pool": {
+    "division": "Light Heavyweight",
+    "fighters": 65
+   },
+   "skills_inputs": {
+    "slpm": 4.4073,
+    "str_acc": 0.5697,
+    "kd15": 2.878,
+    "ko_rate": 0.8152,
+    "td15": 0.7078,
+    "td_acc": 0.2621,
+    "ctrl_share": 0.1462,
+    "sub15": 0.2353,
+    "str_def": 0.4645,
+    "td_def": 0.79,
+    "late_vs_r1": 1.0675,
+    "dec_win_rate": 0.5319
+   },
+   "tape": {
+    "sig_str_per_min": 5.3,
+    "str_acc_pct": 71.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 86.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/fdd22e895a70e4a8"
+  },
+  {
+   "id": "54c2576b7f2f1f57",
+   "name": "Christopher Ewert",
+   "ufcstats_name": "Chris Ewert",
+   "nickname": "El Tanke",
+   "record": "0-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 0,
+   "debut": true,
+   "last_fight": null,
+   "age": 33,
+   "height_in": 72.0,
+   "reach_in": 75.0,
+   "stance": "Orthodox",
+   "division": "Light Heavyweight",
+   "elo": 1500,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1500
+   ],
+   "skills": null,
+   "skills_pool": null,
+   "skills_inputs": null,
+   "tape": null,
+   "ufcstats_url": "http://ufcstats.com/fighter-details/54c2576b7f2f1f57"
+  },
+  {
+   "id": "60425d07ef4b91a7",
+   "name": "Kyler Phillips",
+   "ufcstats_name": "Kyler Phillips",
+   "nickname": "The Matrix",
+   "record": "6-4-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 10,
+   "debut": false,
+   "last_fight": "2026-04-18",
+   "age": 31,
+   "height_in": 68.0,
+   "reach_in": 72.0,
+   "stance": "Orthodox",
+   "division": "Bantamweight",
+   "elo": 1579,
+   "elo_history": [
+    1622,
+    1650,
+    1680,
+    1644,
+    1614,
+    1579
+   ],
+   "skills": {
+    "striking": 53,
+    "power": 51,
+    "wrestling": 84,
+    "grappling": 57,
+    "defense": 84,
+    "cardio": 11
+   },
+   "skills_pool": {
+    "division": "Bantamweight",
+    "fighters": 112
+   },
+   "skills_inputs": {
+    "slpm": 4.6174,
+    "str_acc": 0.4321,
+    "kd15": 0.2312,
+    "ko_rate": 0.106,
+    "td15": 2.7267,
+    "td_acc": 0.4636,
+    "ctrl_share": 0.2046,
+    "sub15": 0.3413,
+    "str_def": 0.5865,
+    "td_def": 0.7417,
+    "late_vs_r1": 0.8106,
+    "dec_win_rate": 0.5037
+   },
+   "tape": {
+    "sig_str_per_min": 4.68,
+    "str_acc_pct": 43.0,
+    "td_per_15": 2.84,
+    "td_def_pct": 75.0,
+    "sub_att_per_15": 0.33,
+    "finish_rate_pct": 33.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/60425d07ef4b91a7"
+  },
+  {
+   "id": "d776b5814f2400b4",
+   "name": "Ethyn Ewing",
+   "ufcstats_name": "Ethyn Ewing",
+   "nickname": "The Professor Finesser",
+   "record": "2-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 2,
+   "debut": false,
+   "last_fight": "2026-04-04",
+   "age": 28,
+   "height_in": null,
+   "reach_in": null,
+   "stance": null,
+   "division": "Bantamweight",
+   "elo": 1618,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1560,
+    1618
+   ],
+   "skills": {
+    "striking": 97,
+    "power": 85,
+    "wrestling": 66,
+    "grappling": 14,
+    "defense": 98,
+    "cardio": 95
+   },
+   "skills_pool": {
+    "division": "Bantamweight",
+    "fighters": 112
+   },
+   "skills_inputs": {
+    "slpm": 6.2372,
+    "str_acc": 0.5303,
+    "kd15": 0.4858,
+    "ko_rate": 0.3885,
+    "td15": 1.6992,
+    "td_acc": 0.4822,
+    "ctrl_share": 0.1088,
+    "sub15": 0.169,
+    "str_def": 0.6118,
+    "td_def": 0.9034,
+    "late_vs_r1": 1.6773,
+    "dec_win_rate": 0.7667
+   },
+   "tape": {
+    "sig_str_per_min": 7.44,
+    "str_acc_pct": 55.0,
+    "td_per_15": 1.68,
+    "td_def_pct": 100.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 50.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/d776b5814f2400b4"
+  },
+  {
+   "id": "971246648e162f0d",
+   "name": "Chase Hooper",
+   "ufcstats_name": "Chase Hooper",
+   "nickname": "The Dream",
+   "record": "9-5-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 14,
+   "debut": false,
+   "last_fight": "2026-07-18",
+   "age": 27,
+   "height_in": 73.0,
+   "reach_in": 74.0,
+   "stance": "Southpaw",
+   "division": "Lightweight",
+   "elo": 1578,
+   "elo_history": [
+    1578,
+    1604,
+    1640,
+    1601,
+    1557,
+    1578
+   ],
+   "skills": {
+    "striking": 55,
+    "power": 26,
+    "wrestling": 84,
+    "grappling": 96,
+    "defense": 4,
+    "cardio": 15
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 4.3087,
+    "str_acc": 0.4746,
+    "kd15": 0.1583,
+    "ko_rate": 0.1465,
+    "td15": 2.6762,
+    "td_acc": 0.3448,
+    "ctrl_share": 0.3387,
+    "sub15": 1.882,
+    "str_def": 0.431,
+    "td_def": 0.5268,
+    "late_vs_r1": 0.8278,
+    "dec_win_rate": 0.5089
+   },
+   "tape": {
+    "sig_str_per_min": 4.32,
+    "str_acc_pct": 48.0,
+    "td_per_15": 2.82,
+    "td_def_pct": 50.0,
+    "sub_att_per_15": 2.05,
+    "finish_rate_pct": 78.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/971246648e162f0d"
+  },
+  {
+   "id": "06626b6287e1ae1e",
+   "name": "Chris Padilla",
+   "ufcstats_name": "Chris Padilla",
+   "nickname": "Taco",
+   "record": "5-0-1",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 6,
+   "debut": false,
+   "last_fight": "2026-08-22",
+   "age": 31,
+   "height_in": 69.0,
+   "reach_in": 74.0,
+   "stance": "Orthodox",
+   "division": "Lightweight",
+   "elo": 1676,
+   "elo_history": [
+    1548,
+    1583,
+    1622,
+    1646,
+    1644,
+    1676
+   ],
+   "skills": {
+    "striking": 96,
+    "power": 67,
+    "wrestling": 37,
+    "grappling": 52,
+    "defense": 77,
+    "cardio": 97
+   },
+   "skills_pool": {
+    "division": "Lightweight",
+    "fighters": 127
+   },
+   "skills_inputs": {
+    "slpm": 6.2265,
+    "str_acc": 0.533,
+    "kd15": 0.2508,
+    "ko_rate": 0.3139,
+    "td15": 1.1779,
+    "td_acc": 0.3074,
+    "ctrl_share": 0.1716,
+    "sub15": 0.46,
+    "str_def": 0.5193,
+    "td_def": 0.7851,
+    "late_vs_r1": 1.6707,
+    "dec_win_rate": 0.7722
+   },
+   "tape": {
+    "sig_str_per_min": 6.67,
+    "str_acc_pct": 54.0,
+    "td_per_15": 1.1,
+    "td_def_pct": 83.0,
+    "sub_att_per_15": 0.44,
+    "finish_rate_pct": 80.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/06626b6287e1ae1e"
+  },
+  {
+   "id": "45f0cc9d18f35137",
+   "name": "Chris Gutiérrez",
+   "ufcstats_name": "Chris Gutierrez",
+   "nickname": "El Guapo",
+   "record": "10-4-1",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 15,
+   "debut": false,
+   "last_fight": "2025-10-04",
+   "age": 35,
+   "height_in": 69.0,
+   "reach_in": 67.0,
+   "stance": "Orthodox",
+   "division": "Bantamweight",
+   "elo": 1659,
+   "elo_history": [
+    1655,
+    1681,
+    1653,
+    1671,
+    1694,
+    1659
+   ],
+   "skills": {
+    "striking": 88,
+    "power": 78,
+    "wrestling": 8,
+    "grappling": 3,
+    "defense": 85,
+    "cardio": 75
+   },
+   "skills_pool": {
+    "division": "Bantamweight",
+    "fighters": 112
+   },
+   "skills_inputs": {
+    "slpm": 4.382,
+    "str_acc": 0.5673,
+    "kd15": 0.4366,
+    "ko_rate": 0.1978,
+    "td15": 0.3937,
+    "td_acc": 0.3217,
+    "ctrl_share": 0.0543,
+    "sub15": 0.1011,
+    "str_def": 0.6276,
+    "td_def": 0.6778,
+    "late_vs_r1": 1.2361,
+    "dec_win_rate": 0.6849
+   },
+   "tape": {
+    "sig_str_per_min": 4.4,
+    "str_acc_pct": 58.0,
+    "td_per_15": 0.3,
+    "td_def_pct": 68.0,
+    "sub_att_per_15": 0.07,
+    "finish_rate_pct": 30.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/45f0cc9d18f35137"
+  },
+  {
+   "id": "8e6654e9f0461b8f",
+   "name": "Cody Haddon",
+   "ufcstats_name": "Cody Haddon",
+   "nickname": "",
+   "record": "2-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 2,
+   "debut": false,
+   "last_fight": "2026-05-30",
+   "age": 28,
+   "height_in": 67.0,
+   "reach_in": 69.0,
+   "stance": "Orthodox",
+   "division": "Bantamweight",
+   "elo": 1587,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1545,
+    1587
+   ],
+   "skills": {
+    "striking": 98,
+    "power": 91,
+    "wrestling": 70,
+    "grappling": 52,
+    "defense": 86,
+    "cardio": 89
+   },
+   "skills_pool": {
+    "division": "Bantamweight",
+    "fighters": 112
+   },
+   "skills_inputs": {
+    "slpm": 6.9467,
+    "str_acc": 0.5372,
+    "kd15": 0.5452,
+    "ko_rate": 0.3885,
+    "td15": 2.3105,
+    "td_acc": 0.3869,
+    "ctrl_share": 0.2655,
+    "sub15": 0.1897,
+    "str_def": 0.5801,
+    "td_def": 0.8072,
+    "late_vs_r1": 1.3915,
+    "dec_win_rate": 0.7667
+   },
+   "tape": {
+    "sig_str_per_min": 8.88,
+    "str_acc_pct": 56.0,
+    "td_per_15": 2.7,
+    "td_def_pct": 83.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 50.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/8e6654e9f0461b8f"
+  },
+  {
+   "id": "15b1f83a90302adf",
+   "name": "Quentin Pasley",
+   "ufcstats_name": "Quentin Pasley",
+   "nickname": "",
+   "record": "0-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 0,
+   "debut": true,
+   "last_fight": null,
+   "age": null,
+   "height_in": null,
+   "reach_in": null,
+   "stance": null,
+   "division": "Light Heavyweight",
+   "elo": 1500,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1500
+   ],
+   "skills": null,
+   "skills_pool": null,
+   "skills_inputs": null,
+   "tape": null,
+   "ufcstats_url": "http://ufcstats.com/fighter-details/15b1f83a90302adf"
+  },
+  {
+   "id": "c15fa95b9a12fde4",
+   "name": "Junior Tafa",
+   "ufcstats_name": "Junior Tafa",
+   "nickname": "The Juggernaut",
+   "record": "3-6-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 9,
+   "debut": false,
+   "last_fight": "2026-06-06",
+   "age": 30,
+   "height_in": 75.0,
+   "reach_in": 75.0,
+   "stance": "Orthodox",
+   "division": "Light Heavyweight",
+   "elo": 1434,
+   "elo_history": [
+    1443,
+    1480,
+    1442,
+    1421,
+    1456,
+    1434
+   ],
+   "skills": {
+    "striking": 52,
+    "power": 63,
+    "wrestling": 13,
+    "grappling": 4,
+    "defense": 68,
+    "cardio": 9
+   },
+   "skills_pool": {
+    "division": "Light Heavyweight",
+    "fighters": 65
+   },
+   "skills_inputs": {
+    "slpm": 3.6078,
+    "str_acc": 0.5142,
+    "kd15": 0.5246,
+    "ko_rate": 0.3261,
+    "td15": 0.232,
+    "td_acc": 0.3433,
+    "ctrl_share": 0.0465,
+    "sub15": 0.0771,
+    "str_def": 0.5194,
+    "td_def": 0.7222,
+    "late_vs_r1": 0.8393,
+    "dec_win_rate": 0.266
+   },
+   "tape": {
+    "sig_str_per_min": 3.53,
+    "str_acc_pct": 52.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 73.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/c15fa95b9a12fde4"
+  },
+  {
+   "id": "e3964ece586e0635",
+   "name": "Jacqueline Cavalcanti",
+   "ufcstats_name": "Jacqueline Cavalcanti",
+   "nickname": "",
+   "record": "5-1-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 6,
+   "debut": false,
+   "last_fight": "2026-05-16",
+   "age": 29,
+   "height_in": 68.0,
+   "reach_in": 70.0,
+   "stance": "Orthodox",
+   "division": "Women's Bantamweight",
+   "elo": 1642,
+   "elo_history": [
+    1533,
+    1587,
+    1637,
+    1658,
+    1678,
+    1642
+   ],
+   "skills": {
+    "striking": 69,
+    "power": 11,
+    "wrestling": 4,
+    "grappling": 4,
+    "defense": 99,
+    "cardio": 92
+   },
+   "skills_pool": {
+    "division": "Women's Bantamweight",
+    "fighters": 37
+   },
+   "skills_inputs": {
+    "slpm": 5.0887,
+    "str_acc": 0.4688,
+    "kd15": 0.0209,
+    "ko_rate": 0.0172,
+    "td15": 0.1661,
+    "td_acc": 0.2331,
+    "ctrl_share": 0.0543,
+    "sub15": 0.0576,
+    "str_def": 0.6692,
+    "td_def": 0.8282,
+    "late_vs_r1": 1.1522,
+    "dec_win_rate": 0.8006
+   },
+   "tape": {
+    "sig_str_per_min": 5.3,
+    "str_acc_pct": 47.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 86.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 0.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/e3964ece586e0635"
+  },
+  {
+   "id": "ca80d72da81d7224",
+   "name": "Michelle Montague",
+   "ufcstats_name": "Michelle Montague",
+   "nickname": "The Wild One",
+   "record": "2-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 2,
+   "debut": false,
+   "last_fight": "2026-04-25",
+   "age": 33,
+   "height_in": 69.0,
+   "reach_in": 68.0,
+   "stance": "Southpaw",
+   "division": "Women's Bantamweight",
+   "elo": 1598,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1557,
+    1598
+   ],
+   "skills": {
+    "striking": 32,
+    "power": 46,
+    "wrestling": 91,
+    "grappling": 77,
+    "defense": 18,
+    "cardio": 77
+   },
+   "skills_pool": {
+    "division": "Women's Bantamweight",
+    "fighters": 37
+   },
+   "skills_inputs": {
+    "slpm": 3.1181,
+    "str_acc": 0.481,
+    "kd15": 0.0487,
+    "ko_rate": 0.04,
+    "td15": 2.7209,
+    "td_acc": 0.5105,
+    "ctrl_share": 0.5434,
+    "sub15": 0.1344,
+    "str_def": 0.4791,
+    "td_def": 0.6562,
+    "late_vs_r1": 0.9335,
+    "dec_win_rate": 0.868
+   },
+   "tape": {
+    "sig_str_per_min": 2.77,
+    "str_acc_pct": 49.0,
+    "td_per_15": 3.5,
+    "td_def_pct": null,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 0.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/ca80d72da81d7224"
+  },
+  {
+   "id": "2e45d08b3f2f02c8",
+   "name": "Malcolm Wellmaker",
+   "ufcstats_name": "Malcolm Wellmaker",
+   "nickname": "The Machine",
+   "record": "2-3-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 5,
+   "debut": false,
+   "last_fight": "2026-10-10",
+   "age": 32,
+   "height_in": 70.0,
+   "reach_in": 71.0,
+   "stance": "Switch",
+   "division": "Featherweight",
+   "elo": 1456,
+   "elo_history": [
+    1500,
+    1556,
+    1585,
+    1526,
+    1491,
+    1456
+   ],
+   "skills": {
+    "striking": 62,
+    "power": 91,
+    "wrestling": 8,
+    "grappling": 13,
+    "defense": 12,
+    "cardio": 45
+   },
+   "skills_pool": {
+    "division": "Featherweight",
+    "fighters": 126
+   },
+   "skills_inputs": {
+    "slpm": 3.9246,
+    "str_acc": 0.4789,
+    "kd15": 0.9882,
+    "ko_rate": 0.3641,
+    "td15": 0.4371,
+    "td_acc": 0.2172,
+    "ctrl_share": 0.0889,
+    "sub15": 0.1322,
+    "str_def": 0.5146,
+    "td_def": 0.4846,
+    "late_vs_r1": 1.3954,
+    "dec_win_rate": 0.3
+   },
+   "tape": {
+    "sig_str_per_min": 3.85,
+    "str_acc_pct": 49.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 44.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/2e45d08b3f2f02c8"
+  },
+  {
+   "id": "450bcab0968562c4",
+   "name": "John Yannis",
+   "ufcstats_name": "John Yannis",
+   "nickname": "",
+   "record": "1-2-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 3,
+   "debut": false,
+   "last_fight": "2026-06-06",
+   "age": 32,
+   "height_in": 67.0,
+   "reach_in": 70.0,
+   "stance": "Southpaw",
+   "division": "Featherweight",
+   "elo": 1471,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1447,
+    1502,
+    1471
+   ],
+   "skills": {
+    "striking": 58,
+    "power": 79,
+    "wrestling": 25,
+    "grappling": 12,
+    "defense": 92,
+    "cardio": 14
+   },
+   "skills_pool": {
+    "division": "Featherweight",
+    "fighters": 126
+   },
+   "skills_inputs": {
+    "slpm": 3.7853,
+    "str_acc": 0.4795,
+    "kd15": 0.5713,
+    "ko_rate": 0.2962,
+    "td15": 0.6176,
+    "td_acc": 0.3845,
+    "ctrl_share": 0.078,
+    "sub15": 0.1868,
+    "str_def": 0.602,
+    "td_def": 0.7326,
+    "late_vs_r1": 1.0437,
+    "dec_win_rate": 0.3
+   },
+   "tape": {
+    "sig_str_per_min": 3.56,
+    "str_acc_pct": 49.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 80.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/450bcab0968562c4"
+  },
+  {
+   "id": "f0feeb2192937424",
+   "name": "Angela Hill",
+   "ufcstats_name": "Angela Hill",
+   "nickname": "Overkill",
+   "record": "14-16-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 30,
+   "debut": false,
+   "last_fight": "2026-05-30",
+   "age": 41,
+   "height_in": 63.0,
+   "reach_in": 64.0,
+   "stance": "Orthodox",
+   "division": "Women's Strawweight",
+   "elo": 1545,
+   "elo_history": [
+    1570,
+    1542,
+    1576,
+    1545,
+    1514,
+    1545
+   ],
+   "skills": {
+    "striking": 90,
+    "power": 70,
+    "wrestling": 20,
+    "grappling": 25,
+    "defense": 91,
+    "cardio": 25
+   },
+   "skills_pool": {
+    "division": "Women's Strawweight",
+    "fighters": 62
+   },
+   "skills_inputs": {
+    "slpm": 5.4185,
+    "str_acc": 0.5057,
+    "kd15": 0.1046,
+    "ko_rate": 0.0673,
+    "td15": 0.788,
+    "td_acc": 0.305,
+    "ctrl_share": 0.146,
+    "sub15": 0.1814,
+    "str_def": 0.6033,
+    "td_def": 0.7242,
+    "late_vs_r1": 1.1054,
+    "dec_win_rate": 0.444
+   },
+   "tape": {
+    "sig_str_per_min": 5.46,
+    "str_acc_pct": 51.0,
+    "td_per_15": 0.76,
+    "td_def_pct": 73.0,
+    "sub_att_per_15": 0.17,
+    "finish_rate_pct": 21.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/f0feeb2192937424"
+  },
+  {
+   "id": "cfbb3edab781dfd2",
+   "name": "Shanelle Dyer",
+   "ufcstats_name": "Shanelle Dyer",
+   "nickname": "The Nightmare",
+   "record": "2-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 2,
+   "debut": false,
+   "last_fight": "2026-08-22",
+   "age": 25,
+   "height_in": 66.0,
+   "reach_in": 65.0,
+   "stance": "Orthodox",
+   "division": "Women's Strawweight",
+   "elo": 1576,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1537,
+    1576
+   ],
+   "skills": {
+    "striking": 99,
+    "power": 77,
+    "wrestling": 78,
+    "grappling": 31,
+    "defense": 77,
+    "cardio": 83
+   },
+   "skills_pool": {
+    "division": "Women's Strawweight",
+    "fighters": 62
+   },
+   "skills_inputs": {
+    "slpm": 7.4922,
+    "str_acc": 0.5754,
+    "kd15": 0.0553,
+    "ko_rate": 0.6956,
+    "td15": 1.6019,
+    "td_acc": 0.5764,
+    "ctrl_share": 0.1565,
+    "sub15": 0.1883,
+    "str_def": 0.5753,
+    "td_def": 0.7115,
+    "late_vs_r1": 1.5431,
+    "dec_win_rate": 0.5452
+   },
+   "tape": {
+    "sig_str_per_min": 10.29,
+    "str_acc_pct": 63.0,
+    "td_per_15": 1.67,
+    "td_def_pct": 100.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/cfbb3edab781dfd2"
+  },
+  {
+   "id": "b4ebc1539a08054b",
+   "name": "Roque Conceição Jr.",
+   "ufcstats_name": "Roque Conceicao",
+   "nickname": "",
+   "record": "0-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 0,
+   "debut": true,
+   "last_fight": null,
+   "age": 27,
+   "height_in": null,
+   "reach_in": null,
+   "stance": "Orthodox",
+   "division": "Flyweight",
+   "elo": 1500,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1500
+   ],
+   "skills": null,
+   "skills_pool": null,
+   "skills_inputs": null,
+   "tape": null,
+   "ufcstats_url": "http://ufcstats.com/fighter-details/b4ebc1539a08054b"
+  },
+  {
+   "id": "bf60dd3256801649",
+   "name": "Nilson Rojas",
+   "ufcstats_name": "Nilson Rojas",
+   "nickname": "El Rayo",
+   "record": "0-1-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 1,
+   "debut": false,
+   "last_fight": "2026-08-29",
+   "age": 27,
+   "height_in": null,
+   "reach_in": null,
+   "stance": null,
+   "division": "Flyweight",
+   "elo": 1452,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1452
+   ],
+   "skills": {
+    "striking": 74,
+    "power": 54,
+    "wrestling": 38,
+    "grappling": 34,
+    "defense": 50,
+    "cardio": 66
+   },
+   "skills_pool": {
+    "division": "Flyweight",
+    "fighters": 67
+   },
+   "skills_inputs": {
+    "slpm": 3.9944,
+    "str_acc": 0.4755,
+    "kd15": 0.2303,
+    "ko_rate": 0.0644,
+    "td15": 1.1645,
+    "td_acc": 0.3789,
+    "ctrl_share": 0.134,
+    "sub15": 0.4404,
+    "str_def": 0.5687,
+    "td_def": 0.5223,
+    "late_vs_r1": 1.1848,
+    "dec_win_rate": 0.5665
+   },
+   "tape": {
+    "sig_str_per_min": 4.42,
+    "str_acc_pct": 50.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 0.0,
+    "sub_att_per_15": 0.0,
+    "finish_rate_pct": null
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/bf60dd3256801649"
+  }
+ ],
+ "bouts": [
+  {
+   "slot": "Main event",
+   "rounds": 5,
+   "weight_class": "Lightweight",
+   "is_title": false,
+   "note": "For the symbolic \"BMF\" title.",
+   "red_id": "07225ba28ae309b6",
+   "blue_id": "f166e93d04a8c274",
+   "red_name": "Charles Oliveira",
+   "blue_name": "Diego Lopes",
+   "p_red": 0.4727,
+   "score": -0.1111,
+   "methods": {
+    "red_ko": 0.1309,
+    "red_sub": 0.1338,
+    "red_dec": 0.208,
+    "blue_dec": 0.1688,
+    "blue_sub": 0.0662,
+    "blue_ko": 0.2924
+   },
+   "odds": {
+    "red": -154,
+    "blue": 123,
+    "books": 7,
+    "p_red_no_vig": 0.5748,
+    "margin": 0.0547
+   },
+   "contributions": [
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "37.2",
+     "blue_value": "32.0",
+     "points": -0.3269
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,868",
+     "blue_value": "1,730",
+     "points": 0.2974
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,649",
+     "blue_value": "1,703",
+     "points": -0.1365
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "49%",
+     "blue_value": "47%",
+     "points": 0.1352
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "55%",
+     "blue_value": "74%",
+     "points": -0.119
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "82%",
+     "blue_value": "0%",
+     "points": -0.1102
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "2.29",
+     "blue_value": "0.90",
+     "points": 0.1091
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "3.23",
+     "blue_value": "3.94",
+     "points": -0.0693
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "84%",
+     "blue_value": "71%",
+     "points": 0.0568
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "56%",
+     "blue_value": "47%",
+     "points": 0.0491
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "74″",
+     "blue_value": "72″",
+     "points": 0.0331
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "35%",
+     "blue_value": "11%",
+     "points": -0.0176
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "280",
+     "blue_value": "181",
+     "points": -0.0124
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Co-main",
+   "rounds": 3,
+   "weight_class": "Heavyweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "e5549c82bfb5582d",
+   "blue_id": "f14cf73e51b29254",
+   "red_name": "Alex Pereira",
+   "blue_name": "Sergei Pavlovich",
+   "p_red": 0.4867,
+   "score": -0.0541,
+   "methods": {
+    "red_ko": 0.3084,
+    "red_sub": 0.0345,
+    "red_dec": 0.1437,
+    "blue_dec": 0.1405,
+    "blue_sub": 0.0366,
+    "blue_ko": 0.3362
+   },
+   "odds": {
+    "red": 150,
+    "blue": -186,
+    "books": 7,
+    "p_red_no_vig": 0.3808,
+    "margin": 0.0503
+   },
+   "contributions": [
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "39.4",
+     "blue_value": "34.6",
+     "points": -0.3049
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,737",
+     "blue_value": "1,653",
+     "points": 0.2124
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Southpaw",
+     "points": -0.1064
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,802",
+     "blue_value": "1,747",
+     "points": 0.0987
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.11",
+     "blue_value": "0.47",
+     "points": 0.0978
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "79″",
+     "blue_value": "84″",
+     "points": -0.0926
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "53%",
+     "blue_value": "56%",
+     "points": -0.0778
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "61%",
+     "blue_value": "45%",
+     "points": 0.0676
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "5.01",
+     "blue_value": "4.49",
+     "points": 0.0442
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "80%",
+     "blue_value": "78%",
+     "points": 0.0076
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "2%",
+     "blue_value": "12%",
+     "points": -0.0067
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "80%",
+     "blue_value": "75%",
+     "points": 0.0039
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "181",
+     "blue_value": "196",
+     "points": 0.0019
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "67%",
+     "blue_value": "67%",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Main card",
+   "rounds": 3,
+   "weight_class": "Flyweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "792be9a24df82ed6",
+   "blue_id": "814e5233e2acf2ee",
+   "red_name": "Brandon Moreno",
+   "blue_name": "Charles Johnson",
+   "p_red": 0.6783,
+   "score": 0.758,
+   "methods": {
+    "red_ko": 0.1591,
+    "red_sub": 0.1004,
+    "red_dec": 0.4188,
+    "blue_dec": 0.2174,
+    "blue_sub": 0.029,
+    "blue_ko": 0.0753
+   },
+   "odds": {
+    "red": -235,
+    "blue": 190,
+    "books": 7,
+    "p_red_no_vig": 0.6704,
+    "margin": 0.0463
+   },
+   "contributions": [
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,669",
+     "blue_value": "1,591",
+     "points": 0.2549
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,633",
+     "blue_value": "1,538",
+     "points": 0.2406
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "33.0",
+     "blue_value": "35.9",
+     "points": 0.1827
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "60%",
+     "blue_value": "56%",
+     "points": 0.1086
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Switch",
+     "points": -0.0721
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "3.86",
+     "blue_value": "4.60",
+     "points": -0.0411
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "67%",
+     "blue_value": "67%",
+     "points": 0.0349
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "1.39",
+     "blue_value": "0.44",
+     "points": 0.0295
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "50%",
+     "blue_value": "44%",
+     "points": 0.02
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "14%",
+     "blue_value": "29%",
+     "points": 0.0192
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "44%",
+     "blue_value": "50%",
+     "points": -0.0152
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "70″",
+     "blue_value": "70″",
+     "points": -0.013
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "18%",
+     "blue_value": "6%",
+     "points": 0.0057
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "91",
+     "blue_value": "119",
+     "points": 0.0035
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Main card",
+   "rounds": 3,
+   "weight_class": "Catchweight (165 lbs)",
+   "is_title": false,
+   "note": "",
+   "red_id": "887961364be5ceb3",
+   "blue_id": "7026eca45f65377b",
+   "red_name": "King Green",
+   "blue_name": "Jared Gordon",
+   "p_red": 0.6131,
+   "score": 0.4679,
+   "methods": {
+    "red_ko": 0.199,
+    "red_sub": 0.0722,
+    "red_dec": 0.3419,
+    "blue_dec": 0.2432,
+    "blue_sub": 0.0324,
+    "blue_ko": 0.1113
+   },
+   "odds": {
+    "red": -240,
+    "blue": 200,
+    "books": 7,
+    "p_red_no_vig": 0.6792,
+    "margin": 0.0392
+   },
+   "contributions": [
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,645",
+     "blue_value": "1,537",
+     "points": 0.248
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "6.59",
+     "blue_value": "5.26",
+     "points": 0.1825
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "61%",
+     "blue_value": "56%",
+     "points": 0.1768
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "40.3",
+     "blue_value": "38.3",
+     "points": -0.1252
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "1.24",
+     "blue_value": "2.06",
+     "points": -0.0853
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "71″",
+     "blue_value": "68″",
+     "points": 0.066
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "69%",
+     "blue_value": "60%",
+     "points": -0.0365
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "14%",
+     "blue_value": "35%",
+     "points": -0.0259
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,599",
+     "blue_value": "1,588",
+     "points": 0.0256
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "47%",
+     "blue_value": "33%",
+     "points": 0.021
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "54%",
+     "blue_value": "67%",
+     "points": 0.0173
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "54%",
+     "blue_value": "53%",
+     "points": 0.009
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "70",
+     "blue_value": "28",
+     "points": -0.0053
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Main card",
+   "rounds": 3,
+   "weight_class": "Light Heavyweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "fdd22e895a70e4a8",
+   "blue_id": "54c2576b7f2f1f57",
+   "red_name": "Damian Pinas",
+   "blue_name": "Christopher Ewert",
+   "p_red": 0.8092,
+   "score": 1.4683,
+   "methods": {
+    "red_ko": 0.4985,
+    "red_sub": 0.1267,
+    "red_dec": 0.1839,
+    "blue_dec": 0.0819,
+    "blue_sub": 0.0287,
+    "blue_ko": 0.0802
+   },
+   "odds": {
+    "red": -1000,
+    "blue": 600,
+    "books": 7,
+    "p_red_no_vig": 0.8642,
+    "margin": 0.0519
+   },
+   "contributions": [
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,623",
+     "blue_value": "1,500",
+     "points": 0.5369
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "24.8",
+     "blue_value": "33.3",
+     "points": 0.5349
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "Yes",
+     "points": 0.3107
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "79″",
+     "blue_value": "75″",
+     "points": 0.0858
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,495",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "70",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "5.30",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "71%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "41%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "100%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "—",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.00",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "86%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "11%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Prelim",
+   "rounds": 3,
+   "weight_class": "Bantamweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "60425d07ef4b91a7",
+   "blue_id": "d776b5814f2400b4",
+   "red_name": "Kyler Phillips",
+   "blue_name": "Ethyn Ewing",
+   "p_red": 0.3492,
+   "score": -0.633,
+   "methods": {
+    "red_ko": 0.0838,
+    "red_sub": 0.0468,
+    "red_dec": 0.2186,
+    "blue_dec": 0.4052,
+    "blue_sub": 0.0465,
+    "blue_ko": 0.1991
+   },
+   "odds": {
+    "red": 215,
+    "blue": -278,
+    "books": 7,
+    "p_red_no_vig": 0.3015,
+    "margin": 0.0529
+   },
+   "contributions": [
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "4.68",
+     "blue_value": "7.44",
+     "points": -0.2041
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "31.5",
+     "blue_value": "28.8",
+     "points": -0.1686
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,579",
+     "blue_value": "1,618",
+     "points": -0.1387
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,571",
+     "blue_value": "1,610",
+     "points": -0.099
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "2.84",
+     "blue_value": "1.68",
+     "points": 0.0705
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "75%",
+     "blue_value": "100%",
+     "points": -0.0616
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "43%",
+     "blue_value": "55%",
+     "points": -0.0508
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "72″",
+     "blue_value": "70″ (est.)",
+     "points": 0.0396
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "59%",
+     "blue_value": "63%",
+     "points": -0.0227
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "238",
+     "blue_value": "252",
+     "points": 0.0018
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "21%",
+     "blue_value": "6%",
+     "points": 0.0008
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "33%",
+     "blue_value": "50%",
+     "points": -0.0002
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox (est.)",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "0%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Prelim",
+   "rounds": 3,
+   "weight_class": "Lightweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "971246648e162f0d",
+   "blue_id": "06626b6287e1ae1e",
+   "red_name": "Chase Hooper",
+   "blue_name": "Chris Padilla",
+   "p_red": 0.5119,
+   "score": 0.0482,
+   "methods": {
+    "red_ko": 0.145,
+    "red_sub": 0.1222,
+    "red_dec": 0.2447,
+    "blue_dec": 0.2399,
+    "blue_sub": 0.0851,
+    "blue_ko": 0.1632
+   },
+   "odds": {
+    "red": 150,
+    "blue": -186,
+    "books": 6,
+    "p_red_no_vig": 0.3808,
+    "margin": 0.0503
+   },
+   "contributions": [
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,578",
+     "blue_value": "1,676",
+     "points": -0.3402
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "27.2",
+     "blue_value": "31.2",
+     "points": 0.2512
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "41%",
+     "blue_value": "51%",
+     "points": 0.2185
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "4.32",
+     "blue_value": "6.67",
+     "points": -0.2027
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "2.82",
+     "blue_value": "1.10",
+     "points": 0.1867
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,495",
+     "blue_value": "1,545",
+     "points": -0.1279
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Southpaw",
+     "blue_value": "Orthodox",
+     "points": 0.1064
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "50%",
+     "blue_value": "83%",
+     "points": -0.0595
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "74″",
+     "blue_value": "74″",
+     "points": 0.0261
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "48%",
+     "blue_value": "54%",
+     "points": -0.021
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "78%",
+     "blue_value": "80%",
+     "points": 0.0103
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "36%",
+     "blue_value": "17%",
+     "points": 0.0049
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "147",
+     "blue_value": "112",
+     "points": -0.0044
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "60%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Prelim",
+   "rounds": 3,
+   "weight_class": "Bantamweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "45f0cc9d18f35137",
+   "blue_id": "8e6654e9f0461b8f",
+   "red_name": "Chris Gutiérrez",
+   "blue_name": "Cody Haddon",
+   "p_red": 0.3569,
+   "score": -0.5986,
+   "methods": {
+    "red_ko": 0.104,
+    "red_sub": 0.0468,
+    "red_dec": 0.206,
+    "blue_dec": 0.3917,
+    "blue_sub": 0.0481,
+    "blue_ko": 0.2034
+   },
+   "odds": {
+    "red": 255,
+    "blue": -335,
+    "books": 7,
+    "p_red_no_vig": 0.2678,
+    "margin": 0.0518
+   },
+   "contributions": [
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "35.6",
+     "blue_value": "28.3",
+     "points": -0.4638
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "4.40",
+     "blue_value": "8.88",
+     "points": -0.2932
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,570",
+     "blue_value": "1,489",
+     "points": 0.2059
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,659",
+     "blue_value": "1,587",
+     "points": 0.1898
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.30",
+     "blue_value": "2.70",
+     "points": -0.1147
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "68%",
+     "blue_value": "83%",
+     "points": -0.0573
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "63%",
+     "blue_value": "60%",
+     "points": 0.0304
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "434",
+     "blue_value": "196",
+     "points": -0.0298
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "67″",
+     "blue_value": "69″",
+     "points": -0.0266
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "4%",
+     "blue_value": "32%",
+     "points": -0.0255
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "30%",
+     "blue_value": "50%",
+     "points": -0.0134
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "58%",
+     "blue_value": "56%",
+     "points": -0.0004
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "25%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Prelim",
+   "rounds": 3,
+   "weight_class": "Light Heavyweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "15b1f83a90302adf",
+   "blue_id": "c15fa95b9a12fde4",
+   "red_name": "Quentin Pasley",
+   "blue_name": "Junior Tafa",
+   "p_red": 0.5131,
+   "score": 0.0534,
+   "methods": {
+    "red_ko": 0.2306,
+    "red_sub": 0.101,
+    "red_dec": 0.1815,
+    "blue_dec": 0.1532,
+    "blue_sub": 0.0573,
+    "blue_ko": 0.2763
+   },
+   "odds": {
+    "red": -345,
+    "blue": 262,
+    "books": 6,
+    "p_red_no_vig": 0.7373,
+    "margin": 0.0515
+   },
+   "contributions": [
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,500",
+     "blue_value": "1,434",
+     "points": 0.3368
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "Yes",
+     "blue_value": "No",
+     "points": -0.3107
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "30.0 (est.)",
+     "blue_value": "30.2",
+     "points": 0.014
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "76″ (est.)",
+     "blue_value": "75″",
+     "points": 0.0133
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "—",
+     "blue_value": "1,513",
+     "points": 0.0
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "—",
+     "blue_value": "189",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox (est.)",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "—",
+     "blue_value": "3.53",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "—",
+     "blue_value": "52%",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "—",
+     "blue_value": "52%",
+     "points": 0.0
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "—",
+     "blue_value": "100%",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "—",
+     "blue_value": "83%",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "—",
+     "blue_value": "0.00",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "—",
+     "blue_value": "73%",
+     "points": 0.0
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "—",
+     "blue_value": "1%",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Early prelim",
+   "rounds": 3,
+   "weight_class": "Women's Bantamweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "e3964ece586e0635",
+   "blue_id": "ca80d72da81d7224",
+   "red_name": "Jacqueline Cavalcanti",
+   "blue_name": "Michelle Montague",
+   "p_red": 0.5955,
+   "score": 0.3929,
+   "methods": {
+    "red_ko": 0.1396,
+    "red_sub": 0.086,
+    "red_dec": 0.3699,
+    "blue_dec": 0.3285,
+    "blue_sub": 0.0451,
+    "blue_ko": 0.031
+   },
+   "odds": {
+    "red": 132,
+    "blue": -160,
+    "books": 7,
+    "p_red_no_vig": 0.4119,
+    "margin": 0.0464
+   },
+   "contributions": [
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "29.3",
+     "blue_value": "33.0",
+     "points": 0.2362
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "69%",
+     "blue_value": "42%",
+     "points": 0.1461
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "5.30",
+     "blue_value": "2.77",
+     "points": 0.1327
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.00",
+     "blue_value": "3.50",
+     "points": -0.1213
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,642",
+     "blue_value": "1,598",
+     "points": 0.1172
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Southpaw",
+     "points": -0.1064
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "2%",
+     "blue_value": "70%",
+     "points": -0.0439
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "70″",
+     "blue_value": "68″",
+     "points": 0.0331
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "47%",
+     "blue_value": "49%",
+     "points": -0.0074
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,539",
+     "blue_value": "1,537",
+     "points": 0.0039
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "210",
+     "blue_value": "231",
+     "points": 0.0026
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "0%",
+     "blue_value": "0%",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "0%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "86%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Early prelim",
+   "rounds": 3,
+   "weight_class": "Featherweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "2e45d08b3f2f02c8",
+   "blue_id": "450bcab0968562c4",
+   "red_name": "Malcolm Wellmaker",
+   "blue_name": "John Yannis",
+   "p_red": 0.3981,
+   "score": -0.4202,
+   "methods": {
+    "red_ko": 0.1832,
+    "red_sub": 0.0422,
+    "red_dec": 0.1727,
+    "blue_dec": 0.2277,
+    "blue_sub": 0.076,
+    "blue_ko": 0.2982
+   },
+   "odds": {
+    "red": -157,
+    "blue": 130,
+    "books": 7,
+    "p_red_no_vig": 0.5842,
+    "margin": 0.0457
+   },
+   "contributions": [
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,484",
+     "blue_value": "1,530",
+     "points": -0.1149
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "50%",
+     "blue_value": "63%",
+     "points": -0.1024
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "44%",
+     "blue_value": "80%",
+     "points": -0.1008
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,456",
+     "blue_value": "1,471",
+     "points": -0.0816
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "71″",
+     "blue_value": "70″",
+     "points": 0.0394
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Switch",
+     "blue_value": "Southpaw",
+     "points": -0.0342
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "67%",
+     "blue_value": "50%",
+     "points": -0.0225
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "63",
+     "blue_value": "189",
+     "points": 0.0158
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "100%",
+     "blue_value": "100%",
+     "points": -0.0129
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "49%",
+     "blue_value": "49%",
+     "points": -0.0073
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "32.5",
+     "blue_value": "32.4",
+     "points": -0.0057
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "3.85",
+     "blue_value": "3.56",
+     "points": 0.0042
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "5%",
+     "blue_value": "1%",
+     "points": 0.0029
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.00",
+     "blue_value": "0.00",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Early prelim",
+   "rounds": 3,
+   "weight_class": "Women's Strawweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "f0feeb2192937424",
+   "blue_id": "cfbb3edab781dfd2",
+   "red_name": "Angela Hill",
+   "blue_name": "Shanelle Dyer",
+   "p_red": 0.163,
+   "score": -1.6629,
+   "methods": {
+    "red_ko": 0.0203,
+    "red_sub": 0.0169,
+    "red_dec": 0.1257,
+    "blue_dec": 0.5276,
+    "blue_sub": 0.0409,
+    "blue_ko": 0.2685
+   },
+   "odds": {
+    "red": 205,
+    "blue": -265,
+    "books": 7,
+    "p_red_no_vig": 0.3111,
+    "margin": 0.0539
+   },
+   "contributions": [
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "41.9",
+     "blue_value": "25.6",
+     "points": -1.0228
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "5.46",
+     "blue_value": "10.29",
+     "points": -0.2886
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,545",
+     "blue_value": "1,576",
+     "points": -0.2494
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,536",
+     "blue_value": "1,445",
+     "points": 0.2311
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "60%",
+     "blue_value": "59%",
+     "points": -0.1279
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "73%",
+     "blue_value": "100%",
+     "points": -0.1193
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.76",
+     "blue_value": "1.67",
+     "points": 0.0908
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "21%",
+     "blue_value": "100%",
+     "points": -0.0809
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "51%",
+     "blue_value": "63%",
+     "points": -0.0448
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "64″",
+     "blue_value": "65″",
+     "points": -0.0394
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "196",
+     "blue_value": "112",
+     "points": -0.0105
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "14%",
+     "blue_value": "11%",
+     "points": -0.0012
+    },
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "No",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "12%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
+  },
+  {
+   "slot": "Early prelim",
+   "rounds": 3,
+   "weight_class": "Flyweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "b4ebc1539a08054b",
+   "blue_id": "bf60dd3256801649",
+   "red_name": "Roque Conceição Jr.",
+   "blue_name": "Nilson Rojas",
+   "p_red": 0.4763,
+   "score": -0.0963,
+   "methods": {
+    "red_ko": 0.1449,
+    "red_sub": 0.1339,
+    "red_dec": 0.1975,
+    "blue_dec": 0.2723,
+    "blue_sub": 0.0814,
+    "blue_ko": 0.1699
+   },
+   "odds": {
+    "red": -220,
+    "blue": 175,
+    "books": 7,
+    "p_red_no_vig": 0.6541,
+    "margin": 0.0511
+   },
+   "contributions": [
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "Yes",
+     "blue_value": "No",
+     "points": -0.3107
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,500",
+     "blue_value": "1,452",
+     "points": 0.1818
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "27.1",
+     "blue_value": "27.6",
+     "points": 0.0325
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "—",
+     "blue_value": "1,500",
+     "points": 0.0
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "—",
+     "blue_value": "105",
+     "points": 0.0
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "68″ (est.)",
+     "blue_value": "68″ (est.)",
+     "points": 0.0
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Orthodox",
+     "blue_value": "Orthodox (est.)",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "—",
+     "blue_value": "4.42",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "—",
+     "blue_value": "50%",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "—",
+     "blue_value": "59%",
+     "points": 0.0
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "—",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "—",
+     "blue_value": "100%",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "—",
+     "blue_value": "0.00",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "—",
+     "blue_value": "0%",
+     "points": 0.0
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "—",
+     "blue_value": "1%",
+     "points": 0.0
+    }
+   ]
+  }
+ ],
+ "upcoming_events": [
+  {
+   "name": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-12",
+   "location": "Las Vegas, NV"
+  },
+  {
+   "name": "UFC Fight Night: Rodríguez vs. Garcia",
+   "date": "2027-01-16",
+   "location": "Dallas, TX"
+  },
+  {
+   "name": "UFC Fight Night: Bonfim vs. Brady",
+   "date": "2027-01-23",
+   "location": "Las Vegas, NV"
+  },
+  {
+   "name": "UFC 336: Van vs. Kape",
+   "date": "2027-01-30",
+   "location": "Toronto, Canada"
+  }
+ ],
+ "rankings": {
+  "rule": "Current Elo, fighters with a UFC bout since 2023-12-12, by the division of their most recent bout",
+  "divisions": [
+   {
+    "division": "Flyweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "17e97649403ba428",
+      "name": "Joshua Van",
+      "elo": 1807,
+      "elo_history": [
+       1652,
+       1673,
+       1706,
+       1746,
+       1776,
+       1806
+      ],
+      "record": "11-1-0",
+      "last_fight": "2026-09-19"
+     },
+     {
+      "rank": 2,
+      "id": "98aa60cf58071fd6",
+      "name": "Kyoji Horiguchi",
+      "elo": 1730,
+      "elo_history": [
+       1653,
+       1682,
+       1710,
+       1736,
+       1698,
+       1730
+      ],
+      "record": "10-2-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 3,
+      "id": "a0f0004aadf10b71",
+      "name": "Alexandre Pantoja",
+      "elo": 1726,
+      "elo_history": [
+       1741,
+       1764,
+       1776,
+       1796,
+       1756,
+       1726
+      ],
+      "record": "14-5-0",
+      "last_fight": "2026-09-19"
+     },
+     {
+      "rank": 4,
+      "id": "75353550928a7921",
+      "name": "Muhammad Mokaev",
+      "elo": 1721,
+      "elo_history": [
+       1590,
+       1628,
+       1648,
+       1672,
+       1699,
+       1721
+      ],
+      "record": "7-0-0",
+      "last_fight": "2024-07-27"
+     },
+     {
+      "rank": 5,
+      "id": "5d1b7e3dd9e11074",
+      "name": "Manel Kape",
+      "elo": 1705,
+      "elo_history": [
+       1586,
+       1564,
+       1595,
+       1633,
+       1667,
+       1705
+      ],
+      "record": "8-3-0",
+      "last_fight": "2026-06-20"
+     },
+     {
+      "rank": 6,
+      "id": "4461d7e47375a895",
+      "name": "Tatsuro Taira",
+      "elo": 1695,
+      "elo_history": [
+       1668,
+       1697,
+       1661,
+       1689,
+       1725,
+       1695
+      ],
+      "record": "8-2-0",
+      "last_fight": "2026-05-09"
+     },
+     {
+      "rank": 7,
+      "id": "792be9a24df82ed6",
+      "name": "Brandon Moreno",
+      "elo": 1669,
+      "elo_history": [
+       1677,
+       1708,
+       1730,
+       1694,
+       1648,
+       1669
+      ],
+      "record": "12-7-2",
+      "last_fight": "2026-09-12"
+     },
+     {
+      "rank": 8,
+      "id": "8d3273573b85be09",
+      "name": "Asu Almabayev",
+      "elo": 1665,
+      "elo_history": [
+       1660,
+       1622,
+       1644,
+       1672,
+       1697,
+       1665
+      ],
+      "record": "7-2-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 9,
+      "id": "6e15f63b6c2e2c15",
+      "name": "Brandon Royval",
+      "elo": 1650,
+      "elo_history": [
+       1611,
+       1653,
+       1689,
+       1656,
+       1621,
+       1650
+      ],
+      "record": "8-5-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 10,
+      "id": "6d35bf94f7d30241",
+      "name": "Amir Albazi",
+      "elo": 1644,
+      "elo_history": [
+       1622,
+       1644,
+       1675,
+       1643,
+       1617,
+       1644
+      ],
+      "record": "6-2-0",
+      "last_fight": "2026-11-21"
+     }
+    ]
+   },
+   {
+    "division": "Bantamweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "d661ce4da776fc20",
+      "name": "Petr Yan",
+      "elo": 1846,
+      "elo_history": [
+       1664,
+       1704,
+       1745,
+       1768,
+       1811,
+       1846
+      ],
+      "record": "13-4-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 2,
+      "id": "c03520b5c88ed6b4",
+      "name": "Merab Dvalishvili",
+      "elo": 1811,
+      "elo_history": [
+       1815,
+       1840,
+       1865,
+       1889,
+       1846,
+       1811
+      ],
+      "record": "14-4-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 3,
+      "id": "b50a426a33da0012",
+      "name": "Sean O'Malley",
+      "elo": 1797,
+      "elo_history": [
+       1768,
+       1797,
+       1764,
+       1739,
+       1772,
+       1797
+      ],
+      "record": "12-3-0",
+      "last_fight": "2026-06-14"
+     },
+     {
+      "rank": 4,
+      "id": "efb96bf3e9ada36f",
+      "name": "Song Yadong",
+      "elo": 1782,
+      "elo_history": [
+       1750,
+       1710,
+       1746,
+       1714,
+       1747,
+       1782
+      ],
+      "record": "13-4-1",
+      "last_fight": "2026-08-29"
+     },
+     {
+      "rank": 5,
+      "id": "bc711b6dd95c1af6",
+      "name": "Mario Bautista",
+      "elo": 1776,
+      "elo_history": [
+       1697,
+       1734,
+       1747,
+       1712,
+       1743,
+       1776
+      ],
+      "record": "12-3-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 6,
+      "id": "2b6fc1c02736833d",
+      "name": "Umar Nurmagomedov",
+      "elo": 1747,
+      "elo_history": [
+       1700,
+       1740,
+       1714,
+       1749,
+       1783,
+       1747
+      ],
+      "record": "8-2-0",
+      "last_fight": "2026-08-29"
+     },
+     {
+      "rank": 7,
+      "id": "a09ed60aa67a3f67",
+      "name": "Farid Basharat",
+      "elo": 1734,
+      "elo_history": [
+       1589,
+       1638,
+       1662,
+       1697,
+       1720,
+       1734
+      ],
+      "record": "7-0-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 8,
+      "id": "65f09bacd3957381",
+      "name": "Cory Sandhagen",
+      "elo": 1721,
+      "elo_history": [
+       1758,
+       1784,
+       1744,
+       1778,
+       1754,
+       1721
+      ],
+      "record": "11-6-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 9,
+      "id": "d9c6f19f958643e9",
+      "name": "Bryce Mitchell",
+      "elo": 1702,
+      "elo_history": [
+       1701,
+       1667,
+       1682,
+       1649,
+       1678,
+       1702
+      ],
+      "record": "10-3-0",
+      "last_fight": "2026-06-06"
+     },
+     {
+      "rank": 10,
+      "id": "6e743a33d56bdaa4",
+      "name": "Payton Talbott",
+      "elo": 1700,
+      "elo_history": [
+       1596,
+       1626,
+       1590,
+       1625,
+       1665,
+       1700
+      ],
+      "record": "6-1-0",
+      "last_fight": "2026-10-03"
+     }
+    ]
+   },
+   {
+    "division": "Featherweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "e1248941344b3288",
+      "name": "Alexander Volkanovski",
+      "elo": 1892,
+      "elo_history": [
+       1893,
+       1860,
+       1818,
+       1840,
+       1862,
+       1892
+      ],
+      "record": "16-3-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 2,
+      "id": "76e2870ffafbe38f",
+      "name": "Movsar Evloev",
+      "elo": 1813,
+      "elo_history": [
+       1727,
+       1740,
+       1774,
+       1814,
+       1843,
+       1813
+      ],
+      "record": "10-1-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 3,
+      "id": "cb696ebfb6598724",
+      "name": "Aljamain Sterling",
+      "elo": 1812,
+      "elo_history": [
+       1844,
+       1859,
+       1819,
+       1841,
+       1858,
+       1812
+      ],
+      "record": "18-6-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 4,
+      "id": "396fe87b84ac2e1c",
+      "name": "Lerone Murphy",
+      "elo": 1755,
+      "elo_history": [
+       1691,
+       1722,
+       1744,
+       1774,
+       1785,
+       1756
+      ],
+      "record": "9-1-1",
+      "last_fight": "2026-03-21"
+     },
+     {
+      "rank": 5,
+      "id": "040a74bb0a465c54",
+      "name": "Arnold Allen",
+      "elo": 1746,
+      "elo_history": [
+       1792,
+       1761,
+       1727,
+       1758,
+       1718,
+       1746
+      ],
+      "record": "12-3-0",
+      "last_fight": "2026-05-16"
+     },
+     {
+      "rank": 6,
+      "id": "52ef95b5860fb28c",
+      "name": "Jean Silva",
+      "elo": 1732,
+      "elo_history": [
+       1643,
+       1668,
+       1701,
+       1668,
+       1708,
+       1732
+      ],
+      "record": "7-1-0",
+      "last_fight": "2026-09-12"
+     },
+     {
+      "rank": 7,
+      "id": "239d8e5359022f3b",
+      "name": "Kevin Vallejos",
+      "elo": 1731,
+      "elo_history": [
+       1500,
+       1542,
+       1597,
+       1652,
+       1684,
+       1731
+      ],
+      "record": "5-0-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 8,
+      "id": "f166e93d04a8c274",
+      "name": "Diego Lopes",
+      "elo": 1730,
+      "elo_history": [
+       1672,
+       1710,
+       1688,
+       1721,
+       1700,
+       1730
+      ],
+      "record": "7-3-0",
+      "last_fight": "2026-06-14"
+     },
+     {
+      "rank": 9,
+      "id": "cbf5e6f231b55443",
+      "name": "Yair Rodriguez",
+      "elo": 1729,
+      "elo_history": [
+       1708,
+       1743,
+       1775,
+       1752,
+       1715,
+       1729
+      ],
+      "record": "11-4-0",
+      "last_fight": "2025-04-12"
+     },
+     {
+      "rank": 10,
+      "id": "b8bbdeff718dbb7d",
+      "name": "Pat Sabatini",
+      "elo": 1725,
+      "elo_history": [
+       1642,
+       1601,
+       1631,
+       1662,
+       1697,
+       1725
+      ],
+      "record": "9-2-0",
+      "last_fight": "2026-05-09"
+     }
+    ]
+   },
+   {
+    "division": "Lightweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "07225ba28ae309b6",
+      "name": "Charles Oliveira",
+      "elo": 1868,
+      "elo_history": [
+       1874,
+       1830,
+       1842,
+       1808,
+       1832,
+       1868
+      ],
+      "record": "25-11-0",
+      "last_fight": "2026-03-07"
+     },
+     {
+      "rank": 2,
+      "id": "9e8f6c728eb01124",
+      "name": "Justin Gaethje",
+      "elo": 1830,
+      "elo_history": [
+       1718,
+       1762,
+       1739,
+       1762,
+       1792,
+       1830
+      ],
+      "record": "11-5-0",
+      "last_fight": "2026-06-14"
+     },
+     {
+      "rank": 3,
+      "id": "eae48ff31db420c2",
+      "name": "Arman Tsarukyan",
+      "elo": 1827,
+      "elo_history": [
+       1674,
+       1696,
+       1737,
+       1781,
+       1808,
+       1827
+      ],
+      "record": "11-2-0",
+      "last_fight": "2026-09-19"
+     },
+     {
+      "rank": 4,
+      "id": "54f64b5e283b0ce7",
+      "name": "Ilia Topuria",
+      "elo": 1823,
+      "elo_history": [
+       1714,
+       1746,
+       1788,
+       1829,
+       1862,
+       1823
+      ],
+      "record": "9-1-0",
+      "last_fight": "2026-06-14"
+     },
+     {
+      "rank": 5,
+      "id": "99bd51917728c25d",
+      "name": "Grant Dawson",
+      "elo": 1776,
+      "elo_history": [
+       1738,
+       1755,
+       1779,
+       1734,
+       1752,
+       1776
+      ],
+      "record": "13-2-1",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 6,
+      "id": "029eaff01e6bb8f0",
+      "name": "Dustin Poirier",
+      "elo": 1774,
+      "elo_history": [
+       1841,
+       1852,
+       1808,
+       1827,
+       1803,
+       1774
+      ],
+      "record": "22-9-0",
+      "last_fight": "2025-07-19"
+     },
+     {
+      "rank": 7,
+      "id": "17734443a833cdf7",
+      "name": "Quillan Salkilld",
+      "elo": 1745,
+      "elo_history": [
+       1545,
+       1594,
+       1654,
+       1674,
+       1712,
+       1745
+      ],
+      "record": "6-0-0",
+      "last_fight": "2026-08-08"
+     },
+     {
+      "rank": 8,
+      "id": "7826923b47f8d72a",
+      "name": "Paddy Pimblett",
+      "elo": 1741,
+      "elo_history": [
+       1660,
+       1690,
+       1719,
+       1736,
+       1707,
+       1741
+      ],
+      "record": "8-1-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 9,
+      "id": "08af939f41b5a57b",
+      "name": "Beneil Dariush",
+      "elo": 1704,
+      "elo_history": [
+       1827,
+       1797,
+       1756,
+       1785,
+       1742,
+       1704
+      ],
+      "record": "17-8-1",
+      "last_fight": "2026-05-02"
+     },
+     {
+      "rank": 10,
+      "id": "c2299ec916bc7c56",
+      "name": "Benoit Saint Denis",
+      "elo": 1699,
+      "elo_history": [
+       1610,
+       1626,
+       1658,
+       1702,
+       1733,
+       1699
+      ],
+      "record": "9-4-0",
+      "last_fight": "2026-07-11"
+     }
+    ]
+   },
+   {
+    "division": "Welterweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "275aca31f61ba28c",
+      "name": "Islam Makhachev",
+      "elo": 1991,
+      "elo_history": [
+       1881,
+       1914,
+       1938,
+       1954,
+       1973,
+       1991
+      ],
+      "record": "18-1-0",
+      "last_fight": "2026-08-15"
+     },
+     {
+      "rank": 2,
+      "id": "150ff4cc642270b9",
+      "name": "Max Holloway",
+      "elo": 1857,
+      "elo_history": [
+       1857,
+       1880,
+       1840,
+       1868,
+       1833,
+       1857
+      ],
+      "record": "24-9-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 3,
+      "id": "01afe0916a40c7c5",
+      "name": "Shavkat Rakhmonov",
+      "elo": 1804,
+      "elo_history": [
+       1628,
+       1672,
+       1713,
+       1745,
+       1773,
+       1804
+      ],
+      "record": "7-0-0",
+      "last_fight": "2024-12-07"
+     },
+     {
+      "rank": 4,
+      "id": "45f7cb591c3ab00b",
+      "name": "Sean Brady",
+      "elo": 1786,
+      "elo_history": [
+       1687,
+       1716,
+       1750,
+       1793,
+       1757,
+       1786
+      ],
+      "record": "9-2-0",
+      "last_fight": "2026-05-09"
+     },
+     {
+      "rank": 5,
+      "id": "f1fac969a1d70b08",
+      "name": "Leon Edwards",
+      "elo": 1784,
+      "elo_history": [
+       1844,
+       1882,
+       1908,
+       1870,
+       1828,
+       1784
+      ],
+      "record": "14-5-0",
+      "last_fight": "2025-11-15"
+     },
+     {
+      "rank": 6,
+      "id": "442c9011034ae1fd",
+      "name": "Ian Machado Garry",
+      "elo": 1784,
+      "elo_history": [
+       1748,
+       1764,
+       1733,
+       1762,
+       1801,
+       1784
+      ],
+      "record": "10-2-0",
+      "last_fight": "2026-08-15"
+     },
+     {
+      "rank": 7,
+      "id": "c32aeb1a59e6272d",
+      "name": "Michael Morales",
+      "elo": 1782,
+      "elo_history": [
+       1598,
+       1646,
+       1677,
+       1715,
+       1746,
+       1782
+      ],
+      "record": "7-0-0",
+      "last_fight": "2025-11-15"
+     },
+     {
+      "rank": 8,
+      "id": "7ee0fd831c0fe7c3",
+      "name": "Carlos Prates",
+      "elo": 1780,
+      "elo_history": [
+       1660,
+       1695,
+       1667,
+       1701,
+       1744,
+       1780
+      ],
+      "record": "7-1-0",
+      "last_fight": "2026-05-02"
+     },
+     {
+      "rank": 9,
+      "id": "b1b0729d27936f2f",
+      "name": "Belal Muhammad",
+      "elo": 1761,
+      "elo_history": [
+       1814,
+       1845,
+       1883,
+       1841,
+       1802,
+       1761
+      ],
+      "record": "15-6-0",
+      "last_fight": "2026-06-06"
+     },
+     {
+      "rank": 10,
+      "id": "6b453bc35a823c3f",
+      "name": "Jack Della Maddalena",
+      "elo": 1756,
+      "elo_history": [
+       1703,
+       1734,
+       1770,
+       1812,
+       1792,
+       1756
+      ],
+      "record": "8-2-0",
+      "last_fight": "2026-05-02"
+     }
+    ]
+   },
+   {
+    "division": "Middleweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "0d7b51c9d2649a6e",
+      "name": "Dricus Du Plessis",
+      "elo": 1857,
+      "elo_history": [
+       1768,
+       1801,
+       1834,
+       1859,
+       1823,
+       1857
+      ],
+      "record": "10-1-0",
+      "last_fight": "2026-07-18"
+     },
+     {
+      "rank": 2,
+      "id": "f1b2aa7853d1ed6e",
+      "name": "Kamaru Usman",
+      "elo": 1815,
+      "elo_history": [
+       1950,
+       1905,
+       1868,
+       1824,
+       1850,
+       1815
+      ],
+      "record": "16-4-0",
+      "last_fight": "2026-07-18"
+     },
+     {
+      "rank": 3,
+      "id": "2f181c0467965b98",
+      "name": "Brendan Allen",
+      "elo": 1813,
+      "elo_history": [
+       1753,
+       1713,
+       1739,
+       1769,
+       1789,
+       1813
+      ],
+      "record": "16-4-0",
+      "last_fight": "2026-10-10"
+     },
+     {
+      "rank": 4,
+      "id": "0d8011111be000b2",
+      "name": "Sean Strickland",
+      "elo": 1811,
+      "elo_history": [
+       1774,
+       1742,
+       1766,
+       1740,
+       1772,
+       1811
+      ],
+      "record": "18-7-0",
+      "last_fight": "2026-05-09"
+     },
+     {
+      "rank": 5,
+      "id": "767755fd74662dbf",
+      "name": "Khamzat Chimaev",
+      "elo": 1809,
+      "elo_history": [
+       1700,
+       1731,
+       1775,
+       1812,
+       1848,
+       1809
+      ],
+      "record": "9-1-0",
+      "last_fight": "2026-05-09"
+     },
+     {
+      "rank": 6,
+      "id": "881bf86d4cba8578",
+      "name": "Nassourdine Imavov",
+      "elo": 1788,
+      "elo_history": [
+       1600,
+       1635,
+       1677,
+       1719,
+       1757,
+       1788
+      ],
+      "record": "9-2-0",
+      "last_fight": "2025-09-06"
+     },
+     {
+      "rank": 7,
+      "id": "4126a78111c0855a",
+      "name": "Caio Borralho",
+      "elo": 1767,
+      "elo_history": [
+       1692,
+       1715,
+       1746,
+       1715,
+       1744,
+       1767
+      ],
+      "record": "9-1-0",
+      "last_fight": "2026-11-14"
+     },
+     {
+      "rank": 8,
+      "id": "d1c65d2cf2925ddd",
+      "name": "Gregory Rodrigues",
+      "elo": 1740,
+      "elo_history": [
+       1648,
+       1619,
+       1656,
+       1681,
+       1709,
+       1740
+      ],
+      "record": "11-3-0",
+      "last_fight": "2026-08-22"
+     },
+     {
+      "rank": 9,
+      "id": "c1085e1701b13eca",
+      "name": "Joe Pyfer",
+      "elo": 1720,
+      "elo_history": [
+       1627,
+       1597,
+       1620,
+       1656,
+       1683,
+       1720
+      ],
+      "record": "7-1-0",
+      "last_fight": "2026-03-28"
+     },
+     {
+      "rank": 10,
+      "id": "b07aed698fba8624",
+      "name": "Ikram Aliskerov",
+      "elo": 1713,
+      "elo_history": [
+       1607,
+       1584,
+       1624,
+       1660,
+       1686,
+       1713
+      ],
+      "record": "6-1-0",
+      "last_fight": "2026-11-21"
+     }
+    ]
+   },
+   {
+    "division": "Light Heavyweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "d802174b0c0c1f4e",
+      "name": "Magomed Ankalaev",
+      "elo": 1817,
+      "elo_history": [
+       1754,
+       1778,
+       1799,
+       1834,
+       1799,
+       1817
+      ],
+      "record": "13-2-1",
+      "last_fight": "2026-07-25"
+     },
+     {
+      "rank": 2,
+      "id": "9014c02eff8b3d62",
+      "name": "Carlos Ulberg",
+      "elo": 1793,
+      "elo_history": [
+       1635,
+       1669,
+       1699,
+       1734,
+       1763,
+       1793
+      ],
+      "record": "10-1-0",
+      "last_fight": "2026-04-11"
+     },
+     {
+      "rank": 3,
+      "id": "e1147d3d2dabe1ce",
+      "name": "Robert Whittaker",
+      "elo": 1770,
+      "elo_history": [
+       1791,
+       1813,
+       1828,
+       1791,
+       1748,
+       1770
+      ],
+      "record": "18-7-0",
+      "last_fight": "2026-07-11"
+     },
+     {
+      "rank": 4,
+      "id": "b4b496ec2197ee3e",
+      "name": "Navajo Stirling",
+      "elo": 1733,
+      "elo_history": [
+       1577,
+       1620,
+       1642,
+       1666,
+       1700,
+       1733
+      ],
+      "record": "7-0-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 5,
+      "id": "2e19380f34871c6a",
+      "name": "Dominick Reyes",
+      "elo": 1730,
+      "elo_history": [
+       1636,
+       1667,
+       1699,
+       1670,
+       1700,
+       1730
+      ],
+      "record": "11-5-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 6,
+      "id": "2e5c2aa8e4ab9d82",
+      "name": "Paulo Costa",
+      "elo": 1701,
+      "elo_history": [
+       1648,
+       1680,
+       1658,
+       1634,
+       1663,
+       1700
+      ],
+      "record": "8-4-0",
+      "last_fight": "2026-04-11"
+     },
+     {
+      "rank": 7,
+      "id": "d549cefc7c54ab78",
+      "name": "Reinier de Ridder",
+      "elo": 1684,
+      "elo_history": [
+       1617,
+       1669,
+       1712,
+       1682,
+       1654,
+       1684
+      ],
+      "record": "5-2-0",
+      "last_fight": "2026-08-22"
+     },
+     {
+      "rank": 8,
+      "id": "009341ed974bad72",
+      "name": "Jiri Prochazka",
+      "elo": 1679,
+      "elo_history": [
+       1708,
+       1684,
+       1715,
+       1742,
+       1712,
+       1679
+      ],
+      "record": "6-4-0",
+      "last_fight": "2026-11-21"
+     },
+     {
+      "rank": 9,
+      "id": "a495f599e787614f",
+      "name": "Alonzo Menifield",
+      "elo": 1669,
+      "elo_history": [
+       1588,
+       1612,
+       1643,
+       1609,
+       1640,
+       1669
+      ],
+      "record": "12-6-1",
+      "last_fight": "2026-09-19"
+     },
+     {
+      "rank": 10,
+      "id": "99df7d0a2a08a8a8",
+      "name": "Jan Blachowicz",
+      "elo": 1658,
+      "elo_history": [
+       1774,
+       1772,
+       1734,
+       1698,
+       1692,
+       1658
+      ],
+      "record": "12-9-2",
+      "last_fight": "2026-08-01"
+     }
+    ]
+   },
+   {
+    "division": "Heavyweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "07f72a2a7591b409",
+      "name": "Jon Jones",
+      "elo": 2012,
+      "elo_history": [
+       1942,
+       1953,
+       1966,
+       1979,
+       1994,
+       2012
+      ],
+      "record": "22-1-0",
+      "last_fight": "2024-11-16"
+     },
+     {
+      "rank": 2,
+      "id": "787bb1f087ccff8a",
+      "name": "Ciryl Gane",
+      "elo": 1864,
+      "elo_history": [
+       1757,
+       1779,
+       1811,
+       1811,
+       1845,
+       1864
+      ],
+      "record": "12-2-0",
+      "last_fight": "2026-11-14"
+     },
+     {
+      "rank": 3,
+      "id": "279566840aa55bf2",
+      "name": "Alexander Volkov",
+      "elo": 1822,
+      "elo_history": [
+       1754,
+       1780,
+       1748,
+       1780,
+       1807,
+       1822
+      ],
+      "record": "15-5-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 4,
+      "id": "d28dee5c705991df",
+      "name": "Stipe Miocic",
+      "elo": 1819,
+      "elo_history": [
+       1840,
+       1806,
+       1845,
+       1877,
+       1838,
+       1819
+      ],
+      "record": "14-5-0",
+      "last_fight": "2024-11-16"
+     },
+     {
+      "rank": 5,
+      "id": "e5549c82bfb5582d",
+      "name": "Alex Pereira",
+      "elo": 1802,
+      "elo_history": [
+       1796,
+       1820,
+       1836,
+       1801,
+       1836,
+       1802
+      ],
+      "record": "10-3-0",
+      "last_fight": "2026-06-14"
+     },
+     {
+      "rank": 6,
+      "id": "399afbabc02376b5",
+      "name": "Tom Aspinall",
+      "elo": 1778,
+      "elo_history": [
+       1700,
+       1675,
+       1708,
+       1742,
+       1778,
+       1778
+      ],
+      "record": "8-1-0",
+      "last_fight": "2025-10-25"
+     },
+     {
+      "rank": 7,
+      "id": "f14cf73e51b29254",
+      "name": "Sergei Pavlovich",
+      "elo": 1747,
+      "elo_history": [
+       1726,
+       1692,
+       1666,
+       1699,
+       1728,
+       1747
+      ],
+      "record": "9-3-0",
+      "last_fight": "2026-05-30"
+     },
+     {
+      "rank": 8,
+      "id": "fa6796c55d6c5440",
+      "name": "Curtis Blaydes",
+      "elo": 1744,
+      "elo_history": [
+       1754,
+       1783,
+       1747,
+       1760,
+       1714,
+       1744
+      ],
+      "record": "15-6-0",
+      "last_fight": "2026-09-12"
+     },
+     {
+      "rank": 9,
+      "id": "c21f26bbde777573",
+      "name": "Johnny Walker",
+      "elo": 1679,
+      "elo_history": [
+       1639,
+       1605,
+       1640,
+       1611,
+       1645,
+       1679
+      ],
+      "record": "10-7-0",
+      "last_fight": "2026-11-07"
+     },
+     {
+      "rank": 10,
+      "id": "955da1675ad58a50",
+      "name": "Josh Hokit",
+      "elo": 1678,
+      "elo_history": [
+       1500,
+       1548,
+       1596,
+       1665,
+       1697,
+       1678
+      ],
+      "record": "4-1-0",
+      "last_fight": "2026-11-14"
+     }
+    ]
+   },
+   {
+    "division": "Women's Strawweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "b08012bbe542592a",
+      "name": "Tatiana Suarez",
+      "elo": 1787,
+      "elo_history": [
+       1712,
+       1739,
+       1710,
+       1739,
+       1760,
+       1787
+      ],
+      "record": "10-1-0",
+      "last_fight": "2026-11-07"
+     },
+     {
+      "rank": 2,
+      "id": "7447e9f28508106a",
+      "name": "Mackenzie Dern",
+      "elo": 1709,
+      "elo_history": [
+       1597,
+       1570,
+       1603,
+       1637,
+       1676,
+       1709
+      ],
+      "record": "12-5-0",
+      "last_fight": "2026-08-15"
+     },
+     {
+      "rank": 3,
+      "id": "cffb87059e645bd1",
+      "name": "Denise Gomes",
+      "elo": 1682,
+      "elo_history": [
+       1528,
+       1561,
+       1593,
+       1617,
+       1649,
+       1682
+      ],
+      "record": "7-2-0",
+      "last_fight": "2026-08-29"
+     },
+     {
+      "rank": 4,
+      "id": "7dda2cf308f24a02",
+      "name": "Virna Jandiroba",
+      "elo": 1673,
+      "elo_history": [
+       1640,
+       1675,
+       1709,
+       1670,
+       1700,
+       1673
+      ],
+      "record": "9-5-0",
+      "last_fight": "2026-11-07"
+     },
+     {
+      "rank": 5,
+      "id": "545092d13c67aa49",
+      "name": "Alexia Thainara",
+      "elo": 1662,
+      "elo_history": [
+       1500,
+       1500,
+       1548,
+       1605,
+       1632,
+       1662
+      ],
+      "record": "4-0-0",
+      "last_fight": "2026-08-08"
+     },
+     {
+      "rank": 6,
+      "id": "38c7f72747f4f712",
+      "name": "Gillian Robertson",
+      "elo": 1656,
+      "elo_history": [
+       1581,
+       1604,
+       1631,
+       1658,
+       1689,
+       1656
+      ],
+      "record": "14-7-0",
+      "last_fight": "2026-08-15"
+     },
+     {
+      "rank": 7,
+      "id": "d910665038efc639",
+      "name": "Carla Esparza",
+      "elo": 1649,
+      "elo_history": [
+       1628,
+       1657,
+       1692,
+       1730,
+       1693,
+       1649
+      ],
+      "record": "10-6-0",
+      "last_fight": "2024-10-05"
+     },
+     {
+      "rank": 8,
+      "id": "abcf2cc6efc42031",
+      "name": "Iasmin Lucindo",
+      "elo": 1638,
+      "elo_history": [
+       1547,
+       1584,
+       1618,
+       1588,
+       1619,
+       1638
+      ],
+      "record": "6-2-0",
+      "last_fight": "2026-10-24"
+     },
+     {
+      "rank": 9,
+      "id": "e375cb5caf4717b6",
+      "name": "Piera Rodriguez",
+      "elo": 1631,
+      "elo_history": [
+       1528,
+       1494,
+       1535,
+       1566,
+       1598,
+       1631
+      ],
+      "record": "6-2-0",
+      "last_fight": "2026-10-31"
+     },
+     {
+      "rank": 10,
+      "id": "c41d426cc7326d1b",
+      "name": "Yan Xiaonan",
+      "elo": 1627,
+      "elo_history": [
+       1655,
+       1691,
+       1664,
+       1694,
+       1660,
+       1627
+      ],
+      "record": "9-5-0",
+      "last_fight": "2026-08-29"
+     }
+    ]
+   },
+   {
+    "division": "Women's Flyweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "132deb59abae64b1",
+      "name": "Valentina Shevchenko",
+      "elo": 1840,
+      "elo_history": [
+       1801,
+       1756,
+       1750,
+       1778,
+       1808,
+       1840
+      ],
+      "record": "15-3-1",
+      "last_fight": "2025-11-15"
+     },
+     {
+      "rank": 2,
+      "id": "262d32ebda89efc4",
+      "name": "Natalia Silva",
+      "elo": 1789,
+      "elo_history": [
+       1649,
+       1675,
+       1709,
+       1738,
+       1769,
+       1789
+      ],
+      "record": "9-0-0",
+      "last_fight": "2026-10-03"
+     },
+     {
+      "rank": 3,
+      "id": "1ebe20ebbfa15e29",
+      "name": "Zhang Weili",
+      "elo": 1771,
+      "elo_history": [
+       1682,
+       1718,
+       1747,
+       1774,
+       1802,
+       1771
+      ],
+      "record": "10-3-0",
+      "last_fight": "2025-11-15"
+     },
+     {
+      "rank": 4,
+      "id": "e8b731feff72294b",
+      "name": "Alexa Grasso",
+      "elo": 1725,
+      "elo_history": [
+       1696,
+       1701,
+       1674,
+       1645,
+       1687,
+       1725
+      ],
+      "record": "10-5-1",
+      "last_fight": "2026-09-12"
+     },
+     {
+      "rank": 5,
+      "id": "a9e260472d321361",
+      "name": "Jasmine Jasudavicius",
+      "elo": 1725,
+      "elo_history": [
+       1628,
+       1653,
+       1686,
+       1658,
+       1686,
+       1725
+      ],
+      "record": "10-3-0",
+      "last_fight": "2026-10-17"
+     },
+     {
+      "rank": 6,
+      "id": "669970f7feba8ecd",
+      "name": "Erin Blanchfield",
+      "elo": 1722,
+      "elo_history": [
+       1707,
+       1730,
+       1698,
+       1734,
+       1760,
+       1722
+      ],
+      "record": "8-2-0",
+      "last_fight": "2026-10-17"
+     },
+     {
+      "rank": 7,
+      "id": "34ff304266360297",
+      "name": "Manon Fiorot",
+      "elo": 1719,
+      "elo_history": [
+       1694,
+       1728,
+       1760,
+       1730,
+       1758,
+       1719
+      ],
+      "record": "8-2-0",
+      "last_fight": "2026-09-12"
+     },
+     {
+      "rank": 8,
+      "id": "6a740daf1b279661",
+      "name": "Maycee Barber",
+      "elo": 1714,
+      "elo_history": [
+       1649,
+       1672,
+       1702,
+       1732,
+       1756,
+       1714
+      ],
+      "record": "10-3-0",
+      "last_fight": "2026-03-28"
+     },
+     {
+      "rank": 9,
+      "id": "47b63240018d5d86",
+      "name": "Rose Namajunas",
+      "elo": 1700,
+      "elo_history": [
+       1683,
+       1712,
+       1741,
+       1705,
+       1731,
+       1700
+      ],
+      "record": "12-7-0",
+      "last_fight": "2026-01-24"
+     },
+     {
+      "rank": 10,
+      "id": "e872e9a9a902c045",
+      "name": "Katlyn Cerminara",
+      "elo": 1666,
+      "elo_history": [
+       1660,
+       1684,
+       1713,
+       1676,
+       1646,
+       1666
+      ],
+      "record": "12-6-0",
+      "last_fight": "2026-10-17"
+     }
+    ]
+   },
+   {
+    "division": "Women's Bantamweight",
+    "fighters": [
+     {
+      "rank": 1,
+      "id": "80fa8218c99f9c58",
+      "name": "Amanda Nunes",
+      "elo": 1772,
+      "elo_history": [
+       1812,
+       1823,
+       1775,
+       1799,
+       1816,
+       1772
+      ],
+      "record": "16-3-0",
+      "last_fight": "2026-11-14"
+     },
+     {
+      "rank": 2,
+      "id": "1af1170ed937cba7",
+      "name": "Kayla Harrison",
+      "elo": 1728,
+      "elo_history": [
+       1500,
+       1500,
+       1565,
+       1626,
+       1684,
+       1728
+      ],
+      "record": "4-0-0",
+      "last_fight": "2026-11-14"
+     },
+     {
+      "rank": 3,
+      "id": "5078e1dacf9d25f4",
+      "name": "Luana Santos",
+      "elo": 1699,
+      "elo_history": [
+       1623,
+       1585,
+       1617,
+       1644,
+       1672,
+       1699
+      ],
+      "record": "7-1-0",
+      "last_fight": "2026-10-31"
+     },
+     {
+      "rank": 4,
+      "id": "fc169c387b4b465d",
+      "name": "Raquel Pennington",
+      "elo": 1698,
+      "elo_history": [
+       1626,
+       1658,
+       1684,
+       1715,
+       1736,
+       1698
+      ],
+      "record": "13-6-0",
+      "last_fight": "2024-10-05"
+     },
+     {
+      "rank": 5,
+      "id": "06e4245d16fc5315",
+      "name": "Ailin Perez",
+      "elo": 1695,
+      "elo_history": [
+       1541,
+       1570,
+       1601,
+       1633,
+       1660,
+       1695
+      ],
+      "record": "7-1-0",
+      "last_fight": "2026-09-26"
+     },
+     {
+      "rank": 6,
+      "id": "b9706f80d005036c",
+      "name": "Ketlen Vieira",
+      "elo": 1666,
+      "elo_history": [
+       1637,
+       1663,
+       1622,
+       1656,
+       1630,
+       1666
+      ],
+      "record": "10-5-0",
+      "last_fight": "2026-05-16"
+     },
+     {
+      "rank": 7,
+      "id": "3253b16d38ae087d",
+      "name": "Julianna Pena",
+      "elo": 1660,
+      "elo_history": [
+       1609,
+       1636,
+       1684,
+       1660,
+       1699,
+       1660
+      ],
+      "record": "8-4-0",
+      "last_fight": "2025-06-07"
+     },
+     {
+      "rank": 8,
+      "id": "d3f5d33d61cd00c9",
+      "name": "Norma Dumont",
+      "elo": 1659,
+      "elo_history": [
+       1649,
+       1684,
+       1712,
+       1739,
+       1694,
+       1659
+      ],
+      "record": "9-4-0",
+      "last_fight": "2026-09-26"
+     },
+     {
+      "rank": 9,
+      "id": "eff9074bc066f0f2",
+      "name": "Bia Mesquita",
+      "elo": 1653,
+      "elo_history": [
+       1500,
+       1500,
+       1541,
+       1589,
+       1628,
+       1652
+      ],
+      "record": "4-0-0",
+      "last_fight": "2026-11-14"
+     },
+     {
+      "rank": 10,
+      "id": "1d239d571e342453",
+      "name": "Germaine de Randamie",
+      "elo": 1642,
+      "elo_history": [
+       1603,
+       1636,
+       1667,
+       1645,
+       1677,
+       1642
+      ],
+      "record": "7-3-0",
+      "last_fight": "2024-04-06"
+     }
+    ]
+   },
+   {
+    "division": "Women's Featherweight",
+    "fighters": []
+   }
+  ]
+ },
+ "track_record": {
+  "what": "Backtest. A copy of the model trained only on bouts up to the end of 2022 (temperature fitted on 2023), scored on every bout since 1 January 2024, none of which it saw.",
+  "caveat": "The 60-feature model was chosen after this test was first run (2026-12-09), so its score is slightly flattering; the model picked before the test (7 features) is shown alongside.",
+  "period": [
+   "2024-01-13",
+   "2026-11-21"
+  ],
+  "dashboard": {
+   "n": 1539,
+   "log_loss": 0.6392496583347924,
+   "brier": 0.2241398367795556,
+   "accuracy": 0.6400259909031839,
+   "ll_lo": 0.6277060919574021,
+   "ll_hi": 0.6512369505633586
+  },
+  "preregistered": {
+   "n": 1539,
+   "log_loss": 0.6482958419074291,
+   "brier": 0.22835625403808585,
+   "accuracy": 0.6172839506172839,
+   "ll_lo": 0.6367300299021329,
+   "ll_hi": 0.6592204788941269
+  },
+  "elo_formula": {
+   "n": 1539,
+   "log_loss": 0.6793522516173724,
+   "brier": 0.24323448872434764,
+   "accuracy": 0.5542560103963613,
+   "ll_lo": 0.6690896156543159,
+   "ll_hi": 0.6896891351408827
+  },
+  "with_odds": {
+   "market": {
+    "n": 996,
+    "log_loss": 0.5815651277667395,
+    "brier": 0.1986054939275768,
+    "accuracy": 0.697289156626506,
+    "ll_lo": 0.5598295172928596,
+    "ll_hi": 0.60334482485214
+   },
+   "dashboard": {
+    "n": 996,
+    "log_loss": 0.6317040188327042,
+    "brier": 0.22076683778598266,
+    "accuracy": 0.6495983935742972,
+    "ll_lo": 0.6169061716911687,
+    "ll_hi": 0.646508767772377
+   },
+   "preregistered": {
+    "n": 996,
+    "log_loss": 0.6402521904637851,
+    "brier": 0.22457098652989607,
+    "accuracy": 0.6295180722891566,
+    "ll_lo": 0.6264766703227724,
+    "ll_hi": 0.6547054603276227
+   }
+  },
+  "market": {
+   "n": 996,
+   "range": [
+    "2024-01-13",
+    "2026-03-28"
+   ],
+   "dash_vs_market": {
+    "diff": 0.05013889106596473,
+    "lo": 0.03231479675003709,
+    "hi": 0.06737437562818924
+   },
+   "prereg_vs_market": {
+    "diff": 0.058687062697045655,
+    "lo": 0.04077300768002994,
+    "hi": 0.07587619805133479
+   },
+   "same_pick": 0.7700803212851406,
+   "overround_median": 0.0416285917352015
+  },
+  "by_year": [
+   {
+    "year": 2024,
+    "n": 513,
+    "dash": 0.6382791289820284,
+    "prereg": 0.649527000049919,
+    "elo": 0.6761139898534413,
+    "refit": 0.637581504513151,
+    "acc": 0.6296296296296297,
+    "n_odds": 383,
+    "market": 0.5890858947514519,
+    "dash_on_odds": 0.6360688530380829
+   },
+   {
+    "year": 2025,
+    "n": 513,
+    "dash": 0.6341552242324436,
+    "prereg": 0.6411560735180692,
+    "elo": 0.6748606266668756,
+    "refit": 0.6312146078444599,
+    "acc": 0.6647173489278753,
+    "n_odds": 499,
+    "market": 0.5894842140034845,
+    "dash_on_odds": 0.6319747930193229
+   },
+   {
+    "year": 2026,
+    "n": 513,
+    "dash": 0.6453146217899055,
+    "prereg": 0.6542044521542987,
+    "elo": 0.6870821383318004,
+    "refit": 0.6406228587306536,
+    "acc": 0.6257309941520468,
+    "n_odds": 114,
+    "market": 0.5216346208607692,
+    "dash_on_odds": 0.6158544765539083
+   }
+  ],
+  "calibration": {
+   "dashboard": [
+    {
+     "pred": 0.30550912133155844,
+     "actual": 0.2922077922077922,
+     "n": 154
+    },
+    {
+     "pred": 0.3872129518689425,
+     "actual": 0.3181818181818182,
+     "n": 154
+    },
+    {
+     "pred": 0.43235567667707225,
+     "actual": 0.461038961038961,
+     "n": 154
+    },
+    {
+     "pred": 0.47204914234938833,
+     "actual": 0.44155844155844154,
+     "n": 154
+    },
+    {
+     "pred": 0.5090580552358148,
+     "actual": 0.5584415584415584,
+     "n": 154
+    },
+    {
+     "pred": 0.5430195335332536,
+     "actual": 0.6078431372549019,
+     "n": 153
+    },
+    {
+     "pred": 0.5761071627050174,
+     "actual": 0.6298701298701299,
+     "n": 154
+    },
+    {
+     "pred": 0.6113681515885921,
+     "actual": 0.6363636363636364,
+     "n": 154
+    },
+    {
+     "pred": 0.659882078221221,
+     "actual": 0.7012987012987013,
+     "n": 154
+    },
+    {
+     "pred": 0.7402634206378722,
+     "actual": 0.8246753246753247,
+     "n": 154
+    }
+   ],
+   "market": [
+    {
+     "pred": 0.20448726022247232,
+     "actual": 0.2,
+     "n": 100
+    },
+    {
+     "pred": 0.30466745459336186,
+     "actual": 0.34,
+     "n": 100
+    },
+    {
+     "pred": 0.36389916790492394,
+     "actual": 0.31313131313131315,
+     "n": 99
+    },
+    {
+     "pred": 0.43942752252333234,
+     "actual": 0.37,
+     "n": 100
+    },
+    {
+     "pred": 0.5190192148483646,
+     "actual": 0.5555555555555556,
+     "n": 99
+    },
+    {
+     "pred": 0.5850990391527937,
+     "actual": 0.66,
+     "n": 100
+    },
+    {
+     "pred": 0.6465108140608461,
+     "actual": 0.5959595959595959,
+     "n": 99
+    },
+    {
+     "pred": 0.6955544255854997,
+     "actual": 0.73,
+     "n": 100
+    },
+    {
+     "pred": 0.7574366526163154,
+     "actual": 0.8080808080808081,
+     "n": 99
+    },
+    {
+     "pred": 0.8422362748446015,
+     "actual": 0.92,
+     "n": 100
+    }
+   ]
+  },
+  "method": {
+   "n": 1536,
+   "model": 1.5819426856831633,
+   "baseline": 1.6582206611535166,
+   "model_top_hit": 0.341796875,
+   "n_market": 935,
+   "market": 1.5393815126089134,
+   "model_same": 1.5587877352193433
+  },
+  "recent_events": [
+   {
+    "date": "2026-10-31",
+    "event": "UFC Fight Night: Moicano vs. Nolan",
+    "bouts": [
+     {
+      "red_id": "184f6ec4ee712e9f",
+      "blue_id": "2c5f5749569eef66",
+      "red_name": "Lucia Szabova",
+      "blue_name": "Tainara Lisboa",
+      "p_red": 0.512,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "d35298b6df168456",
+      "blue_id": "e375cb5caf4717b6",
+      "red_name": "Talita Alencar",
+      "blue_name": "Piera Rodriguez",
+      "p_red": 0.4456,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "7eaa5e31c2dd86aa",
+      "blue_id": "8a81a0707350c4a8",
+      "red_name": "Nick Klein",
+      "blue_name": "Joe Kropschot",
+      "p_red": 0.5339,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "23dec7c47cb418f8",
+      "blue_id": "9e50097a89442158",
+      "red_name": "Zach Reese",
+      "blue_name": "Mickey Gall",
+      "p_red": 0.569,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "902ec2cc48c8ae8a",
+      "blue_id": "d008d785f6347dc2",
+      "red_name": "Julian Erosa",
+      "blue_name": "JeongYeong Lee",
+      "p_red": 0.5079,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "c06d6b18862f9a53",
+      "blue_id": "feef5f8f5629e5e7",
+      "red_name": "Rodrigo Sezinando",
+      "blue_name": "Theodor Berggren",
+      "p_red": 0.4434,
+      "p_market": null,
+      "red_won": 1,
+      "correct": false
+     },
+     {
+      "red_id": "5d495dec23d7c68e",
+      "blue_id": "6142edbd477d20c9",
+      "red_name": "Francis Marshall",
+      "blue_name": "Dakota Hope",
+      "p_red": 0.6427,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "a3dda21be645be93",
+      "blue_id": "c88f8a9c1ea7165d",
+      "red_name": "Jean-Paul Lebosnoyani",
+      "blue_name": "Farman Hasanov",
+      "p_red": 0.4401,
+      "p_market": null,
+      "red_won": 1,
+      "correct": false
+     },
+     {
+      "red_id": "3143bf892608139a",
+      "blue_id": "5078e1dacf9d25f4",
+      "red_name": "Yana Santos",
+      "blue_name": "Luana Santos",
+      "p_red": 0.2819,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "6d68c1afe954f121",
+      "blue_id": "7f6ed67d3ed3c036",
+      "red_name": "Ode Osbourne",
+      "blue_name": "Cody Durden",
+      "p_red": 0.5258,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "c6aee362c7a7d482",
+      "blue_id": "85497ffd934ecf7e",
+      "red_name": "Randy Brown",
+      "blue_name": "Jacobe Smith",
+      "p_red": 0.3727,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "b6452706b373eea1",
+      "blue_id": "6c3b2525436cf5d4",
+      "red_name": "Renato Moicano",
+      "blue_name": "Tom Nolan",
+      "p_red": 0.4632,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-07",
+    "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "bouts": [
+     {
+      "red_id": "2975297f505e9447",
+      "blue_id": "20a0e4cc5227c117",
+      "red_name": "Jonny Parsons",
+      "blue_name": "Jose Souza",
+      "p_red": 0.3635,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "4a07b1988477502c",
+      "blue_id": "4dcfb28c011c11b2",
+      "red_name": "Seokhyeon Ko",
+      "blue_name": "Wellington Turman",
+      "p_red": 0.7166,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "3cc506f115cbb9d5",
+      "blue_id": "5f61780fe5e9b6d0",
+      "red_name": "Mantas Kondratavicius",
+      "blue_name": "Andre Petroski",
+      "p_red": 0.5821,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "d3f89fa685bd8420",
+      "blue_id": "7d4d7583df7eebf9",
+      "red_name": "Austin Bashi",
+      "blue_name": "Carlos Calderon",
+      "p_red": 0.6129,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "d7c4956d61ae76a9",
+      "blue_id": "d436f5d55156a521",
+      "red_name": "Jose Delano",
+      "blue_name": "Murtazali Magomedov",
+      "p_red": 0.3179,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "9d62c2d8ee151f08",
+      "blue_id": "a6eb54ae17a551be",
+      "red_name": "Karine Silva",
+      "blue_name": "Gabriella Fernandes",
+      "p_red": 0.6333,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "e3fc6c1fab298561",
+      "blue_id": "764d39074a352e33",
+      "red_name": "Gabriel Lorenco",
+      "blue_name": "Thomas Petersen",
+      "p_red": 0.4443,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "3618e0632ecdba9c",
+      "blue_id": "b701f095e6ccb149",
+      "red_name": "Keiichiro Nakamura",
+      "blue_name": "Ollie Schmid",
+      "p_red": 0.5687,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "0be6776db31d98ec",
+      "blue_id": "0575068a0f83f963",
+      "red_name": "Mitch Raposo",
+      "blue_name": "Marcos Degli",
+      "p_red": 0.5775,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "b1e5bcaad32a3cac",
+      "blue_id": "eabece0edc2d62ca",
+      "red_name": "Priscila Cachoeira",
+      "blue_name": "Nina Milosevic",
+      "p_red": 0.2482,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "07a74004d964c7f4",
+      "blue_id": "3df223aeaacecf3f",
+      "red_name": "Billy Elekana",
+      "blue_name": "Lucas Fernando",
+      "p_red": 0.4408,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "113df4fde64735c6",
+      "blue_id": "7478b7f959ba61f5",
+      "red_name": "Davey Grant",
+      "blue_name": "Elijah Smith",
+      "p_red": 0.2676,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "b08012bbe542592a",
+      "blue_id": "7dda2cf308f24a02",
+      "red_name": "Tatiana Suarez",
+      "blue_name": "Virna Jandiroba",
+      "p_red": 0.6481,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "fc08099550072fe4",
+      "blue_id": "c21f26bbde777573",
+      "red_name": "Waldo Cortes Acosta",
+      "blue_name": "Johnny Walker",
+      "p_red": 0.4906,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-14",
+    "event": "UFC 334: Gane vs. Hokit",
+    "bouts": [
+     {
+      "red_id": "d9a56ecb6e94f02e",
+      "blue_id": "438d497617ecb16e",
+      "red_name": "Evan Elder",
+      "blue_name": "Samuel Sanches",
+      "p_red": 0.5441,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "1897b7b913736a7c",
+      "blue_id": "74939a16c7b56f33",
+      "red_name": "Alatengheili",
+      "blue_name": "Juan Diaz",
+      "p_red": 0.292,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "9cdd2da1a9104a0b",
+      "blue_id": "eff9074bc066f0f2",
+      "red_name": "Macy Chiasson",
+      "blue_name": "Bia Mesquita",
+      "p_red": 0.3917,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "7026eca45f65377b",
+      "blue_id": "20bccc9bb4ceb23e",
+      "red_name": "Jared Gordon",
+      "blue_name": "Melquizael Costa",
+      "p_red": 0.2825,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "ad5cb64af10fc946",
+      "blue_id": "64d47ef881a437a4",
+      "red_name": "Donte Johnson",
+      "blue_name": "Cesar Almeida",
+      "p_red": 0.7857,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "d1941565abf50b16",
+      "blue_id": "809bd1a871491508",
+      "red_name": "Jim Miller",
+      "blue_name": "Terrance McKinney",
+      "p_red": 0.343,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "519e4fe37ce9ff75",
+      "blue_id": "fd406a32a6fb3a29",
+      "red_name": "Drew Dober",
+      "blue_name": "Chris Duncan",
+      "p_red": 0.4692,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "4a28cb716c19157a",
+      "blue_id": "feedf3053472fe56",
+      "red_name": "Stephen Thompson",
+      "blue_name": "Charles Radtke",
+      "p_red": 0.5016,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "5182316da3c1d891",
+      "blue_id": "29162be25ebef5f0",
+      "red_name": "Bilal Hasan",
+      "blue_name": "Luis Gurule",
+      "p_red": 0.7314,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "4126a78111c0855a",
+      "blue_id": "7674b836ce0698a0",
+      "red_name": "Caio Borralho",
+      "blue_name": "Yousri Belgaroui",
+      "p_red": 0.5304,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "1af1170ed937cba7",
+      "blue_id": "80fa8218c99f9c58",
+      "red_name": "Kayla Harrison",
+      "blue_name": "Amanda Nunes",
+      "p_red": 0.604,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "787bb1f087ccff8a",
+      "blue_id": "955da1675ad58a50",
+      "red_name": "Ciryl Gane",
+      "blue_name": "Josh Hokit",
+      "p_red": 0.5895,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-21",
+    "event": "UFC Fight Night: Prochazka vs. Stirling",
+    "bouts": [
+     {
+      "red_id": "5f183a54b8875e61",
+      "blue_id": "ccf25f81fcdaecb4",
+      "red_name": "Shoaib Yousaf",
+      "blue_name": "John Mitchell",
+      "p_red": 0.4514,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "709fadb644ee3f51",
+      "blue_id": "92b5f4ee9ff40321",
+      "red_name": "Diyar Nurgozhay",
+      "blue_name": "Alik Lorenz",
+      "p_red": 0.605,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "37f560436d745c18",
+      "blue_id": "530af2900b5a1693",
+      "red_name": "Nikolas Motta",
+      "blue_name": "Dom Mar Fan",
+      "p_red": 0.3488,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "a845f0735bc67405",
+      "blue_id": "e047d3b541afd4a7",
+      "red_name": "Jake Matthews",
+      "blue_name": "Tahir Abdullayev",
+      "p_red": 0.5732,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "6d35bf94f7d30241",
+      "blue_id": "3fa97913cfd205d3",
+      "red_name": "Amir Albazi",
+      "blue_name": "Alessandro Costa",
+      "p_red": 0.5346,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "6747ccd6d1acd266",
+      "blue_id": "17923f676f100e16",
+      "red_name": "Shamil Gaziev",
+      "blue_name": "Tallison Teixeira",
+      "p_red": 0.3115,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "4a6dff1b260bcf61",
+      "blue_id": "faf317c665546a36",
+      "red_name": "Aleksandre Topuria",
+      "blue_name": "Santiago Luna",
+      "p_red": 0.3762,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "13a0275fa13c4d26",
+      "blue_id": "b07aed698fba8624",
+      "red_name": "Jared Cannonier",
+      "blue_name": "Ikram Aliskerov",
+      "p_red": 0.2778,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     },
+     {
+      "red_id": "98aa60cf58071fd6",
+      "blue_id": "8d3273573b85be09",
+      "red_name": "Kyoji Horiguchi",
+      "blue_name": "Asu Almabayev",
+      "p_red": 0.5055,
+      "p_market": null,
+      "red_won": 1,
+      "correct": true
+     },
+     {
+      "red_id": "193b9d1858bc4df3",
+      "blue_id": "def8166ff24bd237",
+      "red_name": "Dan Hooker",
+      "blue_name": "Brian Ortega",
+      "p_red": 0.4305,
+      "p_market": null,
+      "red_won": 1,
+      "correct": false
+     },
+     {
+      "red_id": "cb696ebfb6598724",
+      "blue_id": "239d8e5359022f3b",
+      "red_name": "Aljamain Sterling",
+      "blue_name": "Kevin Vallejos",
+      "p_red": 0.5161,
+      "p_market": null,
+      "red_won": 0,
+      "correct": false
+     },
+     {
+      "red_id": "009341ed974bad72",
+      "blue_id": "b4b496ec2197ee3e",
+      "red_name": "Jiri Prochazka",
+      "blue_name": "Navajo Stirling",
+      "p_red": 0.3954,
+      "p_market": null,
+      "red_won": 0,
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "live_log": "data/prediction_log.csv keeps every prediction made before a fight, for grading later."
+ },
+ "skills_method": {
+  "rule": "Percentile rank (0-100) inside the weight class, among fighters with a UFC bout since 2023-12-12. Each skill averages the ranks of its measures, then ranks that average again, so 50 is the middle of the division.",
+  "small_samples": "Every rate is computed as if the fighter also had one extra average 15-minute fight in that division, so a single bout can't put anyone at the top or bottom.",
+  "measures": {
+   "striking": [
+    "slpm",
+    "str_acc"
+   ],
+   "power": [
+    "kd15",
+    "ko_rate"
+   ],
+   "wrestling": [
+    "wrestling"
+   ],
+   "grappling": [
+    "ctrl_share",
+    "sub15"
+   ],
+   "defense": [
+    "str_def",
+    "td_def"
+   ],
+   "cardio": [
+    "late_vs_r1",
+    "dec_win_rate"
+   ]
+  }
+ },
+ "sources": {
+  "card": "https://en.wikipedia.org/wiki/UFC_335",
+  "card_license": "Wikipedia text, CC BY-SA 4.0",
+  "odds": "BestFightOdds (median of the sportsbooks quoting both fighters)",
+  "odds_fetched_at": "2026-12-10T03:35:59+00:00",
+  "odds_error": null,
+  "odds_matchups_found": 13,
+  "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot",
+  "historical_odds": "Ultimate UFC Dataset (shortlikeafox/ultimate_ufc_dataset)"
+ },
+ "methods_order": [
+  "red_ko",
+  "red_sub",
+  "red_dec",
+  "blue_dec",
+  "blue_sub",
+  "blue_ko"
+ ],
+ "method_names": [
+  "KO/TKO",
+  "Submission",
+  "Decision"
+ ]
+}

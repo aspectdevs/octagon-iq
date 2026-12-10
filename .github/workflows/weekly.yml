@@ -1,0 +1,136 @@
+# Weekly refresh: pull the latest fight data, rebuild everything, re-score the next card,
+# commit the new predictions and publish web/ to GitHub Pages. Runs on GitHub's servers:
+# nothing to host and nothing running on anyone's PC.
+name: Weekly refresh
+
+on:
+  schedule:
+    # Every Wednesday at 15:00 UTC (9 AM US Central): after the weekend's results are in,
+    # before the next Saturday card. GitHub may start scheduled runs a little late.
+    - cron: "0 15 * * 3"
+  workflow_dispatch:            # the "Run workflow" button on the Actions tab
+    inputs:
+      retrain:
+        description: "Retrain the model on this run (scheduled runs retrain on the first Wednesday of each month)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:                    # never two refreshes at once
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write           # to commit the new predictions
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Decide whether to retrain
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          ASKED: ${{ inputs.retrain }}
+        run: |
+          why=""
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$ASKED" = "true" ]; then why="asked for on this run"
+          elif [ "$EVENT" = "schedule" ] && [ "$(date -u +%-d)" -le 7 ]; then why="first scheduled run of the month"
+          elif [ ! -f models/prod_bundle.joblib ]; then why="no saved model yet"
+          fi
+          echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+          if [ -n "$why" ]; then
+            echo "retrain=true" >> "$GITHUB_OUTPUT"
+            echo "### Retraining the model ($why)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "retrain=false" >> "$GITHUB_OUTPUT"
+            echo "### Re-scoring with the saved model (it retrains on the first Wednesday of each month)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # The historical odds file is a fixed benchmark: download it at most once a month.
+      - name: Cache the historical odds file
+        uses: actions/cache@v6
+        with:
+          path: data/raw/odds
+          key: historical-odds-${{ steps.plan.outputs.month }}
+
+      - name: Pull the latest fight data (ufcstats CSVs)
+        run: python -m src.ingest --refresh
+
+      - name: Rebuild tables, Elo ratings and features
+        run: |
+          python -m src.clean
+          python -m src.elo
+          python -m src.features
+          python -m src.odds
+
+      - name: Retrain the model
+        if: steps.plan.outputs.retrain == 'true'
+        run: python -m src.train
+
+      - name: Re-run the honest test (track record)
+        run: python -m src.evaluate
+
+      - name: Score the next card (Wikipedia card + BestFightOdds prices)
+        run: python -m src.export --refresh
+
+      - name: Run the tests (nothing is published if any fail)
+        run: python -m pytest -q
+
+      - name: Summary
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json
+          d = json.load(open("web/data/predictions.json", encoding="utf-8"))
+          s = d["data_status"]
+          print(f"**{d['event']['name']}** ({d['event']['date']}): {len(d['bouts'])} bouts scored.")
+          print(f"Fight data through {s['results_through']}; "
+                f"{len(s['missing_events'])} completed event(s) missing: "
+                + (", ".join(e["name"] for e in s["missing_events"]) or "none") + ".")
+          print("Odds: " + (f"fetched {d['sources']['odds_fetched_at']}" if d["sources"]["odds_fetched_at"]
+                            else f"unavailable ({d['sources'].get('odds_error')})") + ".")
+          EOF
+
+      - name: Commit the new predictions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/predictions.json data/prediction_log.csv reports models
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Weekly refresh $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "$GITHUB_REF_NAME"   # in case something was pushed during the run
+            git push
+          fi
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write              # to publish to GitHub Pages
+      id-token: write           # proves the deploy comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,10 @@
+{
+  "first_run": "2026-12-09T16:24:15",
+  "last_run": "2026-12-09T21:35:20",
+  "decisions_after_first_run": [
+    {
+      "date": "2026-12-09",
+      "decision": "Dashboard switched from the pre-registered 7-feature logistic model to the 60-feature logistic model, by the project rule 'add complexity only when it measurably improves test log loss'. Its test score is therefore chosen-after-test."
+    }
+  ]
+}

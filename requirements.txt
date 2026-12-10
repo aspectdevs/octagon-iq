@@ -1,0 +1,11 @@
+# Python 3.11+ (developed on 3.13)
+# pandas is pinned to 2.3.x: the 3.x wheels were blocked by Windows Smart App Control
+# on the dev machine; 2.3.3 behaves the same for everything this project does.
+pandas==2.3.3
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+matplotlib==3.11.2
+requests==2.34.2
+pytest==9.2.0
