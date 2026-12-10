@@ -21,6 +21,7 @@ model never saw, and a dashboard that shows the next card. *Analysis only, not b
 | 8 | Weekly automation + deploy (GitHub Actions + GitHub Pages) | done: see [Weekly refresh](#weekly-refresh) |
 | + | Backup results from Wikipedia when the ufcstats data stalls | done: see [Data](#data), [reports/backfill.md](reports/backfill.md) |
 | + | Live record: saved predictions graded against real results | done: see [reports/live_record.md](reports/live_record.md); first graded card: UFC 335 (12 Dec 2026) |
+| + | Fighters page: every UFC fighter, past and present, with champions, search and photos | done: see [Fighters page](#fighters-page), [reports/fighters.md](reports/fighters.md) |
 
 ## Setup
 
@@ -45,6 +46,7 @@ python -m src.upcoming   # the next card + current odds, names matched to ufcsta
 python -m src.export     # everything the dashboard shows -> web/data/predictions.json, reports/upcoming_predictions.md
                          # (runs src.evaluate first if its outputs are missing or older than the model)
 python -m src.live       # grade saved predictions against results -> reports/live_record.md (src.export does this too)
+python -m src.roster     # every UFC fighter, the roster, champions and photos -> web/data/fighters.json, reports/fighters.md
 python -m pytest          # parsing, data-integrity, Elo, leakage, odds, export and model tests
 ```
 
@@ -111,6 +113,29 @@ and go to <http://localhost:8765>.
   zones ET, CT, MT, PT, UTC (daylight saving is handled) or a name like `Asia/Riyadh`. The date is the
   local date where the time is given. A test checks every line, and a bad line is ignored and reported
   rather than shown.
+
+### Fighters page
+
+`src/roster.py` builds `web/data/fighters.json`, which the Fighters page loads when it is opened:
+
+- **Every fighter with a UFC bout** (2,799 as of December 2026, back to UFC 1), with UFC record,
+  division, stance, height, reach, age, Elo rating and peak, and career rates (strikes landed and
+  absorbed per minute, accuracy, takedowns and submission attempts per 15 minutes, takedown defense),
+  all computed from the same ufcstats tables as the model. UFC bouts only.
+- **Current roster and champions:** Wikipedia's "List of current UFC fighters" (one MediaWiki API
+  request; CC BY-SA 4.0). Names are matched to ufcstats IDs: an exact name that belongs to one fighter
+  is taken as is, anything else goes through the card's matcher. Roster names with no ufcstats
+  profile yet are listed without stats.
+- **Photos:** the lead image of each fighter's Wikipedia article, only when it is freely licensed
+  (Wikimedia Commons; CC BY, CC BY-SA, CC0 or public domain), with author and licence on each
+  fighter's sheet. Former fighters are looked up only with at least 5 UFC bouts, and an article only
+  counts if its short description says "martial artist" (so a politician with the same name is
+  skipped). Lookups are kept in `data/photo_cache.json` and re-checked after 90 days, so a weekly run
+  only asks about new names; requests are paced and wait when Wikipedia asks. Photos are shown in the
+  site's green and turn to full colour on hover; fighters without one show a figure in their stance
+  (mirrored for southpaws).
+- **Search** looks at every fighter (name and nickname, ignoring accents) and allows a typo or two per
+  word, so "Islam Makachev" finds Islam Makhachev.
 
 ## How the model works
 
@@ -246,7 +271,7 @@ it shows what went wrong and how to make it (`python -m src.export`).
 |---|---|
 | Predictions | Win % (`p_red`), method of victory (`methods`), skill radar (`skills`), model vs market (`odds`), tale of the tape (`tape`) for the chosen bout |
 | Overview / Fight card | Every bout on the card with the model's pick, records, nicknames and the consensus odds |
-| Fighters | The 26 fighters' top three skills; click for the full profile |
+| Fighters | A character-select roster: the current champions as slanted panels that open on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile |
 | Market | Model vs the bookmakers' no-margin chance for each bout; type other odds to recompute |
 | Model lab | The walk-through (`contributions`, which add up to `score`; ÷ T gives the win %), the S-curve, how far each group of stats moves a typical prediction, and the Elo rankings for the card or any division |
 | Track record | The live record (saved predictions graded after each card, against the betting market), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
@@ -289,16 +314,19 @@ Each run:
    if no saved model exists; every other week it re-scores with the saved model in `models/`;
 4. reruns the honest test (`src.evaluate`), so the track record includes every new event;
 5. fetches the next card and current odds, scores it, and grades every saved prediction whose fight
-   now has a result (`src.export --refresh`, which runs `src.live`);
+   now has a result (`src.export --refresh`, which runs `src.live`), then rebuilds the Fighters page
+   data (`src.roster`);
 6. runs the tests (`pytest`): if anything fails, nothing is committed or published and the site
    keeps the last good version;
-7. commits the new `web/data/predictions.json`, `data/prediction_log.csv`, `reports/` and `models/`,
+7. commits the new `web/data/predictions.json`, `web/data/fighters.json`, `data/prediction_log.csv`,
+   `data/photo_cache.json`, `reports/` and `models/`,
    so every published prediction is in the git history with a date;
 8. publishes `web/` to GitHub Pages.
 
 Each run fetches about ten pages in total: the CSVs and the odds file from GitHub (the odds file at most
-once a month), a few Wikipedia pages (the events list, the next card, and one page per event the
-ufcstats data is missing) and one BestFightOdds page. If BestFightOdds is down or refuses the
+once a month), a few Wikipedia pages (the events list, the next card, one page per event the
+ufcstats data is missing, the current-roster page, and photo lookups for newly listed fighters only)
+and one BestFightOdds page. If BestFightOdds is down or refuses the
 request, the card is still scored and the page shows "odds unavailable this update". Each run's
 summary (event, backup and missing events, odds, live record) is on its page in the Actions tab.
 

@@ -127,7 +127,67 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(239,231,218,.03)}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fc{text-align:left;display:grid;gap:10px}.fc:hover{border-color:rgba(239,231,218,.25)}
 .sk{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;font-size:12px}.sk div{height:4px;border-radius:2px;background:rgba(239,231,218,.08)}.sk span{display:block;height:4px;border-radius:2px;background:var(--bone)}
-.modal{position:fixed;inset:0;background:rgba(3,14,10,.7);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}.modal .card{width:min(720px,100%);max-height:90vh;overflow:auto}
+/* ---------- Fighters page: a character-select roster ----------
+   Slanted panels; photos are shown in the site's green (the colour comes back on hover). */
+.sel{display:flex;gap:10px;height:clamp(300px,54vh,470px);perspective:1400px;margin:6px 0 28px;padding:0 12px;
+ transform:translateY(calc(var(--sy,0)*.18px));opacity:calc(1 - var(--sy,0)/900)}
+.sel[hidden]{display:none}
+.cp{--rx:0deg;--ry:0deg;position:relative;flex:1 1 0;padding:0;border-radius:16px;overflow:hidden;text-align:left;
+ border:2px solid rgba(239,231,218,.1);background:linear-gradient(170deg,#24564a,#0f372b 55%,#071f18);
+ transform:skewX(-7deg) rotateX(var(--rx)) rotateY(var(--ry));
+ transition:flex-grow .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,transform .25s ease-out;
+ animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
+.cp:hover,.cp:focus-visible{flex-grow:4.2;border-color:var(--bone);box-shadow:0 22px 60px rgba(0,0,0,.5)}
+.cp .ph{position:absolute;inset:0 -24%;transform:skewX(7deg)}
+.cp .ab{position:absolute;top:12px;left:14px;z-index:3;font:400 19px/1 var(--serif);letter-spacing:.02em;color:rgba(239,231,218,.85);transform:skewX(7deg)}
+.cp .spine{position:absolute;left:50%;bottom:16px;z-index:3;writing-mode:vertical-rl;transform:skewX(7deg) rotate(180deg) translateX(50%);
+ font:400 24px/1 var(--serif);white-space:nowrap;transition:opacity .3s}
+.cp .lbl{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 26px 16px 30px;transform:skewX(7deg);opacity:0;translate:0 10px;
+ transition:opacity .35s .1s,translate .45s .1s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cp:hover .spine,.cp:focus-visible .spine{opacity:0}
+.cp:hover .lbl,.cp:focus-visible .lbl{opacity:1;translate:0 0}
+.cp .lbl b{display:block;font:400 32px/.95 var(--serif);margin:8px 0 6px}.cp .lbl b small{display:block;font-size:.55em;color:var(--mute)}
+.belt{display:inline-block;background:var(--ver);color:var(--bone);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:5px}
+.duo{position:absolute;inset:0;background:linear-gradient(180deg,#9fb8ab,#2f6152 50%,#0c2d23)}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.12);
+ transition:filter .5s,scale .7s cubic-bezier(.2,.8,.2,1)}
+.duo::before{content:"";position:absolute;inset:0;z-index:1;background:#3f8f74;mix-blend-mode:color;transition:opacity .5s}
+.duo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(7,31,24,0) 45%,rgba(7,31,24,.6) 72%,rgba(7,31,24,.96))}
+.cp:hover .duo img,.cp:focus-visible .duo img,.fk:hover .duo img,.fk:focus-visible .duo img,.fsh-pic .duo img{filter:none;scale:1.05}
+.cp:hover .duo::before,.cp:focus-visible .duo::before,.fk:hover .duo::before,.fk:focus-visible .duo::before,.fsh-pic .duo::before{opacity:0}
+.sil{position:absolute;inset:10% 8% 0;width:84%;height:90%;color:rgba(239,231,218,.16)}
+.sil.sw{scale:-1 1}
+.fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.fsearch{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(239,231,218,.04)}
+.fsearch input{flex:1;background:none;border:0;outline:0;font-size:16px}
+.fsearch:focus-within{border-color:rgba(239,231,218,.35)}
+.az{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:2px;padding:12px 0 14px;background:linear-gradient(var(--bg) 75%,rgba(7,31,24,0))}
+.az button{min-width:23px;padding:4px 0;border-radius:6px;font-size:12.5px;font-weight:500;color:var(--mute)}
+.az button:hover{background:rgba(239,231,218,.08);color:var(--bone)}.az button:disabled{opacity:.25;cursor:default;background:none}
+.lsec{content-visibility:auto;contain-intrinsic-size:auto 640px;scroll-margin-top:60px}
+.lt{display:flex;align-items:baseline;gap:16px;margin:30px 0 14px}.lt b{font:400 64px/.85 var(--serif)}.lt i{flex:1;height:1px;background:var(--line)}.lt small{color:var(--faint)}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px;perspective:1100px}
+.fk{--rx:0deg;--ry:0deg;padding:0;text-align:left;display:grid;gap:9px;align-content:start;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.lsec:not(.in) .fk{opacity:0}
+.lsec.in .fk{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j)*28ms)}
+.fk .pic{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);transform:skewX(-5deg);background:#0c2d23;
+ transition:border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.fk .pic .in{position:absolute;inset:0 -12%;transform:skewX(5deg)}
+.fk:hover .pic,.fk:focus-visible .pic{translate:0 -7px;border-color:rgba(239,231,218,.55);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.fk.isch .pic{border-color:rgba(232,57,43,.6)}
+.fk .pic .belt{position:absolute;top:8px;right:14px;z-index:3;transform:skewX(5deg)}
+.fk .pic .fst{position:absolute;left:14px;bottom:9px;z-index:3;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transform:skewX(5deg)}
+.fk .fnm{font:400 20px/1.05 var(--serif)}.fk small{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
+.fk.old .fnm{color:rgba(239,231,218,.8)}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+.fsh{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.fsh-pic{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid rgba(239,231,218,.2);
+ transform:perspective(900px) skewX(-5deg) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.fsh-pic .in{position:absolute;inset:0 -12%;transform:skewX(5deg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sgrid div{background:rgba(239,231,218,.05);border-radius:10px;padding:9px 12px}.sgrid b{display:block;font:400 24px/1.1 var(--serif)}.sgrid small{font-size:11px;color:var(--mute)}
+@media (max-width:640px){.fsh{grid-template-columns:1fr}.fsh-pic{max-width:220px}.sel{height:320px;gap:8px;padding:0 14px 10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.cp{flex:0 0 68px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:210px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modal{position:fixed;inset:0;background:rgba(3,14,10,.7);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}.modal .card{width:min(720px,100%);max-height:90vh;overflow:auto;position:relative}
 input.odd{width:84px;background:rgba(239,231,218,.05);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;text-align:right}
 .steps{display:grid;gap:0}.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}.step i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(239,231,218,.3);flex:none;display:grid;place-items:center;font-size:11px;font-style:normal}
 .step.done i{background:var(--bone);color:var(--green);border-color:var(--bone)}
@@ -152,7 +212,7 @@ const TP=[["Significant strikes / min",""],["Strike accuracy","%"],["Takedowns /
 const TPK=["sig_str_per_min","str_acc_pct","td_per_15","td_def_pct","sub_att_per_15","finish_rate_pct"];
 const imp=o=>o<0?-o/(-o+100):100/(o+100);
 const fair=odds=>{if(!odds)return null;const a=imp(odds[0]),b=imp(odds[1]);return[a/(a+b)*100,b/(a+b)*100,(a+b-1)*100]};
-const S={bout:0,lab:0,rk:"elo",rkm:"This card",rkd:"",rev:0,lev:0,mf:"Both",sf:"Both",fmt:"us",live:false,photos:{}};
+const S={bout:0,lab:0,rk:"elo",rkm:"This card",rkd:"",rev:0,lev:0,mf:"Both",sf:"Both",fmt:"us",live:false,photos:{},fq:"",fscope:"Current roster",fdiv:"All divisions"};
 try{S.fmt=localStorage.getItem("oiq-fmt")||"us"}catch(e){}
 const oddsTxt=o=>S.fmt==="us"?(o>0?"+"+o:"−"+(-o)):(o>0?1+o/100:1+100/-o).toFixed(2);
 const sgn=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1);
@@ -268,8 +328,71 @@ V.overview=()=>{const fav=B.filter(o=>Math.abs(o.p-50)>=10).length,close=B.reduc
  return ttl(`${EVS} · ${day(EVDATE)}`,`${tonight?"Tonight":day(EVDATE,{weekday:"long"})} at a <em>glance</em>`)+`</div>${behind()}<div class="kpis"><div class="card kpi"><small>Bouts on the card</small><b>${B.length}</b><span class="faint" style="font-size:12px">${five} five-round bout${five===1?"":"s"}</span></div><div class="card kpi"><small>Clear favorites</small><b>${fav} of ${B.length}</b><span class="faint" style="font-size:12px">Model gives 60% or more</span></div><div class="card kpi"><small>Closest fight</small><b>${close.a.s.slice(0,9)}</b><span class="faint" style="font-size:12px">${close.p}–${100-close.p} vs ${close.b.s}</span></div><div class="card kpi"><small>Biggest gap vs market</small><b class="${edges&&edges.e>0?"":"ver"}">${edges?sgn(edges.e):"—"}</b><span class="faint" style="font-size:12px">${edges?`${edges.f.s}, model over market`:"No odds yet"}</span></div></div>
  <div class="card"><div class="ch"><h3>Model picks</h3><a href="#card" class="muted" style="font-size:13px;text-decoration:none">Full card →</a></div><table>${B.map(o=>{const pk=o.p>=50?o.a:o.b,pp=Math.max(o.p,100-o.p);return`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted" style="width:110px">${o.tag}</td><td><span class="serif" style="font-size:20px">${o.a.s}</span> <span class="faint">vs</span> <span class="serif" style="font-size:20px">${o.b.s}</span></td><td class="num"><span class="pill" style="background:${pk===o.a?"rgba(232,57,43,.15)":"rgba(239,231,218,.1)"}">${pk.s} ${pp}%</span></td></tr>`}).join("")}</table></div>`};
 V.card=()=>ttl(`${EVS} · ${day(EVDATE)}`,"The fight <em>card</em>")+`</div>${behind()}<div class="card"><div class="scroll"><table><tr><th>Slot</th><th>Red corner</th><th class="num">Model</th><th>Blue corner</th><th class="num">Odds</th><th class="num">Rounds</th></tr>${B.map(o=>`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted">${o.tag}</td><td><div class="serif" style="font-size:21px">${o.a.n}</div><div class="faint" style="font-size:12px">${line(o.a.rec,nk(o.a))}</div></td><td style="min-width:160px"><div style="display:flex;justify-content:space-between;font-weight:500;font-size:12.5px"><span class="ver">${o.p}%</span><span>${100-o.p}%</span></div><div class="mb" style="display:flex;gap:2px;margin-top:6px"><span style="flex:${o.p};background:var(--ver);height:4px;border-radius:2px"></span><span style="flex:${100-o.p};background:var(--bone);height:4px;border-radius:2px"></span></div></td><td><div class="serif" style="font-size:21px">${o.b.n}</div><div class="faint" style="font-size:12px">${line(o.b.rec,nk(o.b))}</div></td><td class="num muted">${o.odds?`${oddsTxt(o.odds[0])} / ${oddsTxt(o.odds[1])}`:"—"}</td><td class="num">${o.rds}</td></tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Select a bout to open its full prediction. Records count UFC bouts only.</p></div>`;
-V.fighters=()=>{const q=($("#q").value||"").toLowerCase(),list=Object.keys(F).map(fx).filter(f=>(f.raw.name+" "+(f.raw.nickname||"")).toLowerCase().includes(q));
- return ttl(`${list.length} fighters on the card`,"Fighters")+`</div><div class="fgrid">${list.length?list.map(f=>{const top=f.sk?f.sk.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]).slice(0,3):[];return`<button class="card fc" data-f="${f.k}"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="serif" style="font-size:24px">${f.n}</span></div><div class="muted" style="font-size:12.5px">${line(nk(f),f.rec,f.st!=="—"&&f.st)}</div>${f.sk?top.map(([v,i])=>`<div class="sk"><span class="muted" style="height:auto;background:none">${SK[i]}</span><div><span style="width:${v}%"></span></div><b style="font-weight:500">${v}</b></div>`).join(""):`<div class="muted" style="font-size:12.5px">UFC debut: no UFC stats yet.</div>`}</button>`}).join(""):`<div class="card muted">No fighter matches “${esc(q)}”.</div>`}</div><p class="faint" style="font-size:12px;margin:0">Skills are percentile ranks (0–100) within the weight class, among fighters with a UFC bout in the last 3 years; 50 is the middle of the division.</p>`};
+// ---------- Fighters page: every UFC fighter (data/fighters.json, built by src/roster.py) ----------
+let FX=null,FXP=null,FXERR="",FXOBS=null;
+const loadFX=()=>FXP||(FXP=fetch("data/fighters.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()})
+ .then(d=>{FX=d;FX.by={};for(const f of d.fighters){FX.by[f.id]=f;f.key=fold(f.name+" "+(f.nickname||""));f.sur=surname(f.name)}if(location.hash==="#fighters")render();return d})
+ .catch(e=>{FXP=null;FXERR=String(e.message||e);if(location.hash==="#fighters")render()}));
+const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const surname=n=>{const p=String(n).split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w));return p.length>1?p[p.length-1]:p[0]||n};
+const ABBR={"Heavyweight":"HW","Light Heavyweight":"LHW","Middleweight":"MW","Welterweight":"WW","Lightweight":"LW","Featherweight":"FW","Bantamweight":"BW","Flyweight":"FLW","Women's Bantamweight":"BW","Women's Flyweight":"FLW","Women's Strawweight":"SW","Women's Featherweight":"FW"};
+const SIL=`<symbol id="sil" viewBox="0 0 100 140"><g fill="currentColor"><circle cx="52" cy="21" r="11"/><path d="M47 30h10l1 7H46z"/><path d="M33 41q19-9 38 0l-5 36q-14 5-28 0z"/><path d="M36 74h32l3 17H55l-3-7-3 7H33z"/><circle cx="81" cy="37" r="7.5"/><circle cx="58" cy="32" r="7"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M67 45l10 14 4-21M37 46l4 15 16-28" stroke-width="9"/><path d="M42 89 35 110 28 132M62 89l8 21 8 22" stroke-width="12"/></g></symbol>`;
+const pic=f=>f.photo?`<div class="duo"><img loading="lazy" alt="" src="${esc(f.photo.src)}" title="Photo: ${esc(f.photo.credit)}, ${esc(f.photo.license)} (Wikimedia Commons)"></div>`
+ :`<div class="duo" style="background:linear-gradient(180deg,#1a463a,#0c2d23)"><svg class="sil${f.stance==="Southpaw"?" sw":""}" aria-hidden="true"><use href="#sil"/></svg></div>`;
+// Search: every word typed must appear in the name or nickname, or be within a typo or two of one
+// of its words ("makachev" finds Makhachev). Exact matches come first.
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const fxScore=(f,q)=>{if(!q)return 1;if(f.key.includes(q))return 3;const ws=f.key.split(/[\s'-]+/);let s=2;
+ for(const t of q.split(/\s+/)){if(f.key.includes(t))continue;if(t.length<4)return 0;const tol=t.length>=7?2:1;
+  if(!ws.some(w=>lev(t,w.slice(0,t.length+tol))<=tol||lev(t,w)<=tol))return 0;s=1}return s};
+const fxList=()=>{const q=fold(S.fq.trim()).replace(/\s+/g," ");const out=[];
+ for(const f of FX.fighters){if(!(S.fscope==="All-time"||f.active)||!(S.fdiv==="All divisions"||f.division===S.fdiv))continue;const sc=fxScore(f,q);if(sc){f.score=sc;out.push(f)}}
+ return out};
+V.fighters=()=>{
+ if(!FX){loadFX();return ttl("Every UFC fighter, past and present","Choose your <em>fighter</em>")+`</div><div class="card" aria-busy="true">${FXERR?`<p style="margin:0 0 12px">Couldn't load data/fighters.json (${esc(FXERR)}).</p><button class="btn bone" data-act="fxretry">Try again</button>`:`<span class="muted">Loading every UFC fighter…</span>`}</div>`}
+ const c=FX.counts,divs=["All divisions",...Object.keys(ABBR).filter(d=>FX.fighters.some(f=>f.division===d))];
+ const champs=FX.champions.map((ch,i)=>{const f=FX.by[ch.id];if(!f)return"";const[first,...rest]=f.name.split(" ");
+  return`<button class="cp tilt" data-fx="${f.id}" style="--i:${i}" aria-label="${esc(f.name)}, ${esc(ch.division)} champion"><div class="ph">${pic(f)}</div><span class="ab">${ch.division.startsWith("Women")?"W·":""}${ABBR[ch.division]||""}</span><span class="spine">${esc(f.sur)}</span><span class="lbl"><span class="belt">Champion</span><b>${rest.length?`<small>${esc(first)}</small>${esc(rest.join(" "))}`:esc(first)}</b><span class="muted" style="font-size:12px;white-space:normal;display:block">${line(f.record&&f.record+" UFC",f.stance)}</span></span></button>`}).join("");
+ return ttl(`${c.fighters.toLocaleString()} UFC fighters since 1993 · ${c.active} on the current roster · ${FX.champions.length} champions`,"Choose your <em>fighter</em>")+`</div>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true">${SIL}</svg>
+ <div class="sel" id="sel"${S.fq?" hidden":""}>${champs}</div>
+ <div class="fbar"><label class="fsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg><input id="fq" placeholder="Search any fighter, past or present: name or nickname" value="${esc(S.fq)}" autocomplete="off"></label>
+  <div class="seg" data-g="fscope">${["Current roster","All-time"].map(x=>`<button class="${S.fscope===x?"on":""}">${x}</button>`).join("")}</div></div>
+ <div class="seg" data-g="fdiv" style="flex-wrap:wrap;margin-top:8px">${divs.map(x=>`<button class="${S.fdiv===x?"on":""}">${esc(x)}</button>`).join("")}</div>
+ <div class="az" id="az"></div><div id="fgrid"></div>
+ <p class="faint" style="font-size:12px;margin:26px 0 0">Records, ratings and career numbers are UFC bouts only, from the ufcstats.com data (${esc(FX.stats_source.split(", ")[0])}). Roster and champions: Wikipedia's <a href="${esc(FX.roster_source.split(" ")[0])}" target="_blank" rel="noopener" style="color:inherit">List of current UFC fighters</a> (CC BY-SA 4.0). Photos: freely licensed images from Wikimedia Commons, shown colour-filtered; ${c.photos} fighters have one, the rest show a figure in their stance. Credits are on each fighter.</p>`};
+const fxCard=(f,j)=>`<button class="fk tilt${f.champion?" isch":""}${f.active?"":" old"}" data-fx="${f.id}" style="--j:${Math.min(j,14)}"><div class="pic"><div class="in">${pic(f)}</div>${f.champion?`<span class="belt">Champ</span>`:""}${f.stance?`<span class="fst">${esc(f.stance)}</span>`:""}</div><div><div class="fnm">${esc(f.name)}</div><small>${line(f.record,f.division?f.division.replace("Women's ","W. "):"",f.active?"":"former")}</small></div></button>`;
+const paintGrid=()=>{const g=$("#fgrid");if(!g||!FX)return;const list=fxList(),groups={};
+ if(S.fq.trim()){const best=[...list].sort((a,b)=>b.score-a.score||(b.active-a.active)||(b.ufc_fights-a.ufc_fights)).slice(0,120);
+  $("#az").innerHTML=`<span class="faint" style="font-size:12px">${list.length.toLocaleString()} match${list.length===1?"":"es"}${list.length>120?", best 120 shown":""}${best.length&&best[0].score<3?" · closest spellings":""}</span>`;
+  g.innerHTML=best.length?`<section class="lsec in"><div class="kg">${best.map((f,j)=>fxCard(f,j)).join("")}</div></section>`
+   :`<div class="card muted" style="margin-top:12px">No fighter matches “${esc(S.fq)}”${S.fscope==="Current roster"?` on the current roster. <button class="btn ghost" style="display:inline-flex;margin-left:8px" data-act="fxall">Search all-time</button>`:"."}</div>`;return}
+ for(const f of list){const L=fold(f.sur)[0]?.toUpperCase()||"#";(groups[/[A-Z]/.test(L)?L:"#"]??=[]).push(f)}
+ const letters=Object.keys(groups).sort((a,b)=>a==="#"?1:b==="#"?-1:a.localeCompare(b));
+ for(const L of letters)groups[L].sort((a,b)=>fold(a.sur).localeCompare(fold(b.sur))||fold(a.name).localeCompare(fold(b.name)));
+ $("#az").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>`<button data-az="${L}"${groups[L]?"":" disabled"}>${L}</button>`).join("")+`<span class="faint" style="margin-left:auto;font-size:12px;align-self:center">${list.length.toLocaleString()} fighter${list.length===1?"":"s"}</span>`;
+ g.innerHTML=list.length?letters.map(L=>`<section class="lsec" id="L-${L}"><div class="lt"><b>${L}</b><i></i><small>${groups[L].length}</small></div><div class="kg">${groups[L].map(fxCard).join("")}</div></section>`).join("")
+  :`<div class="card muted" style="margin-top:12px">No fighter matches “${esc(S.fq)}”${S.fscope==="Current roster"?` on the current roster. <button class="btn ghost" style="display:inline-flex;margin-left:8px" data-act="fxall">Search all-time</button>`:"."}</div>`;
+ if(FXOBS)FXOBS.disconnect();FXOBS=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");FXOBS.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"});
+ g.querySelectorAll(".lsec").forEach(s=>FXOBS.observe(s))};
+const sheet=id=>{const f=FX.by[id];if(!f)return;const v=(x,u="")=>x==null?"—":x+u,ft=n=>n==null?"—":`${Math.floor(n/12)}′${Math.round(n%12)}″`;
+ const st=[["UFC record",v(f.record)],["Rating (Elo)",v(f.elo)],["Peak rating",v(f.elo_peak)],["UFC fights",v(f.ufc_fights)],["Last fight",f.last_fight?day(f.last_fight,{month:"short",year:"numeric"}):"—"],["Age",v(f.age)],
+  ["Height",ft(f.height_in)],["Reach",v(f.reach_in,"″")],["Stance",v(f.stance)],["Strikes landed / min",v(f.sig_per_min)],["Striking accuracy",v(f.sig_acc_pct,"%")],["Strikes absorbed / min",v(f.absorbed_per_min)],
+  ["Takedowns / 15 min",v(f.td_per_15)],["Takedown defense",v(f.td_def_pct,"%")],["Sub attempts / 15 min",v(f.sub_per_15)],["KO/TKO wins",v(f.ko_wins)],["Decision wins",v(f.dec_wins)],["Status",f.active?"Current roster":"Former fighter"]];
+ $("#mbody").innerHTML=`<div class="fsh"><div><div class="fsh-pic tilt"><div class="in">${pic(f)}</div></div>${f.photo?`<p class="faint" style="font-size:11px;margin:10px 0 0">Photo: <a href="${esc(f.photo.file_page)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.credit)}</a>, ${f.photo.license_url?`<a href="${esc(f.photo.license_url)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.license)}</a>`:esc(f.photo.license)}, colour-filtered on the page.</p>`:""}</div>
+ <div><div class="isch" style="margin-bottom:6px;align-items:flex-start"><div>${f.champion?`<span class="belt">${esc(f.champion)} champion</span>`:""}<div class="serif" style="font-size:40px;line-height:1;margin-top:8px">${esc(f.name)}</div><div class="muted">${line(f.nickname&&`“${esc(f.nickname)}”`,esc(f.division||"Open weight era"))}</div></div><button class="ib" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2;background:var(--card)" onclick="document.getElementById('modal').classList.remove('on')">✕</button></div>
+ <div class="sgrid">${st.map(([k,x])=>`<div><b>${esc(String(x))}</b><small>${k}</small></div>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${F[f.id]?`<button class="btn bone" data-f="${f.id}">On this week's card: skills and breakdown</button>`:""}${f.ufcstats_url?`<a class="btn ghost" href="${esc(f.ufcstats_url)}" target="_blank" rel="noopener">ufcstats.com</a>`:""}${f.wiki?`<a class="btn ghost" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikipedia</a>`:""}</div>
+ <p class="faint" style="font-size:11.5px;margin:12px 0 0">UFC bouts only. Rates are per minute or per 15 minutes of UFC fight time.</p></div></div>`;
+ $("#modal").classList.add("on")};
+// 3D tilt: the panel under the pointer leans toward it
+let tiltEl=null;
+document.addEventListener("pointermove",e=>{const el=e.target.closest(".tilt");if(tiltEl&&tiltEl!==el){tiltEl.style.removeProperty("--rx");tiltEl.style.removeProperty("--ry")}tiltEl=el;if(!el||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",`${(x*12).toFixed(2)}deg`);el.style.setProperty("--rx",`${(-y*10).toFixed(2)}deg`)},{passive:true});
+// the champions strip drifts and fades as you scroll down to the A-Z
+addEventListener("scroll",()=>{const s=$("#sel");if(s)s.style.setProperty("--sy",Math.min(scrollY,900))},{passive:true});
+let fqT=0;
+document.addEventListener("input",e=>{if(e.target.id!=="fq")return;S.fq=e.target.value;$("#q").value=S.fq;clearTimeout(fqT);fqT=setTimeout(()=>{const s=$("#sel");if(s)s.hidden=!!S.fq;paintGrid()},110)});
 V.market=()=>ttl("Model vs sportsbook, every bout","Where the books <em>disagree</em>")+`</div>${behind()}<div class="card"><div class="scroll"><table><tr><th>Bout</th><th class="num">Red odds</th><th class="num">Blue odds</th><th class="num">Margin</th><th class="num">Market (red)</th><th class="num">Model (red)</th><th class="num">Biggest gap</th></tr>${B.map(o=>{if(!o.odds)return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num muted" colspan="4">No prices yet</td><td class="num">${o.p}%</td><td></td></tr>`;const f=fair(o.odds),e=[o.p-f[0],100-o.p-f[1]],j=e[0]>e[1]?0:1;return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[0]}" data-o="${o.i}-0" aria-label="Red odds"></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[1]}" data-o="${o.i}-1" aria-label="Blue odds"></td><td class="num muted">${f[2].toFixed(1)}%</td><td class="num">${f[0].toFixed(1)}%</td><td class="num">${o.p}%</td><td class="num"><span class="pill" style="${e[j]>0?"background:var(--bone);color:var(--green)":"color:var(--mute)"}">${(j?o.b:o.a).s} ${sgn(e[j])}</span></td></tr>`}).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Prices: median of the sportsbooks on BestFightOdds, ${D.sources.odds_fetched_at?`fetched ${when(D.sources.odds_fetched_at)}`:"unavailable this update"}. Type American odds to recompute. The book's margin is removed before comparing. Analysis only, not betting advice.</p></div>`;
 const spark=v=>{const a=Math.min(...v),b=Math.max(...v),pts=v.map((y,i)=>`${i*14},${22-(y-a)/(b-a||1)*18}`).join(" ");const up=v[5]>=v[4];return`<svg width="72" height="24" viewBox="-1 0 74 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?"#EFE7DA":"#E8392B"}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="70" cy="${22-(v[5]-a)/(b-a||1)*18}" r="2.5" fill="${up?"#EFE7DA":"#E8392B"}"/></svg>`};
 const eloBar=(v,lo,hi,hot)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div style="width:80px;height:4px;border-radius:2px;background:rgba(239,231,218,.08)"><div style="height:4px;border-radius:2px;width:${(v-lo)/(hi-lo||1)*100}%;background:${hot?"var(--ver)":"var(--bone)"}"></div></div><b style="font-weight:600">${v}</b></div>`;
@@ -334,13 +457,18 @@ let ro=null;
 const render=()=>{if(!D)return;let r=location.hash.slice(1);if(!V[r])r="predictions";
  document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
  $("#crumb").innerHTML=`<span>${LBL[r]}</span><span class="faint">/</span><b>${r==="predictions"?bt().a.s+" vs "+bt().b.s:`${EVS}, ${day(EVDATE,{month:"short",day:"numeric"})}`}</b>`;
- $("#view").innerHTML=V[r]();if(ro)ro.disconnect();
+ $("#view").innerHTML=V[r]();if(r==="fighters")paintGrid();if(ro)ro.disconnect();
  const sb=$("#bars"),sp=$("#polar"),sc=$("#curve"),sl=$("#calib");if(sc){ro=new ResizeObserver(()=>curve(sc));ro.observe(sc);return}
  if(sl){ro=new ResizeObserver(()=>calib(sl));ro.observe(sl);return}
  if(sb||sp){ro=new ResizeObserver(()=>{if(sb)bars(sb,meth(bt()),S.mf);if(sp)polar(sp,bt().a,bt().b,S.sf)});sb&&ro.observe(sb);sp&&ro.observe(sp)}};
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
-$("#q").addEventListener("input",()=>{if(!D)return;if(location.hash!=="#fighters")location.hash="fighters";else render();setTimeout(()=>$("#q").focus())});
-document.addEventListener("click",e=>{const t=e.target.closest("[data-bout],[data-g] button,[data-f],[data-act],[data-rk]");if(!t)return;
+$("#q").addEventListener("input",()=>{if(!D)return;S.fq=$("#q").value;if(S.fq&&S.fscope==="Current roster"&&FX&&!fxList().length)S.fscope="All-time";
+ if(location.hash!=="#fighters"){location.hash="fighters";setTimeout(()=>$("#q").focus())}else{const i=$("#fq"),s=$("#sel");if(i)i.value=S.fq;if(s)s.hidden=!!S.fq;paintGrid()}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-bout],[data-g] button,[data-f],[data-act],[data-rk],[data-fx],[data-az]");if(!t)return;
+ if(t.dataset.fx){sheet(t.dataset.fx);return}
+ if(t.dataset.az){const s=$("#L-"+t.dataset.az);if(s)s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+ if(t.dataset.act==="fxretry"){FXERR="";render();return}
+ if(t.dataset.act==="fxall"){S.fscope="All-time";render();return}
  if(t.dataset.act==="retry"){init();return}
  if(!D)return;
  if(t.dataset.rk){S.rk=t.dataset.rk;render();return}

@@ -87,6 +87,9 @@ jobs:
       - name: Score the next card and grade past predictions (live record)
         run: python -m src.export --refresh
 
+      - name: Every UFC fighter for the Fighters page (roster, champions, photos)
+        run: python -m src.roster
+
       - name: Run the tests (nothing is published if any fail)
         run: python -m pytest -q
 
@@ -105,13 +108,16 @@ jobs:
           print(f"Live record: {L['correct']} of {L['graded']} picks right" + (f" ({100 * L['accuracy']:.1f}%)." if L["graded"] else "."))
           print("Odds: " + (f"fetched {d['sources']['odds_fetched_at']}" if d["sources"]["odds_fetched_at"]
                             else f"unavailable ({d['sources'].get('odds_error')})") + ".")
+          r = json.load(open("web/data/fighters.json", encoding="utf-8"))
+          print(f"Fighters page: {r['counts']['fighters']} fighters, {r['counts']['active']} on the roster, "
+                f"{len(r['champions'])} champions, {r['counts']['photos']} photos.")
           EOF
 
       - name: Commit the new predictions
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data/predictions.json data/prediction_log.csv reports models
+          git add web/data/predictions.json web/data/fighters.json data/prediction_log.csv data/photo_cache.json reports models
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
