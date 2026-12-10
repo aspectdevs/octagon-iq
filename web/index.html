@@ -34,7 +34,7 @@ aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16p
 .grp{font-size:11px;font-weight:500;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding:14px 12px 6px}
 .nav{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--mute);font-size:14px;text-decoration:none;border:1px solid transparent}
 .nav:hover{background:rgba(239,231,218,.04);color:var(--bone)}.nav.on{background:rgba(239,231,218,.08);border-color:var(--line);color:var(--bone);font-weight:500}
-.nav svg{width:17px;height:17px;flex:none}.nav .sp{flex:1}.badge{background:var(--ver);color:var(--bone);font-size:11px;padding:1px 7px;border-radius:20px}
+.nav svg{width:17px;height:17px;flex:none}.nav .sp{flex:1}.cnt{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 .ev{display:flex;gap:12px;align-items:center;padding:7px 10px;border-radius:10px;cursor:pointer}.ev:hover{background:rgba(239,231,218,.04)}
 .dt{width:38px;height:40px;border-radius:8px;border:1px solid rgba(239,231,218,.12);display:grid;place-items:center;align-content:center;line-height:1.1;flex:none}.dt small{font-size:9px;letter-spacing:.08em;color:var(--mute)}.dt b{font-size:15px;font-weight:600}
 .ev.next .dt{background:var(--ver);border-color:var(--ver)}.ev.next .dt small{color:var(--bone)}
@@ -130,6 +130,7 @@ input.odd{width:84px;background:rgba(239,231,218,.05);border:1px solid var(--lin
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="card" id="mbody"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
 
+<script src="card_progress.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -168,7 +169,22 @@ const load=d=>{D=d;TEMP=d.model.temperature;F={};
  const[y,m,dd]=EVDATE.split("-").map(Number);DAY0=new Date(y,m-1,dd).getTime();START=d.event.start?Date.parse(d.event.start.utc):0;
  S.rkd=B[0].a.raw.division;S.bout=Math.min(S.bout,B.length-1);S.lab=Math.min(S.lab,B.length-1)};
 
-const nav=()=>{$("#nav").innerHTML=R.map(([k,l])=>`<a class="nav" href="#${k}" data-r="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg><span class="sp">${l}</span>${k==="card"&&B.length?`<span class="badge">${B.length}</span>`:""}</a>`).join("")};
+const nav=()=>{$("#nav").innerHTML=R.map(([k,l])=>`<a class="nav" href="#${k}" data-r="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg><span class="sp">${l}</span>${k==="card"?`<span class="cnt" id="cardcnt"></span>`:""}</a>`).join("");paintCount()};
+// Bouts left on the card: all of them until fight night, then counted down from the event's Wikipedia
+// page (card_progress.js). Checked once per page load from 5 hours before the start (12 hours before
+// fight day if no start time was entered), then every 3 minutes while the page is open, until the
+// card is over. Shows nothing once every bout is done.
+let LEFT=null,TOTAL=0,CHECKED=0,PT=0;
+const paintCount=()=>{const el=$("#cardcnt");if(!el)return;const n=LEFT??B.length;el.textContent=n>0?n:"";
+ el.title=LEFT==null?`${n} bouts on the card`:`${n} of ${TOTAL} bouts left · results from Wikipedia, checked ${new Date(CHECKED).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}`};
+const checkCard=async()=>{clearTimeout(PT);if(!D||typeof cardProgress!=="function")return;
+ const from=START?START-5*36e5:DAY0-12*36e5,until=START?START+8*36e5:DAY0+36*36e5,page=(D.sources.card||"").split("/wiki/")[1];
+ if(!page||Date.now()<from)return;
+ if(!document.hidden){try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${page}&prop=wikitext&format=json&formatversion=2&redirects=1&origin=*`,
+   {headers:{"Api-User-Agent":"OctagonIQ/0.1 (student sports-analytics project; low volume)"}});
+  const p=cardProgress((await r.json()).parse.wikitext);if(p){LEFT=p.left;TOTAL=p.total;CHECKED=Date.now();paintCount()}}catch(e){}}
+ if(Date.now()<until&&LEFT!==0)PT=setTimeout(checkCard,18e4)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&LEFT!==0&&Date.now()-CHECKED>18e4)checkCard()});
 const events=()=>{$("#events").innerHTML=D.upcoming_events.slice(0,3).map((e,i)=>{const[t,h]=e.name.split(/:\s*/),city=e.location.split(",")[0];
  return`<div class="ev ${i?"":"next"}" onclick="location.hash='overview'"><div class="dt"><small>${day(e.date,{month:"short"}).toUpperCase()}</small><b>${day(e.date,{day:"numeric"})}</b></div><div><div style="font-weight:500;font-size:13.5px">${esc(t)}</div><div class="muted" style="font-size:11.5px">${line(h?vs(h):"",i||!h?esc(city):"")}</div></div></div>`}).join("")};
 const when=iso=>new Date(iso).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
@@ -337,7 +353,7 @@ const init=async()=>{nav();ec();$("#crumb").innerHTML=`<b>Loading…</b>`;
  try{const r=await fetch("data/predictions.json",{cache:"no-cache"});if(!r.ok)throw new Error(`data/predictions.json: HTTP ${r.status} ${r.statusText}`);
   const d=await r.json();if(!d||!Array.isArray(d.bouts)||!d.bouts.length)throw new Error("data/predictions.json has no bouts");load(d);}
  catch(err){showError(err);return}
- nav();events();foot();ec();render()};
+ nav();events();foot();ec();render();checkCard()};
 init();
 }
 </script>

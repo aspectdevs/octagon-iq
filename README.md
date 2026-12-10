@@ -256,6 +256,11 @@ Things worth knowing:
 - The sidebar counts down to the start time when one is entered in `data/reference/event_times.csv`
   (shown in the visitor's own time zone), and otherwise only counts the days to fight day, never a
   made-up hour. The LIVE card only appears as a preview (Preferences → Preview live event).
+- The number next to "Fight card" is the bouts still to be fought: all of them until fight night;
+  then, from 5 hours before the start (12 hours before fight day if no start time is entered), the
+  visitor's browser reads the event's Wikipedia page every 3 minutes while the page is open and counts
+  the bouts with no result yet (`web/card_progress.js`, tested in `tests/test_card_progress.py`). It
+  is only as quick as Wikipedia's editors, usually a few minutes, and disappears when the card is over.
 - Debutants have no UFC stats: their radar, skills and tape show "UFC debut: no stats yet" / "—".
 - Odds appear only next to "Analysis only, not betting advice."
 
