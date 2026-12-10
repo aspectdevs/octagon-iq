@@ -300,6 +300,19 @@ def _resolve_duplicates(needed: list[tuple], name_idx, fighters: pd.DataFrame,
     return out
 
 
+NEW_FIGHTER_GRACE_DAYS = 45   # the fighter list can lag a debut by a few days; older gaps are real errors
+
+
+def unlisted_bouts(unresolved: list[tuple], newest: pd.Timestamp) -> set[str]:
+    """unresolved: (name, fight_id, date) for bout names with no fighter record. A bout from the last
+    NEW_FIGHTER_GRACE_DAYS before the newest event is left out for now (a debut the source's fighter
+    list doesn't have yet; the next run picks it up). An older one means a name-matching bug: raise."""
+    old = [(n, f) for n, f, d in unresolved if (newest - d).days > NEW_FIGHTER_GRACE_DAYS]
+    if old:
+        raise ValueError(f"fighter names with no fighter record: {old[:10]}")
+    return {f for _, f, _ in unresolved}
+
+
 def build_fights(raw: dict, events: pd.DataFrame, fighters: pd.DataFrame, report: dict) -> pd.DataFrame:
     res = raw["results"].copy()
     report["raw_result_rows"] = len(res)
@@ -337,9 +350,13 @@ def build_fights(raw: dict, events: pd.DataFrame, fighters: pd.DataFrame, report
             if n > 1:
                 needed.append((nm, r.fight_id, r.division, r.date))
             elif n == 0:
-                unresolved.append((nm, r.fight_id))
-    if unresolved:
-        raise ValueError(f"fighter names with no fighter record: {unresolved[:10]}")
+                unresolved.append((nm, r.fight_id, r.date))
+    skip = unlisted_bouts(unresolved, res.date.max())
+    report["dropped_fighter_not_listed_yet"] = sorted({f"{n} ({d.date()})" for n, _, d in unresolved})
+    if skip:
+        print(f"   left out for now, fighter not in the fighter list yet: {report['dropped_fighter_not_listed_yet']}")
+        res = res[~res.fight_id.isin(skip)].copy()
+        needed = [x for x in needed if x[1] not in skip]
     dup_log: dict = {}
     dup_map = _resolve_duplicates(needed, name_idx, fighters, dup_log)
     report["duplicate_name_bouts_resolved"] = dup_log
@@ -476,7 +493,10 @@ def write_report(t: dict, rep: dict) -> None:
         f"- Raw result rows: {rep['raw_result_rows']:,}",
         f"- Same fight listed twice under an old and a new event name: **{rep['dropped_duplicate_listing']}** removed (kept one copy)",
         f"- Event missing from the event list, so no date: **{rep['dropped_no_event_date']}** removed "
-        f"({', '.join(rep['dropped_no_event_date_list'])})", "",
+        f"({', '.join(rep['dropped_no_event_date_list'])})",
+        f"- Recent bout whose fighter isn't in the fighter list yet (left out until the profile appears): "
+        f"**{len(rep.get('dropped_fighter_not_listed_yet', []))}** "
+        f"({', '.join(rep.get('dropped_fighter_not_listed_yet', [])) or 'none'})", "",
         "## Kept in the bout table but excluded from training labels",
         f"- Draws: **{res_counts.get('draw', 0)}**; no contests: **{res_counts.get('nc', 0)}** "
         "(kept so that fight counts, layoffs and Elo history stay correct; they just have no winner to predict)",

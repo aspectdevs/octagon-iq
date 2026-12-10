@@ -117,3 +117,17 @@ def test_duplicate_name_scoring():
     assert score_candidate(115, pd.NaT, d, "Women's Strawweight") == 0
     # under 18 is impossible
     assert score_candidate(155, pd.Timestamp("2010-01-01"), d, "Lightweight") >= 1000
+
+
+def test_unlisted_fighter_bouts():
+    """A debut the fighter list doesn't have yet is left out for now; an old unknown name is an error."""
+    import pandas as pd
+    import pytest
+    from src.clean import unlisted_bouts, NEW_FIGHTER_GRACE_DAYS
+    assert (pd.Timestamp("2026-12-06") - pd.Timestamp("2026-10-01")).days > NEW_FIGHTER_GRACE_DAYS
+    newest = pd.Timestamp("2026-12-06")
+    assert unlisted_bouts([], newest) == set()
+    assert unlisted_bouts([("New Guy", "f1", pd.Timestamp("2026-12-06"))], newest) == {"f1"}
+    old = pd.Timestamp("2026-10-01")                                  # more than NEW_FIGHTER_GRACE_DAYS before
+    with pytest.raises(ValueError, match="Old Typo"):
+        unlisted_bouts([("New Guy", "f1", newest), ("Old Typo", "f2", old)], newest)

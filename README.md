@@ -88,6 +88,9 @@ and go to <http://localhost:8765>.
   the cleaner makes is written to `reports/duplicate_name_assignments.csv` for review.
   `data/reference/duplicate_name_overrides.csv` (columns `name,fight_id,fighter_url`) can
   overrule any of them.
+- A bout name with no fighter profile stops the run, except in the last 45 days: the source's
+  fighter list can lag a debut by a few days, so that bout is left out for now (named in
+  [reports/data_report.md](reports/data_report.md)) and included once the profile appears.
 - **Betting odds (benchmark only):** [Ultimate UFC Dataset](https://github.com/shortlikeafox/ultimate_ufc_dataset)
   (Apache-2.0; CC BY 4.0 on Kaggle). Used only to measure the model against the betting market.
   `ufcscraper` was the first choice, but it needs ufcstats.com (now behind a bot check) and a scripted
