@@ -16,12 +16,12 @@ No graded bouts yet.
 | Alex Pereira | Sergei Pavlovich | 49% | 38% | 2026-12-10 | not fought yet / no result yet |  |
 | Brandon Moreno | Charles Johnson | 68% | 67% | 2026-12-10 | not fought yet / no result yet |  |
 | King Green | Jared Gordon | 61% | 68% | 2026-12-10 | not fought yet / no result yet |  |
-| Damian Pinas | Christopher Ewert | 81% | 86% | 2026-12-10 | not fought yet / no result yet |  |
+| Damian Pinas | Christopher Ewert | 81% | 89% | 2026-12-10 | not fought yet / no result yet |  |
 | Kyler Phillips | Ethyn Ewing | 35% | 30% | 2026-12-10 | not fought yet / no result yet |  |
 | Chase Hooper | Chris Padilla | 51% | 38% | 2026-12-10 | not fought yet / no result yet |  |
 | Chris Gutiérrez | Cody Haddon | 36% | 27% | 2026-12-10 | not fought yet / no result yet |  |
 | Quentin Pasley | Junior Tafa | 51% | 74% | 2026-12-10 | not fought yet / no result yet |  |
 | Jacqueline Cavalcanti | Michelle Montague | 60% | 41% | 2026-12-10 | not fought yet / no result yet |  |
-| Malcolm Wellmaker | John Yannis | 40% | 58% | 2026-12-10 | not fought yet / no result yet |  |
+| Malcolm Wellmaker | John Yannis | 40% | 59% | 2026-12-10 | not fought yet / no result yet |  |
 | Angela Hill | Shanelle Dyer | 16% | 31% | 2026-12-10 | not fought yet / no result yet |  |
 | Roque Conceição Jr. | Nilson Rojas | 48% | 65% | 2026-12-10 | not fought yet / no result yet |  |

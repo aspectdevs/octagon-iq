@@ -1,9 +1,9 @@
 # Fighters page data
 
-Built 2026-12-10T20:48:19Z.
+Built 2026-12-11T23:35:06Z.
 
 - Fighters: 2802 (on the current roster: 651)
-- With a free-licensed photo: 568
+- With a free-licensed photo: 664
 - Roster names with no ufcstats profile yet (shown without stats): 11
 
 ## Champions

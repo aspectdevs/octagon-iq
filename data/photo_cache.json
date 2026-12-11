@@ -27743,19 +27743,27 @@
 "Abanuelos_wiki.jpg": {
 "artist": "Enfektious",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 448,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 314
 },
 "Abusupiyan_Magomedov_on_Rue_Saint-Honoré,_Paris,_2026-02-13_(cropped).jpg": {
 "artist": "Verisurma",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 645,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 208
 },
 "Akhmetshin,_Kapkaev_and_Fakhretdinov_(2021-02-04)_02.jpg": {
@@ -27907,10 +27915,14 @@
 "Alexander_Volkov_in_M-1.jpg": {
 "artist": "S.Troshchenko",
 "checked": "2026-12-10",
+"fx": 48,
+"fy": 21,
 "h": 1392,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"sharp": 8617.4,
+"v": 2,
 "w": 1824
 },
 "Alexander_Volkov_in_M-1_(cropped).jpg": {
@@ -28010,10 +28022,14 @@
 "Allan_Goes_cornered_by_Carlson_Gracie.jpg": {
 "artist": "Tupi2022",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 280,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 280
 },
 "Almeida_2023.png": {
@@ -28354,10 +28370,14 @@
 "Barzolamma.jpg": {
 "artist": "Zoren12234",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 225,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 225
 },
 "Bas_Rutten.jpg": {
@@ -28585,10 +28605,14 @@
 "Brad_Pickett_WEC_53.jpg": {
 "artist": "Marianamizzle",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 292,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 269
 },
 "Brad_Tavares_at_UFC_244.jpg": {
@@ -28680,10 +28704,14 @@
 "Brian-bowles.jpg": {
 "artist": "G-row Uploaded by Goldaqua at en.wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 437,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 269
 },
 "Brian_Ortega_on_MMAnytt.jpg": {
@@ -28713,19 +28741,27 @@
 "Bristol_marunde.jpg": {
 "artist": "Chuckmarunde ( talk ) ( Uploads )",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 375,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 300
 },
 "Brock_Larson.jpg": {
 "artist": "Ottomatic14",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 299,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 321
 },
 "Brock_Lesnar_At_SummerSlam_2023_(cropped).jpg": {
@@ -28752,10 +28788,14 @@
 "Brunod.jpg": {
 "artist": "REDN0SE",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 382,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 312
 },
 "CHRIS_LEBEN_TALKS_BARE_KNUCKLE_BOXING_FIGHT_-_YouTube_-_1_45.jpg": {
@@ -28838,19 +28878,27 @@
 "Caio_Magalhães_at_\"Teixeira_MMA_&_Fitness\".jpg": {
 "artist": "Saltywaves",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 459,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 418
 },
 "Callan_Potter_at_UFC_234_open_workout.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 428,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 294
 },
 "Carla_Esparza_2022_01.jpg": {
@@ -28868,10 +28916,14 @@
 "Carlos_Newton.jpg": {
 "artist": "Coming_Home",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 406,
 "license": "CC BY-SA 2.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 304
 },
 "Carlos_Prates_2026.jpg": {
@@ -28889,19 +28941,27 @@
 "Carloscondit.jpg": {
 "artist": "Rushmoore",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 419,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 201
 },
 "Carlão-2.jpg": {
 "artist": "Alexrc.tecnologia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 400,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 338
 },
 "Carrera_con_Yair_\"Pantera\"_Rodríguez_-i---i-_(30657689682)_cropped.jpg": {
@@ -28981,10 +29041,14 @@
 "Cathal_Pendred_Red_Carpet_(cropped).png": {
 "artist": "TikTokWeRock",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 332,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 301
 },
 "Ceremonial_weigh_ins_-_Amanda_Nunes_vs_Julianna_Peña_UFC_269_(cropped).jpg": {
@@ -29016,10 +29080,14 @@
 "Chad_Mendes.jpeg": {
 "artist": "yuggy15",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 382,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 244
 },
 "Chael_Sonnen_-_2018.jpg": {
@@ -29334,10 +29402,14 @@
 "ColeMiller.jpg": {
 "artist": "RapidSpin33 at English Wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 347,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 302
 },
 "Con33.jpg": {
@@ -29474,10 +29546,14 @@
 "Curtis_Milender_at_UFC_232.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 485,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 404
 },
 "Cyrille_diabiate_as_champ.jpg": {
@@ -29709,19 +29785,27 @@
 "Darren-Elkins.jpg": {
 "artist": "RapidSpin33 ( talk ) (Zach Able)",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 452,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 309
 },
 "Darren_Stewart_at_UFC_228.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 620,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 496
 },
 "Darren_Till_during_MMAanytt_interview_(cropped).png": {
@@ -29983,10 +30067,14 @@
 "Diego_Brandao_BJJ.png": {
 "artist": "Gabe Gambino",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 400,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 342
 },
 "Diego_Lopes_2025.jpg": {
@@ -30166,10 +30254,14 @@
 "Dustin_Hazelett.jpg": {
 "artist": "Information Systems Technician First Class Benjamin Wooldridge",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 370,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 193
 },
 "Dustin_Poirier_UFC_269.jpg": {
@@ -30290,19 +30382,27 @@
 "Eddie_Wineland_WEC_53.jpg": {
 "artist": "Marianamizzle",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 310,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 269
 },
 "Edgar_Chairez_2024.png": {
 "artist": "LA LATA",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 299,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 241
 },
 "Edmen_Shahbazyan.jpg": {
@@ -30696,10 +30796,14 @@
 "Frank_Trigg.png": {
 "artist": "Original uploader was East718 at en.wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 688,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 491
 },
 "Frankie_Edgar.jpg": {
@@ -30729,10 +30833,14 @@
 "Freire_2023.png": {
 "artist": "Sexto Round",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 468,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 320
 },
 "From_cancer_to_company_commander_130802-M-AR522-306_(cropped).jpg": {
@@ -30775,10 +30883,14 @@
 "G_sudo.jpg": {
 "artist": "Sirousagi2385",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 863,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 474
 },
 "G_sudo_(cropped).png": {
@@ -30827,10 +30939,14 @@
 "Geane_Herrera.jpg": {
 "artist": "Mira TV Florida Central",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 496,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 439
 },
 "Gegard_Mousasi.jpg": {
@@ -31048,10 +31164,14 @@
 "Goran_Reljić,_2018_(cropped).jpg": {
 "artist": "TeeReskah",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 492,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 348
 },
 "Grand_Master_Hugo_Duarte.png": {
@@ -31069,10 +31189,14 @@
 "Graymaynard.jpg": {
 "artist": "Eric Lin of San Francisco",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 336,
 "license": "CC BY-SA 2.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 264
 },
 "Greg_hardy_2015.jpg": {
@@ -31170,10 +31294,14 @@
 "Hayato_Sakurai.jpg": {
 "artist": "Larry Burton on Picasa Web Albums",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 240,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 203
 },
 "Heath_Herring.png": {
@@ -31215,10 +31343,14 @@
 "Hioki.jpg": {
 "artist": "Dechakinho",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 400,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 336
 },
 "Holly_Holm_at_UFC_246.jpg": {
@@ -31236,10 +31368,14 @@
 "Holographic_collage_Kiichi_Strasser_：.jpg": {
 "artist": "製作者 日比野貴之 モデル ストラッサー起一",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 615,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 400
 },
 "HoustonAlexander.png": {
@@ -31294,10 +31430,14 @@
 "IanGarry.jpg": {
 "artist": "Oisinvg",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 553,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 308
 },
 "Ian_McCall_(cropped).jpg": {
@@ -31327,13 +31467,14 @@
 "Ikram_Aliskerov_2024.png": {
 "artist": "Sexto Round",
 "checked": "2026-12-10",
-"fx": 54,
-"fy": 37,
+"fx": 53,
+"fy": 42,
 "h": 622,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
 "sharp": 173.6,
+"v": 2,
 "w": 474
 },
 "Ilia_Topuria_in_the_Oval_Office_(while_President_Donald_J._Trump_is_holding_a_meeting_with_UFC_fighters).jpg": {
@@ -31586,19 +31727,27 @@
 "Jake_Mattews_&_Jon_Jones_(cropped).jpg": {
 "artist": "Realistkilla",
 "checked": "2026-12-10",
+"fx": 54,
+"fy": 13,
 "h": 768,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"sharp": 61.6,
+"v": 2,
 "w": 473
 },
 "Jake_Shields.jpg": {
 "artist": "Dandvsp ( talk )",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 374,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 237
 },
 "Jakub_Wikłacz.png": {
@@ -31676,10 +31825,14 @@
 "James_Wilks.jpg": {
 "artist": "Paralympiakos ( talk )",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 581,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 483
 },
 "James_Wilks_-_UFC_100_Fan_Expo_-_Mandalay_Bay_Casino,_Las_Vegas.jpg": {
@@ -31703,10 +31856,14 @@
 "Jamie_Varner.jpg": {
 "artist": "fightlaunch",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 212,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 193
 },
 "Jan_Blachowicz_at_UFC_Fight_Night_136.jpg": {
@@ -31750,10 +31907,14 @@
 "Jarred_Brooks_2018.png": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 652,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 456
 },
 "Jasmine_Jasudavicius_2023.png": {
@@ -31806,19 +31967,27 @@
 "Jason_Lambert.png": {
 "artist": "The original uploader was East718 at English Wikipedia .",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 319,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 211
 },
 "Jason_MacDonald.png": {
 "artist": "The original uploader was East718 at English Wikipedia .",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 345,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 288
 },
 "Jason_Mayhem_Miller.jpg": {
@@ -31941,10 +32110,14 @@
 "Jeremy_Horn.jpg": {
 "artist": "Ben Kevan's Online Gallery",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 403,
 "license": "GPL",
 "license_url": "http://www.gnu.org/licenses/gpl.html",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 241
 },
 "Jeremy_Stephens_(cropped).jpg": {
@@ -32008,10 +32181,14 @@
 "Jessica_Eye2.png": {
 "artist": "Trixotoulis",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 350,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 361
 },
 "Jessica_Penne_OF.jpg": {
@@ -32174,10 +32351,14 @@
 "JoePyfer.jpg": {
 "artist": "Checkin' Ringside",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 275,
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 241
 },
 "JoeRiggs.png": {
@@ -32211,10 +32392,14 @@
 "Joe_Stevenson_-_UFC_100_Fan_Expo_-_Mandalay_Bay_Casino,_Las_Vegas.jpg": {
 "artist": "Mark Richardson",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 410,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 299
 },
 "Joel-alvarez-posando.jpg": {
@@ -32245,10 +32430,14 @@
 "John_Lineker_Interview_2019.png": {
 "artist": "MMANytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 401,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 328
 },
 "John_Phillips_at_UFC_Fight_Night_160_in_Copenhagen.jpg": {
@@ -32304,13 +32493,14 @@
 "Jon_Jones_-_Supporting_Brain_Health_Study.jpg": {
 "artist": "Senate Democrats",
 "checked": "2026-12-10",
-"fx": 71,
-"fy": 6,
+"fx": 72,
+"fy": 10,
 "h": 1028,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
 "sharp": 244.1,
+"v": 2,
 "w": 660
 },
 "Jon_Jones_being_interviewed.png": {
@@ -32362,10 +32552,14 @@
 "Jonathan_Goulet.jpg": {
 "artist": "Stryder1975 at English Wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 450,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 312
 },
 "Jonathan_Martinez_at_UFC_234_in_Melbourne,_Australia.jpg": {
@@ -32627,10 +32821,14 @@
 "Julie_Kedzie_(born_1981)_in_the_video_'Invicta_Julie_Kedzie_talks_loss_to_Miesha_Tate_at_Strikeforce_UFC_MMA_ESPN'.png": {
 "artist": "DanTheWolfman",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 755,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 488
 },
 "Jung_Chan-Sung_from_acrofan.jpg": {
@@ -32750,10 +32948,14 @@
 "Kalib_Starnes_with_Belt.jpg": {
 "artist": "Theorginaleditor",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 420,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 397
 },
 "KamaruUsmanPress2018.png": {
@@ -32781,19 +32983,27 @@
 "Kang_Kyung-Ho_from_acrofan.jpg": {
 "artist": "acrofan.com",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 607,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 442
 },
 "Karl_Roberson_Jan_19,_2019.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 502,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 392
 },
 "Karlos_Vémola_(Inkognito,_2024).png": {
@@ -32849,10 +33059,14 @@
 "Keita_Nakamura.jpg": {
 "artist": "Roxanne Modafferi",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 251,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 192
 },
 "Keith_Jardine.jpg": {
@@ -32982,10 +33196,14 @@
 "Kevin_Lee.jpg": {
 "artist": "Richard Norris",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 334,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 237
 },
 "Kevin_Randleman.jpg": {
@@ -33123,10 +33341,14 @@
 "Kimbo_Slice_mug_shot.jpg": {
 "artist": "Miami Beach Police Department",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 523,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 425
 },
 "Krzysztof-soszynski.jpg": {
@@ -33168,10 +33390,14 @@
 "Kyle_Daukaus.png": {
 "artist": "Fight Bananas Official",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 452,
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 337
 },
 "Kyle_Kingsbury,_2008.jpg": {
@@ -33189,10 +33415,14 @@
 "Kyle_Nelson.png": {
 "artist": "MM-eh",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 257,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 211
 },
 "Kyle_Noke.jpg": {
@@ -33521,10 +33751,14 @@
 "Mac_Danzig.jpg": {
 "artist": "Street Life at English Wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 335,
 "license": "CC BY-SA 3.0",
 "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 224
 },
 "Mackenzie_Dern.png": {
@@ -34252,10 +34486,14 @@
 "MauricioRua.png": {
 "artist": "[1]",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 447,
 "license": "CC BY-SA 2.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 354
 },
 "Mauricio_'Shogun'_Rua_at_UFC_Fan_Expo.jpg": {
@@ -34337,10 +34575,14 @@
 "Melvinguillard.jpg": {
 "artist": "Rushmoore",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 349,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 202
 },
 "Merab_Dvalishvili_at_UFC_316_(cropped).jpg": {
@@ -34404,10 +34646,14 @@
 "Michael_Johnson_2018.jpg": {
 "artist": "Richard Norris",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 231,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 181
 },
 "Michael_Morales._QUITO,_27_DE_MAYO_DEL_2025_(cropped).jpg": {
@@ -34471,10 +34717,14 @@
 "MikeBrownCraig.jpg": {
 "artist": "Craig R.",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 764,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 494
 },
 "MikeVanArsdale.png": {
@@ -34582,10 +34832,14 @@
 "Mike_Kyle.jpg": {
 "artist": "https://www.flickr.com/photos/acidhelm/ (Michael Dunn)",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 570,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 455
 },
 "Mike_Perry_at_UFC_229.jpg": {
@@ -34603,10 +34857,14 @@
 "Mike_Picture_Photo_by_Annette_Rodriguez.jpg": {
 "artist": "Annette Rodriguez",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 720,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 481
 },
 "Mike_Pyle-_2013-08-20_02-28.jpg": {
@@ -34621,10 +34879,14 @@
 "Mikewhitehead.jpg": {
 "artist": "LeeBrimelow",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 245,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 209
 },
 "Mikey_Burnett_Will_Fight_4_Food.jpg": {
@@ -34691,10 +34953,14 @@
 "Montel_Jackson_at_UFC_232.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 430,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 354
 },
 "Montserrat_'Conejo'_Ruiz.png": {
@@ -34751,10 +35017,14 @@
 "Movsar_Evloev_M-1_Challenge_2018.jpg": {
 "artist": "Press Service of the Head and Government of the Republic of Ingushetia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 351,
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 280
 },
 "Mug_Shot_War_Machine.webp": {
@@ -34834,10 +35104,14 @@
 "Nate-Marquardt.jpg": {
 "artist": "MannyMMA",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 588,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 392
 },
 "Nate_Diaz_2009.jpg": {
@@ -35037,10 +35311,14 @@
 "Norma_Dumont_OF.jpg": {
 "artist": "OnlyFans",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 570,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 453
 },
 "Norman_Parke.png": {
@@ -35230,10 +35508,14 @@
 "Parker_Porter_in_2025.jpg": {
 "artist": "XLM Boi",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 481,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 271
 },
 "ParnasseMMA2023.png": {
@@ -35335,10 +35617,14 @@
 "Patrick_Côté_(fighter).jpg": {
 "artist": "Stryder1975 at English Wikipedia",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 442,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 320
 },
 "Paul-creighton.jpg": {
@@ -35442,10 +35728,14 @@
 "Peggy_morgan_061915_cropped.jpg": {
 "artist": "PistonsFan2223",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 661,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 275
 },
 "Peter_Sobotta.jpg": {
@@ -35570,10 +35860,14 @@
 "Rafaello_Oliveira.jpg": {
 "artist": "Official Marine Corps photo by Lance Cpl. Justis T. Beauregard",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 302,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 324
 },
 "Ramazan_Temurov_2.jpg": {
@@ -35592,10 +35886,14 @@
 "Rameau_Thierry_Sokoudjou.jpg": {
 "artist": "Larry Burton on Picasa Web Albums",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 292,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 207
 },
 "Rams_on_offense_at_Colorado_State_at_Air_Force_2010-10-09_1.jpg": {
@@ -35613,10 +35911,14 @@
 "Ramseynijem.jpg": {
 "artist": "Rushmoore",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 402,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 344
 },
 "Randy_Couture_by_Gage_Skidmore.jpg": {
@@ -36023,10 +36325,14 @@
 "RogerGracie.JPG": {
 "artist": "Iwtbf42",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 533,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 307
 },
 "Rolando_Dy.jpg": {
@@ -36264,10 +36570,14 @@
 "Santiago_Ponzinibbio.jpg": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 288,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 219
 },
 "Sara_McMann_(adjusted).jpg": {
@@ -36407,10 +36717,14 @@
 "Shamil_Abdurakhimov_at_UFC_Fight_Night_136.png": {
 "artist": "MMAnytt",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 199,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 199
 },
 "ShaneNelson.jpg": {
@@ -36515,10 +36829,14 @@
 "ShonieCarter-USMCPhoto-Cropped.png": {
 "artist": "",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 510,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 290
 },
 "ShonieCarter-WeighIn-USMCPhoto.jpg": {
@@ -36846,10 +37164,14 @@
 "Taylor_Wiley_(6142489357)_(cropped).jpg": {
 "artist": "Michele Meyer from Honolulu, Hawaii, USA",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 350,
 "license": "CC BY 2.0",
 "license_url": "https://creativecommons.org/licenses/by/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 350
 },
 "Team_Impact_comes_to_Okinawa_DVIDS378412.jpg": {
@@ -37101,10 +37423,14 @@
 "Tj-waldburger.jpg": {
 "artist": "G-row",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 278,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 200
 },
 "Todd_Image.jpg": {
@@ -37216,10 +37542,14 @@
 "Travis.Lutter.jpg": {
 "artist": "Photo taken and copyright owned by Irena Thompson (Freelance photographer. Calga",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 320,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 213
 },
 "Travis_Fulton.png": {
@@ -37237,10 +37567,14 @@
 "Trevor_Prangley_MMA_Fighter.jpg": {
 "artist": "Пресс-служба Президента России",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 678,
 "license": "CC BY-SA 4.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 313
 },
 "Tuco_Tokkos_potrait_(55116893755).jpg": {
@@ -37367,10 +37701,14 @@
 "Tyson_Griffin.jpg": {
 "artist": "Lawscientist ( talk ) Lawrence Yang",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 276,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 191
 },
 "Tyson_Pedro_at_UFC_234.jpg": {
@@ -37670,10 +38008,14 @@
 "USMC-100809-M-6457M-001_CROPPED.jpg": {
 "artist": "",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 324,
 "license": "Public domain",
 "license_url": "",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 238
 },
 "USO_Spring_2016_Entertainment_Tour_(cropped).jpg": {
@@ -37888,10 +38230,14 @@
 "Vinny_Magalhaes.png": {
 "artist": "Marserval",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 500,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/png",
+"pending": true,
+"sharp": null,
 "w": 281
 },
 "Viscarde_de_Andrade_MMA.jpg": {
@@ -38148,10 +38494,14 @@
 "Wiuff.webp": {
 "artist": "Unknown author",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 306,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/webp",
+"pending": true,
+"sharp": null,
 "w": 304
 },
 "Wrestler_Aaron_Pico_2014.png": {
@@ -38170,19 +38520,27 @@
 "Yoel_Romero.jpg": {
 "artist": "Эркек",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 418,
 "license": "CC0",
 "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 327
 },
 "Yoji_Anjo.jpg": {
 "artist": "Andrew Quentin",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 500,
 "license": "CC BY-SA 2.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 333
 },
 "Yoji_Anjo_(cropped).jpg": {
@@ -38197,10 +38555,14 @@
 "Yukinakai-gordeau.jpg": {
 "artist": "北大柔道部",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 288,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 236
 },
 "Zabit_Magomedsharipov_at_UFC_Fight_Night_136.jpg": {
@@ -38302,10 +38664,14 @@
 "Сергей_Хандожко_на_турнире_Плотформа_S-70.jpg": {
 "artist": "Пресс-служба Президента России",
 "checked": "2026-12-10",
+"fx": 50,
+"fy": 25,
 "h": 254,
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "mime": "image/jpeg",
+"pending": true,
+"sharp": null,
 "w": 230
 },
 "佐々木憂流迦.jpg": {
@@ -38324,10 +38690,14 @@
 "张伟丽.png": {
 "artist": "中国新闻网",
 "checked": "2026-12-10",
+"fx": 52,
+"fy": 22,
 "h": 434,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
+"sharp": 96.2,
+"v": 2,
 "w": 579
 },
 "新木場・ハードヒットCIMG0245.jpg": {

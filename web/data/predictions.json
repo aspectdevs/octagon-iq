@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-10T20:28:53Z",
+ "generated_at": "2026-12-11T23:14:54Z",
  "disclaimer": "Analysis only, not betting advice.",
  "data_through": "2026-12-05",
  "data_status": {
   "results_through": "2026-12-05",
   "stats_through": "2026-12-05",
   "backup_events": [],
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "missing_events": [],
   "rule": "Missing: completed UFC events listed on Wikipedia, more than 2 days old, that are later than the last event with results. Their results, ratings and stats are not in the model's inputs yet. Backup: events after the last ufcstats event whose results (winner, method, round) were read from Wikipedia; they count for ratings and records, not for striking or grappling rates."
  },
@@ -2152,11 +2152,11 @@
     "blue_ko": 0.2924
    },
    "odds": {
-    "red": -154,
+    "red": -155,
     "blue": 123,
     "books": 7,
-    "p_red_no_vig": 0.5748,
-    "margin": 0.0547
+    "p_red_no_vig": 0.5755,
+    "margin": 0.0563
    },
    "contributions": [
     {
@@ -2423,10 +2423,10 @@
    },
    "odds": {
     "red": -240,
-    "blue": 190,
+    "blue": 198,
     "books": 7,
-    "p_red_no_vig": 0.6718,
-    "margin": 0.0507
+    "p_red_no_vig": 0.6778,
+    "margin": 0.0415
    },
    "contributions": [
     {
@@ -2539,7 +2539,7 @@
   {
    "slot": "Main card",
    "rounds": 3,
-   "weight_class": "Catchweight (165 lbs)",
+   "weight_class": "Catchweight (165 lb)",
    "is_title": false,
    "note": "",
    "red_id": "887961364be5ceb3",
@@ -2558,10 +2558,10 @@
    },
    "odds": {
     "red": -240,
-    "blue": 200,
+    "blue": 198,
     "books": 7,
-    "p_red_no_vig": 0.6792,
-    "margin": 0.0392
+    "p_red_no_vig": 0.6778,
+    "margin": 0.0415
    },
    "contributions": [
     {
@@ -2692,11 +2692,11 @@
     "blue_ko": 0.0802
    },
    "odds": {
-    "red": -1200,
+    "red": -1400,
     "blue": 750,
     "books": 7,
-    "p_red_no_vig": 0.887,
-    "margin": 0.0407
+    "p_red_no_vig": 0.8881,
+    "margin": 0.051
    },
    "contributions": [
     {
@@ -2827,11 +2827,11 @@
     "blue_ko": 0.1991
    },
    "odds": {
-    "red": 215,
+    "red": 228,
     "blue": -278,
     "books": 7,
-    "p_red_no_vig": 0.3015,
-    "margin": 0.0529
+    "p_red_no_vig": 0.2931,
+    "margin": 0.0403
    },
    "contributions": [
     {
@@ -2962,11 +2962,11 @@
     "blue_ko": 0.1632
    },
    "odds": {
-    "red": 150,
+    "red": 151,
     "blue": -186,
     "books": 6,
-    "p_red_no_vig": 0.3808,
-    "margin": 0.0503
+    "p_red_no_vig": 0.3799,
+    "margin": 0.0488
    },
    "contributions": [
     {
@@ -3097,11 +3097,11 @@
     "blue_ko": 0.2034
    },
    "odds": {
-    "red": 255,
+    "red": 280,
     "blue": -335,
     "books": 7,
-    "p_red_no_vig": 0.2678,
-    "margin": 0.0518
+    "p_red_no_vig": 0.2547,
+    "margin": 0.0333
    },
    "contributions": [
     {
@@ -3214,7 +3214,7 @@
   {
    "slot": "Prelim",
    "rounds": 3,
-   "weight_class": "Light Heavyweight",
+   "weight_class": "Catchweight (222 lb)",
    "is_title": false,
    "note": "",
    "red_id": "15b1f83a90302adf",
@@ -3224,19 +3224,19 @@
    "p_red": 0.5131,
    "score": 0.0534,
    "methods": {
-    "red_ko": 0.2306,
-    "red_sub": 0.101,
-    "red_dec": 0.1815,
-    "blue_dec": 0.1532,
-    "blue_sub": 0.0573,
-    "blue_ko": 0.2763
+    "red_ko": 0.1921,
+    "red_sub": 0.1135,
+    "red_dec": 0.2075,
+    "blue_dec": 0.1815,
+    "blue_sub": 0.0668,
+    "blue_ko": 0.2386
    },
    "odds": {
     "red": -345,
-    "blue": 262,
+    "blue": 265,
     "books": 6,
-    "p_red_no_vig": 0.7373,
-    "margin": 0.0515
+    "p_red_no_vig": 0.7389,
+    "margin": 0.0493
    },
    "contributions": [
     {
@@ -3367,11 +3367,11 @@
     "blue_ko": 0.031
    },
    "odds": {
-    "red": 132,
+    "red": 134,
     "blue": -160,
     "books": 7,
-    "p_red_no_vig": 0.4119,
-    "margin": 0.0464
+    "p_red_no_vig": 0.4098,
+    "margin": 0.0427
    },
    "contributions": [
     {
@@ -3637,11 +3637,11 @@
     "blue_ko": 0.2685
    },
    "odds": {
-    "red": 210,
-    "blue": -265,
+    "red": 220,
+    "blue": -275,
     "books": 7,
-    "p_red_no_vig": 0.3076,
-    "margin": 0.0486
+    "p_red_no_vig": 0.2988,
+    "margin": 0.0458
    },
    "contributions": [
     {
@@ -3773,10 +3773,10 @@
    },
    "odds": {
     "red": -219,
-    "blue": 175,
+    "blue": 181,
     "books": 7,
-    "p_red_no_vig": 0.6537,
-    "margin": 0.0502
+    "p_red_no_vig": 0.6586,
+    "margin": 0.0424
    },
    "contributions": [
     {
@@ -6527,7 +6527,7 @@
       "blue_name": "Diego Lopes",
       "p_red": 0.4727,
       "p_market": 0.5748,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6543,8 +6543,8 @@
       "red_name": "Alex Pereira",
       "blue_name": "Sergei Pavlovich",
       "p_red": 0.4867,
-      "p_market": 0.3808,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.3836,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6560,8 +6560,8 @@
       "red_name": "Brandon Moreno",
       "blue_name": "Charles Johnson",
       "p_red": 0.6783,
-      "p_market": 0.6704,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.6718,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6578,7 +6578,7 @@
       "blue_name": "Jared Gordon",
       "p_red": 0.6131,
       "p_market": 0.6792,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6594,8 +6594,8 @@
       "red_name": "Damian Pinas",
       "blue_name": "Christopher Ewert",
       "p_red": 0.8092,
-      "p_market": 0.8642,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.887,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6612,7 +6612,7 @@
       "blue_name": "Ethyn Ewing",
       "p_red": 0.3492,
       "p_market": 0.3015,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6629,7 +6629,7 @@
       "blue_name": "Chris Padilla",
       "p_red": 0.5119,
       "p_market": 0.3808,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6646,7 +6646,7 @@
       "blue_name": "Cody Haddon",
       "p_red": 0.3569,
       "p_market": 0.2678,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6663,7 +6663,7 @@
       "blue_name": "Junior Tafa",
       "p_red": 0.5131,
       "p_market": 0.7373,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6680,7 +6680,7 @@
       "blue_name": "Michelle Montague",
       "p_red": 0.5955,
       "p_market": 0.4119,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "red",
       "status": "pending",
       "winner": null,
@@ -6696,8 +6696,8 @@
       "red_name": "Malcolm Wellmaker",
       "blue_name": "John Yannis",
       "p_red": 0.3981,
-      "p_market": 0.5842,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.5871,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6713,8 +6713,8 @@
       "red_name": "Angela Hill",
       "blue_name": "Shanelle Dyer",
       "p_red": 0.163,
-      "p_market": 0.3111,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.3076,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6730,8 +6730,8 @@
       "red_name": "Roque Conceição Jr.",
       "blue_name": "Nilson Rojas",
       "p_red": 0.4763,
-      "p_market": 0.6541,
-      "predicted_at": "2026-12-10T07:40:42Z",
+      "p_market": 0.6537,
+      "predicted_at": "2026-12-10T20:28:53Z",
       "pick": "blue",
       "status": "pending",
       "winner": null,
@@ -6776,7 +6776,7 @@
   "card": "https://en.wikipedia.org/wiki/UFC_335",
   "card_license": "Wikipedia text, CC BY-SA 4.0",
   "odds": "BestFightOdds (median of the sportsbooks quoting both fighters)",
-  "odds_fetched_at": "2026-12-10T20:28:46+00:00",
+  "odds_fetched_at": "2026-12-11T23:14:49+00:00",
   "odds_error": null,
   "odds_matchups_found": 13,
   "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot",
