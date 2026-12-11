@@ -313,6 +313,24 @@ def test_photos_fall_back_to_a_small_or_soft_photo(tmp_path, monkeypatch):
     assert p["tiny"] is None and p["mush"] is None and p["wide"] is None
 
 
+def test_photos_use_espn_only_without_a_free_photo(tmp_path, monkeypatch):
+    """A fighter with no free photo gets ESPN's headshot if Wikidata lists their ESPN fighter ID;
+    a free photo always comes first."""
+    monkeypatch.setattr(R, "PHOTO_CACHE", tmp_path / "photo_cache.json")
+    monkeypatch.setattr(R, "lookup_pages", lambda titles, refresh=False: {})
+    monkeypatch.setattr(R, "wikidata_people", lambda refresh=False: [
+        {"qid": "Q1", "label": "Free Photo", "images": ["F.jpg"], "category": None, "espn": "111", "ufc": "free-photo", "article": None},
+        {"qid": "Q2", "label": "No Photo", "images": [], "category": None, "espn": "222", "ufc": "no-photo", "article": None}])
+    monkeypatch.setattr(R, "file_info", lambda files, refresh=False: {
+        f: {"w": 800, "h": 1000, "mime": "image/jpeg", "artist": "A", "license": "CC0", "license_url": ""} for f in files})
+    got = R.photos({k: {"name": n, "titles": [n]} for k, n in [("f", "Free Photo"), ("n", "No Photo"), ("z", "Nobody")]},
+                   dt.date(2026, 12, 11))
+    assert got["f"]["photo"]["orig"].endswith("/F.jpg") and "espn" not in got["f"]["photo"]
+    assert got["n"]["photo"]["espn"] == "https://a.espncdn.com/i/headshots/mma/players/full/222.png"
+    assert got["n"]["photo"]["credit"] == "ESPN" and got["n"]["photo"]["file_page"].endswith("/id/222")
+    assert got["z"]["photo"] is None
+
+
 def test_read_overrides(tmp_path):
     f = tmp_path / "o.csv"
     f.write_text("fighter,commons_file,fx,fy,note\nJosé Aldo,File:Jose Aldo 2019.jpg,,,x\nBruno Silva,B.jpg,,,two of them\n"

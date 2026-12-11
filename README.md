@@ -156,8 +156,12 @@ and go to <http://localhost:8765>.
   sizes (500 to 1920 px) and lets the browser pick the smallest sharp one; if a size is refused it falls
   back to 500 px, then to the figure. Most current fighters have no free photo (their pictures belong to
   the UFC or to photographers, and free-looking uploads of them were deleted from Commons as copies),
-  so they show a figure in their stance (mirrored for southpaws) with their initials. In each letter
-  of the A-Z list, fighters with a photo come first.
+  so a fighter with no free photo at all gets **ESPN's headshot** instead, if Wikidata lists their ESPN
+  fighter ID (property P10073; nothing is collected from ESPN's site). The page loads it straight from
+  ESPN, nothing is copied into this project, and it is credited "Photo: ESPN". These are ESPN's
+  copyrighted photos, not free ones: the project owner chose to show them, and they come out if ESPN or
+  the UFC asks. Everyone else shows a figure in their stance (mirrored for southpaws) with their
+  initials. In each letter of the A-Z list, fighters with a photo come first.
 - **Search** looks at every fighter (name and nickname, ignoring accents) and allows a typo or two per
   word, so "Islam Makachev" finds Islam Makhachev.
 

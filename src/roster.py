@@ -14,7 +14,9 @@ Where each part comes from:
   be at least MIN_SIDE px on its short side and sharp; a small copy is checked once for sharpness and
   for where the person is, so the page can crop around them. Everything is kept in
   data/photo_cache.json and re-checked after PHOTO_RECHECK_DAYS, so a weekly run only asks about new
-  names and new photos.
+  names and new photos. A fighter with no free photo gets their ESPN headshot if Wikidata lists their
+  ESPN fighter ID: the page loads it from ESPN (nothing is copied here), credited to ESPN. Those photos
+  are ESPN's, not free; the project owner chose to show them.
 """
 from __future__ import annotations
 
@@ -56,13 +58,15 @@ IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 BATCH = 50                    # titles per MediaWiki API request (its limit)
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 WDQS = "https://query.wikidata.org/sparql"
-WD_QUERY = """SELECT ?p ?label ?img ?cat ?ufc ?article WHERE {
+WD_QUERY = """SELECT ?p ?label ?img ?cat ?espn ?ufc ?article WHERE {
   { ?p wdt:P9722 [] } UNION { ?p wdt:P2818 [] } UNION { ?p wdt:P106 wd:Q11607585 }
-  { ?p wdt:P18 ?img } UNION { ?p wdt:P373 ?cat }
+  { ?p wdt:P18 ?img } UNION { ?p wdt:P373 ?cat } UNION { ?p wdt:P10073 ?espn }
   OPTIONAL { ?p wdt:P9722 ?ufc }
   OPTIONAL { ?article schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }
   OPTIONAL { ?p rdfs:label ?label . FILTER(LANG(?label) = "en") }
-}"""                            # MMA fighters (occupation, Sherdog ID or UFC athlete ID) with a photo or category
+}"""                            # MMA fighters (occupation, Sherdog ID or UFC athlete ID) with a photo, category or ESPN ID
+ESPN_HEADSHOT = "https://a.espncdn.com/i/headshots/mma/players/full/{}.png"   # ESPN's own headshot for an ESPN fighter ID
+ESPN_PAGE = "https://www.espn.com/mma/fighter/_/id/{}"
 MEN = ["Heavyweight", "Light Heavyweight", "Middleweight", "Welterweight", "Lightweight", "Featherweight",
        "Bantamweight", "Flyweight"]
 DIVISIONS = MEN + ["Women's Bantamweight", "Women's Flyweight", "Women's Strawweight", "Women's Featherweight"]
@@ -237,15 +241,15 @@ def is_fighter_page(info: dict) -> bool:
 
 
 def wikidata_people(refresh: bool = False) -> list[dict]:
-    """Every mixed martial artist on Wikidata that has a photo or a Commons category (one query):
-    [{qid, label, images, category, ufc, article}]."""
-    txt = upcoming._get(WDQS, "wikidata_mma_photos.json", refresh,
+    """Every mixed martial artist on Wikidata that has a photo, a Commons category or an ESPN fighter ID
+    (one query): [{qid, label, images, category, espn, ufc, article}]."""
+    txt = upcoming._get(WDQS, "wikidata_mma_people.json", refresh,
                         params={"query": WD_QUERY, "format": "json"})
     items: dict[str, dict] = {}
     for b in json.loads(txt)["results"]["bindings"]:
         v = lambda k: (b.get(k) or {}).get("value")
         it = items.setdefault(v("p").rsplit("/", 1)[1], {"label": None, "images": [], "category": None,
-                                                         "ufc": None, "article": None})
+                                                         "espn": None, "ufc": None, "article": None})
         it["qid"] = v("p").rsplit("/", 1)[1]
         if v("label"):
             it["label"] = v("label")
@@ -255,6 +259,8 @@ def wikidata_people(refresh: bool = False) -> list[dict]:
                 it["images"].append(f)
         if v("cat"):
             it["category"] = v("cat")
+        if v("espn") and re.fullmatch(r"\d+", v("espn")):
+            it["espn"] = v("espn")
         if v("ufc"):
             it["ufc"] = v("ufc")
         if v("article"):
@@ -589,6 +595,11 @@ def photos(wanted: dict[str, dict], today: dt.date, refresh: bool = False) -> di
                      **hand,
                      "license": i["license"], "license_url": i["license_url"],
                      "file_page": f"https://commons.wikimedia.org/wiki/File:{quote(f, safe='()!,*-_.~')}"}
+        elif fid in wd and wd[fid].get("espn"):
+            # no free photo: ESPN's headshot, loaded by the page from ESPN (not free; credited to ESPN)
+            e = wd[fid]["espn"]
+            photo = {"espn": ESPN_HEADSHOT.format(e), "fx": 50, "fy": 30, "credit": "ESPN",
+                     "license": "© ESPN, not a free licence", "license_url": None, "file_page": ESPN_PAGE.format(e)}
         out[fid] = {"page": F[fid]["page"], "photo": photo}
     return out
 
@@ -680,11 +691,14 @@ def build(refresh: bool = False, today: dt.date | None = None) -> dict:
         "photo_rule": "Freely licensed photos from Wikimedia Commons (the fighter's Wikipedia lead image, their Wikidata "
                       f"photo, or their Commons category), at least {MIN_SIDE} px on the short side and checked for sharpness; "
                       f"one not checked yet is shown only if at least {PROVISIONAL_SIDE} px and not wide. A fighter with "
-                      f"nothing that good gets their biggest free photo of at least {SMALL_SIDE} px instead. "
-                      "Credit and licence on each fighter.",
+                      f"nothing that good gets their biggest free photo of at least {SMALL_SIDE} px instead, and a "
+                      "fighter with no free photo at all gets their ESPN headshot (ESPN's, not free) if Wikidata "
+                      "lists their ESPN fighter ID. Credit and licence on each fighter.",
         "champions": [{"division": c["division"], "id": c["fighter_id"]} for c in champs],
         "counts": {"fighters": len(rows), "active": sum(r["active"] for r in rows),
-                   "photos": sum(r["photo"] is not None for r in rows), "roster_not_in_ufcstats": len(unmatched)},
+                   "photos": sum(r["photo"] is not None for r in rows),
+                   "espn_photos": sum(bool(r["photo"] and r["photo"].get("espn")) for r in rows),
+                   "roster_not_in_ufcstats": len(unmatched)},
         "fighters": rows,
     }
 
@@ -693,7 +707,8 @@ def write_report(d: dict) -> None:
     c = d["counts"]
     lines = ["# Fighters page data", "", f"Built {d['generated_at']}.", "",
              f"- Fighters: {c['fighters']} (on the current roster: {c['active']})",
-             f"- With a free-licensed photo: {c['photos']}",
+             f"- With a free-licensed photo: {c['photos'] - c['espn_photos']}",
+             f"- With ESPN's headshot instead (not free; loaded from ESPN): {c['espn_photos']}",
              f"- Roster names with no ufcstats profile yet (shown without stats): {c['roster_not_in_ufcstats']}", "",
              "## Champions", ""]
     by = {f["id"]: f for f in d["fighters"]}
