@@ -298,17 +298,20 @@ it shows what went wrong and how to make it (`python -m src.export`).
 | View | What it shows, and where it comes from |
 |---|---|
 | Predictions | Win % (`p_red`), method of victory (`methods`), skill radar (`skills`), model vs market (`odds`), tale of the tape (`tape`) for the chosen bout |
-| Overview / Fight card | Every bout on the card with the model's pick, records, nicknames and the consensus odds |
-| Fighters | A character-select roster: the current champions as tall slanted panels with their names above, opening on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile |
+| Overview / Fight card | Every bout on the card with the model's pick, records, nicknames and the consensus odds. **Your pick**: choose a winner for each bout yourself; picks are saved in your browser only and lock about 4 hours before the main card (when the first prelim starts) |
+| Fighters | A character-select roster: the current champions as tall slanted panels with their names above, opening on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile. **Match up vs…** puts any two fighters side by side (a fantasy matchup): their numbers, with a dot on the better one, and a win chance from the two Elo ratings alone (`expected()` in `src/elo.py`; the page says how often that formula picked the winner in the backtest, 56%, against the full model's 64%). **Copy link** shares a fighter (`#fighter/ID`) or a matchup (`#vs/ID/ID`) |
 | Market | Model vs the bookmakers' no-margin chance for each bout; type other odds to recompute |
 | Model lab | The walk-through (`contributions`, which add up to `score`; ÷ T gives the win %), the S-curve, how far each group of stats moves a typical prediction, and the Elo rankings for the card or any division |
-| Track record | The live record (saved predictions graded after each card, against the betting market), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
+| Track record | The live record (saved predictions graded after each card, against the betting market), **You vs the model** (your picks from the Fight card, scored on the same graded bouts as the model's), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
 
 Things worth knowing:
 
 - The sidebar counts down to the start time when one is entered in `data/reference/event_times.csv`
   (shown in the visitor's own time zone), and otherwise only counts the days to fight day, never a
   made-up hour. The LIVE card only appears as a preview (Preferences → Preview live event).
+- **Add to calendar** (sidebar and Fight card) makes an `.ics` file in the browser for the next event:
+  the main card's start time and 3 hours when a start time is entered, otherwise an all-day event on
+  fight day.
 - The number next to "Fight card" is the bouts still to be fought: all of them until fight night;
   then, from 5 hours before the start (12 hours before fight day if no start time is entered), the
   visitor's browser reads the event's Wikipedia page every 3 minutes while the page is open and counts
