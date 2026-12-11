@@ -50,6 +50,8 @@ DOWNLOAD_PX = 500             # ...made from Wikimedia's 500 px thumbnail (other
 ANALYSIS_V = 2                # bump when analyse() changes: photos checked by an older version are checked again
 PROVISIONAL_SIDE = 500        # a photo not checked yet (Wikimedia refused) is shown only if at least this big
 MAX_REFUSED = 10            # after this many "too many requests" answers, stop downloading until the next run
+SMALL_SIDE = 180              # a fighter with no photo that passes the rules above gets their biggest free photo of at
+SMALL_SHARP = 20              # least this size and sharpness instead (marked "small"): a soft photo beats no photo
 IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 BATCH = 50                    # titles per MediaWiki API request (its limit)
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
@@ -406,6 +408,11 @@ def good_enough(info: dict | None) -> bool:
                 and min(info.get("w") or 0, info.get("h") or 0) >= MIN_SIDE)
 
 
+def small_ok(info: dict | None) -> bool:
+    return bool(info and info.get("license") and info.get("mime") in IMAGE_TYPES
+                and min(info.get("w") or 0, info.get("h") or 0) >= SMALL_SIDE)
+
+
 def needs_check(info: dict) -> bool:
     """Only wide photos (the person may be off centre) and smaller ones (may be soft) are downloaded
     and checked; a large upright photo is taken as sharp and framed from the top centre."""
@@ -484,8 +491,31 @@ def photos(wanted: dict[str, dict], today: dt.date, refresh: bool = False) -> di
                 Fi[f] = {**Fi.get(f, {}), **got.get(f, {"license": ""}), "checked": str(today)}
 
     save = lambda: PHOTO_CACHE.write_text(json.dumps(cache, indent=0, sort_keys=True, ensure_ascii=False), encoding="utf-8")
-    ok = lambda f: good_enough(Fi.get(f)) and "fx" in Fi[f] and (Fi[f]["sharp"] is None or Fi[f]["sharp"] >= MIN_SHARP)
+    ok = lambda f: (good_enough(Fi.get(f)) and "fx" in Fi[f] and (Fi[f]["sharp"] is None or Fi[f]["sharp"] >= MIN_SHARP)
+                    and not (Fi[f].get("pending") and not can_wait(Fi[f])))
     n = {"read": 0, "refused": 0}
+
+    def check(f: str) -> None:
+        """Downloads the photo once (a 500 px copy) to find the face and measure sharpness, unless
+        Wikimedia has already refused MAX_REFUSED times this run."""
+        if n["refused"] >= MAX_REFUSED:
+            return
+        i = Fi[f]
+        orig, thumb = file_urls(f)
+        try:
+            i.update(analyse(_download(thumb + f"{DOWNLOAD_PX}px-" + quote(f, safe="()!,'*-_.~")
+                                       if i["w"] > DOWNLOAD_PX else orig)))
+            i.pop("pending", None)
+            n["read"] += 1
+            if n["read"] % 50 == 0:
+                print(f"     checked {n['read']} photos")
+                save()
+        except (requests.RequestException, OSError) as e:
+            n["refused"] += isinstance(e, requests.HTTPError) and e.response is not None \
+                and e.response.status_code in (429, 503)
+            print(f"   could not read {f}: {str(e)[:60]}")
+            if n["refused"] == MAX_REFUSED:
+                print("   Wikimedia asked us to slow down: the photos left wait for the next run")
 
     def usable(f: str, frame: bool = False) -> bool:
         """Checks a photo the first time it is needed. A fighter's photos are tried in order and the
@@ -503,22 +533,7 @@ def photos(wanted: dict[str, dict], today: dt.date, refresh: bool = False) -> di
                 i.update({"sharp": None, "fx": 50, "fy": 25, "v": ANALYSIS_V})
                 i.pop("pending", None)
                 return ok(f)
-            if n["refused"] < MAX_REFUSED:
-                orig, thumb = file_urls(f)
-                try:
-                    i.update(analyse(_download(thumb + f"{DOWNLOAD_PX}px-" + quote(f, safe="()!,'*-_.~")
-                                               if i["w"] > DOWNLOAD_PX else orig)))
-                    i.pop("pending", None)
-                    n["read"] += 1
-                    if n["read"] % 50 == 0:
-                        print(f"     checked {n['read']} photos")
-                        save()
-                except (requests.RequestException, OSError) as e:
-                    n["refused"] += isinstance(e, requests.HTTPError) and e.response is not None \
-                        and e.response.status_code in (429, 503)
-                    print(f"   could not read {f}: {str(e)[:60]}")
-                    if n["refused"] == MAX_REFUSED:
-                        print("   Wikimedia asked us to slow down: the photos left wait for the next run")
+            check(f)
             if "fx" not in i and can_wait(i):
                 i.update({"sharp": None, "fx": 50, "fy": 25, "pending": True})
         return ok(f)
@@ -529,12 +544,33 @@ def photos(wanted: dict[str, dict], today: dt.date, refresh: bool = False) -> di
     pick = {fid: next((f for f in cands[fid] if usable(f, wanted[fid].get("frame", False))), None) for fid in order}
     # Commons category only for fighters with nothing usable yet
     more = {fid: wd[fid]["category"] for fid in wanted if fid in wd and wd[fid]["category"] and not pick[fid]}
+    extra: dict[str, list[str]] = {}
     if more:
         extra = {fid: category_files(cat, refresh) for fid, cat in sorted(more.items(), key=lambda kv: wanted[kv[0]].get("prio", 2))}
         details([f for c in extra.values() for f in c])
         for fid, c in extra.items():
             c = sorted(c, key=lambda f: -min(Fi[f].get("w") or 0, Fi[f].get("h") or 0))
             pick[fid] = next((f for f in c if usable(f, wanted[fid].get("frame", False))), None)
+    # Still nothing: the biggest free photo that is smaller or softer than the rules above, if it is at
+    # least SMALL_SIDE px and SMALL_SHARP sharp. The cards are small, so it still looks fine there.
+    small = set()
+    for fid in order:
+        if pick[fid]:
+            continue
+        for f in sorted((f for f in dict.fromkeys(cands[fid] + extra.get(fid, [])) if small_ok(Fi.get(f))),
+                        key=lambda f: -min(Fi[f]["w"], Fi[f]["h"])):
+            i = Fi[f]
+            if "fx" not in i or i.get("pending") or i.get("v", 1) < ANALYSIS_V:
+                check(f)
+            if "fx" not in i or i.get("pending"):
+                if i["w"] / i["h"] > 1.2:
+                    continue          # wide: the person may be off centre, so it waits until it can be checked
+                # not checked yet: framed from the top centre for now and checked on a later run
+                i.update({"sharp": i.get("sharp"), "fx": i.get("fx", 50), "fy": i.get("fy", 25), "pending": True})
+            if i.get("sharp") is None or i["sharp"] >= SMALL_SHARP:
+                pick[fid] = f
+                small.add(fid)
+                break
     save()
     print(f"   photos checked this run: {n['read']}, refused by Wikimedia: {n['refused']}")
 
@@ -549,6 +585,7 @@ def photos(wanted: dict[str, dict], today: dt.date, refresh: bool = False) -> di
             orig, thumb = file_urls(f)
             photo = {"orig": orig, "thumb": thumb, "name": quote(f, safe="()!,'*-_.~"), "w": i["w"], "h": i["h"],
                      "fx": i["fx"], "fy": i["fy"], "credit": i["artist"] or "unknown author",
+                     **({"small": True} if fid in small else {}),
                      **hand,
                      "license": i["license"], "license_url": i["license_url"],
                      "file_page": f"https://commons.wikimedia.org/wiki/File:{quote(f, safe='()!,*-_.~')}"}
@@ -642,7 +679,8 @@ def build(refresh: bool = False, today: dt.date | None = None) -> dict:
         "stats_source": "ufcstats.com fight data (UFC bouts only), computed in src/roster.py",
         "photo_rule": "Freely licensed photos from Wikimedia Commons (the fighter's Wikipedia lead image, their Wikidata "
                       f"photo, or their Commons category), at least {MIN_SIDE} px on the short side and checked for sharpness; "
-                      f"one not checked yet is shown only if at least {PROVISIONAL_SIDE} px and not wide. "
+                      f"one not checked yet is shown only if at least {PROVISIONAL_SIDE} px and not wide. A fighter with "
+                      f"nothing that good gets their biggest free photo of at least {SMALL_SIDE} px instead. "
                       "Credit and licence on each fighter.",
         "champions": [{"division": c["division"], "id": c["fighter_id"]} for c in champs],
         "counts": {"fighters": len(rows), "active": sum(r["active"] for r in rows),

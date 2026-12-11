@@ -281,6 +281,38 @@ def test_photos_stop_when_wikimedia_refuses(tmp_path, monkeypatch):
     assert "pending" not in json.loads(R.PHOTO_CACHE.read_text(encoding="utf-8"))["files"]["u.jpg"]
 
 
+def test_photos_fall_back_to_a_small_or_soft_photo(tmp_path, monkeypatch):
+    """A fighter whose photos all fail the size or sharpness rule gets the biggest one of at least
+    SMALL_SIDE px and SMALL_SHARP sharpness, marked small. A wide one waits until it can be checked."""
+    monkeypatch.setattr(R, "PHOTO_CACHE", tmp_path / "photo_cache.json")
+    monkeypatch.setattr(R, "lookup_pages", lambda titles, refresh=False: {
+        t: {"page": t, "description": "mixed martial artist", "file": f"{t}.jpg", "qid": None} for t in titles})
+    monkeypatch.setattr(R, "wikidata_people", lambda refresh=False: [])
+    size = {"small.jpg": (300, 400), "tiny.jpg": (150, 200), "soft.jpg": (500, 680), "mush.jpg": (500, 680),
+            "wide.jpg": (300, 200)}
+    monkeypatch.setattr(R, "file_info", lambda files, refresh=False: {
+        f: {"w": size[f][0], "h": size[f][1], "mime": "image/jpeg", "artist": "", "license": "CC0",
+            "license_url": ""} for f in files})
+    sharp = {"soft": 30, "mush": 10}
+
+    def download(url):                                               # only soft and mush can be read
+        k = next((k for k in sharp if f"/{k}.jpg" in url), None)
+        if k is None:
+            r = requests.Response()
+            r.status_code = 429
+            raise requests.HTTPError("429 Client Error: Too Many Requests", response=r)
+        return k
+    monkeypatch.setattr(R, "_download", download)
+    monkeypatch.setattr(R, "analyse", lambda k: {"sharp": sharp[k], "fx": 40, "fy": 20, "v": R.ANALYSIS_V})
+    monkeypatch.setattr(R, "MAX_REFUSED", 99)
+    got = R.photos({k: {"name": k, "titles": [k]} for k in ["small", "tiny", "soft", "mush", "wide"]},
+                   dt.date(2026, 12, 11))
+    p = {k: v["photo"] for k, v in got.items()}
+    assert p["small"]["small"] and (p["small"]["fx"], p["small"]["fy"]) == (50, 25)   # not checked yet: top centre
+    assert p["soft"]["small"] and (p["soft"]["fx"], p["soft"]["fy"]) == (40, 20)
+    assert p["tiny"] is None and p["mush"] is None and p["wide"] is None
+
+
 def test_read_overrides(tmp_path):
     f = tmp_path / "o.csv"
     f.write_text("fighter,commons_file,fx,fy,note\nJosé Aldo,File:Jose Aldo 2019.jpg,,,x\nBruno Silva,B.jpg,,,two of them\n"

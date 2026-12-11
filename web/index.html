@@ -386,7 +386,8 @@ const paintGrid=()=>{const g=$("#fgrid");if(!g||!FX)return;const list=fxList(),g
    :`<div class="card muted" style="margin-top:12px">No fighter matches “${esc(S.fq)}”${S.fscope==="Current roster"?` on the current roster. <button class="btn ghost" style="display:inline-flex;margin-left:8px" data-act="fxall">Search all-time</button>`:"."}</div>`;return}
  for(const f of list){const L=fold(f.sur)[0]?.toUpperCase()||"#";(groups[/[A-Z]/.test(L)?L:"#"]??=[]).push(f)}
  const letters=Object.keys(groups).sort((a,b)=>a==="#"?1:b==="#"?-1:a.localeCompare(b));
- for(const L of letters)groups[L].sort((a,b)=>fold(a.sur).localeCompare(fold(b.sur))||fold(a.name).localeCompare(fold(b.name)));
+ // in each letter, fighters with a photo come first, then A-Z
+ for(const L of letters)groups[L].sort((a,b)=>(!a.photo-!b.photo)||fold(a.sur).localeCompare(fold(b.sur))||fold(a.name).localeCompare(fold(b.name)));
  $("#az").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>`<button data-az="${L}"${groups[L]?"":" disabled"}>${L}</button>`).join("")+`<span class="faint" style="margin-left:auto;font-size:12px;align-self:center">${list.length.toLocaleString()} fighter${list.length===1?"":"s"}</span>`;
  g.innerHTML=list.length?letters.map(L=>`<section class="lsec" id="L-${L}"><div class="lt"><b>${L}</b><i></i><small>${groups[L].length}</small></div><div class="kg">${groups[L].map(fxCard).join("")}</div></section>`).join("")
   :`<div class="card muted" style="margin-top:12px">No fighter matches “${esc(S.fq)}”${S.fscope==="Current roster"?` on the current roster. <button class="btn ghost" style="display:inline-flex;margin-left:8px" data-act="fxall">Search all-time</button>`:"."}</div>`;

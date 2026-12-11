@@ -146,15 +146,18 @@ and go to <http://localhost:8765>.
   Wikimedia asks; after 10 refusals the run stops downloading. Champions are checked first, then the
   current roster. A photo that could not be checked yet is shown only if it is at least 500 px and not
   wide (framed from the top centre) and is checked on a later run; other unchecked photos are left out
-  until then. `data/reference/photo_overrides.csv` fixes photos by hand: `fighter` is the name as the
+  until then. A fighter with no photo that passes these rules gets their biggest free photo of at least
+  180 px that isn't very blurry (sharpness 20 or more) instead, marked `small` in the data: the cards are
+  small, so it still looks fine there, and a soft photo beats no photo. `data/reference/photo_overrides.csv` fixes photos by hand: `fighter` is the name as the
   site shows it or a ufcstats fighter ID; `commons_file` (optional) is a freely licensed file on Commons,
   tried first and checked like the rest; `fx`, `fy` (optional) are where the face is, in percent across
   and down, for the rare photo the check gets wrong (a large skin-toned background such as gold
   curtains); `note` says why. The page loads Wikimedia's standard thumbnail
   sizes (500 to 1920 px) and lets the browser pick the smallest sharp one; if a size is refused it falls
   back to 500 px, then to the figure. Most current fighters have no free photo (their pictures belong to
-  the UFC or to photographers), so they show a figure in their stance (mirrored for southpaws) with
-  their initials.
+  the UFC or to photographers, and free-looking uploads of them were deleted from Commons as copies),
+  so they show a figure in their stance (mirrored for southpaws) with their initials. In each letter
+  of the A-Z list, fighters with a photo come first.
 - **Search** looks at every fighter (name and nickname, ignoring accents) and allows a typo or two per
   word, so "Islam Makachev" finds Islam Makhachev.
 
