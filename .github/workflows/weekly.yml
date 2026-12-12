@@ -8,6 +8,10 @@ on:
     # Every Wednesday at 15:00 UTC (9 AM US Central): after the weekend's results are in,
     # before the next Saturday card. GitHub may start scheduled runs a little late.
     - cron: "0 15 * * 3"
+    # Every Saturday at 19:00 UTC (2 PM US Eastern), a few hours before most cards' first prelim:
+    # fresh odds and card changes on fight day. Predictions saved on fight day are never graded
+    # (src/live.py), and this run never retrains.
+    - cron: "0 19 * * 6"
   workflow_dispatch:            # the "Run workflow" button on the Actions tab
     inputs:
       retrain:
@@ -47,7 +51,7 @@ jobs:
         run: |
           why=""
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$ASKED" = "true" ]; then why="asked for on this run"
-          elif [ "$EVENT" = "schedule" ] && [ "$(date -u +%-d)" -le 7 ]; then why="first scheduled run of the month"
+          elif [ "$EVENT" = "schedule" ] && [ "$(date -u +%u)" = 3 ] && [ "$(date -u +%-d)" -le 7 ]; then why="first Wednesday run of the month"
           elif [ ! -f models/prod_bundle.joblib ]; then why="no saved model yet"
           fi
           echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
