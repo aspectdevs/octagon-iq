@@ -1,6 +1,6 @@
 # Fighters page data
 
-Built 2026-12-11T23:57:28Z.
+Built 2026-12-12T01:00:10Z.
 
 - Fighters: 2802 (on the current roster: 651)
 - With a free-licensed photo: 664
