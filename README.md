@@ -22,6 +22,7 @@ model never saw, and a dashboard that shows the next card. *Analysis only, not b
 | + | Backup results from Wikipedia when the ufcstats data stalls | done: see [Data](#data), [reports/backfill.md](reports/backfill.md) |
 | + | Live record: saved predictions graded against real results | done: see [reports/live_record.md](reports/live_record.md); first graded card: UFC 335 (12 Dec 2026) |
 | + | Fighters page: every UFC fighter, past and present, with champions, search and photos | done: see [Fighters page](#fighters-page), [reports/fighters.md](reports/fighters.md) |
+| + | Betting page and a new look ("fight-night broadcast") | done: see [The dashboard](#the-dashboard) |
 
 ## Setup
 
@@ -288,8 +289,11 @@ the clean test going forward. Details per bout: [reports/live_record.md](reports
 
 ## The dashboard
 
-`web/index.html` is the original design (Bottle Green #0F372B, Bone #EFE7DA, Vermilion #E8392B;
-Instrument Serif + Geist) with its data layer swapped out. On load it `fetch()`es
+`web/index.html` is one file: the page, its styles and its code. It is styled like a fight-night
+broadcast graphic: a graphite background, the red corner always on the left and the blue corner always
+on the right, split bars that grow out from the middle, square corners, and one typeface (Archivo) used
+at several widths, narrow for names and numbers. Gold marks state only (the model's lean, the selected
+bout, champions). The design notes are in [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). On load it `fetch()`es
 `data/predictions.json` and builds every view from it. Nothing about fighters, ratings, weights or
 odds is written in the page itself, and a test checks that every field the page reads is one the
 export writes. While the file loads, the page shows a loading card; if the file is missing or broken
@@ -300,6 +304,7 @@ it shows what went wrong and how to make it (`python -m src.export`).
 | Predictions | Win % (`p_red`), method of victory (`methods`), skill radar (`skills`), model vs market (`odds`), tale of the tape (`tape`) for the chosen bout |
 | Overview / Fight card | Every bout on the card with the model's pick, records, nicknames and the consensus odds. **Your pick**: choose a winner for each bout yourself; picks are saved in your browser only and lock about 4 hours before the main card (when the first prelim starts) |
 | Fighters | A character-select roster: the current champions as tall slanted panels with their names above, opening on hover, then every fighter A to Z (current roster or all-time, by division), with search; click any fighter for their sheet of UFC numbers. Fighters on this week's card link to their full skills profile. **Match up vs…** puts any two fighters side by side (a fantasy matchup): their numbers, with a dot on the better one, and a win chance from the two Elo ratings alone (`expected()` in `src/elo.py`; the page says how often that formula picked the winner in the backtest, 56%, against the full model's 64%). **Copy link** shares a fighter (`#fighter/ID`) or a matchup (`#vs/ID/ID`) |
+| Betting | Each fighter's odds (the median across the sportsbooks in `odds`), favorite or underdog, the chance the price needs to break even (bookmaker's cut included), the bookmakers' no-margin chance and the model's chance (`p_red`) side by side, and the model's **lean**: the side where the model's chance is higher than the price needs, by how many points (slight under 5, lean 5 to 10, strong 10 or more). Sort by card order or biggest lean; American or decimal odds. A lean is not a tip: the page says next to it that on the 996 past bouts with odds the market picked the winner more often than the model (`track_record.with_odds`), that it is analysis only, and that betting is for adults only. Tested in `tests/test_dashboard_betting.py` |
 | Market | Model vs the bookmakers' no-margin chance for each bout; type other odds to recompute |
 | Model lab | The walk-through (`contributions`, which add up to `score`; ÷ T gives the win %), the S-curve, how far each group of stats moves a typical prediction, and the Elo rankings for the card or any division |
 | Track record | The live record (saved predictions graded after each card, against the betting market), **You vs the model** (your picks from the Fight card, scored on the same graded bouts as the model's), then the Step 5 backtest: accuracy, log loss, year by year, calibration chart, and pick-by-pick results for the latest events |
@@ -324,8 +329,9 @@ Things worth knowing:
 |---|---|
 | ![Predictions](docs/screenshots/1-predictions.png) | ![Model lab](docs/screenshots/6-model-lab.png) |
 | ![Fight card](docs/screenshots/3-card.png) | ![Track record](docs/screenshots/7-track-record.png) |
+| ![Betting](docs/screenshots/8-betting.png) | ![Fighters](docs/screenshots/4-fighters.png) |
 
-More in [docs/screenshots](docs/screenshots). They show the UFC 335 card as exported on 9 December 2026.
+More in [docs/screenshots](docs/screenshots). They show the UFC 335 card as exported on 11 December 2026.
 
 ## Weekly refresh
 

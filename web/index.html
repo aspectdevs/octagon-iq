@@ -4,218 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Octagon IQ</title>
-<meta name="claude:search" content="A clickable fight-analytics dashboard for UFC matchups. Move between pages for the fight card, predictions, fighters, betting market, model lab and track record, switch bouts, and toggle charts. Dark bottle-green app shell with bone and vermilion accents and serif headlines, like a sports analytics product mock-up.">
+<meta name="claude:search" content="A clickable fight-analytics dashboard for UFC matchups. Move between pages for the fight card, predictions, betting odds, fighters, market, model lab and track record, switch bouts, and toggle charts. Dark graphite broadcast look: red corner left, blue corner right, condensed type, square corners.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, premium sports-analytics product. IDEA: a broadcast stat desk on bottle-green felt.
-   PICTURE: the matchup hero with win odds. COLOUR: bottle green field, bone ink, vermilion = red corner.
-   TYPE: Instrument Serif for names/figures, Geist for UI. LAYOUT: sidebar shell, cards on a 12-col flow. */
-:root{color-scheme:dark;--bg:#071F18;--side:#0A271F;--card:#0C2D23;--hero:#173E32;--green:#0F372B;--bone:#EFE7DA;--ver:#E8392B;--line:rgba(239,231,218,.09);--mute:rgba(239,231,218,.55);--faint:rgba(239,231,218,.38);--serif:"Instrument Serif",Georgia,serif}
+/* Fight-Night Broadcast. Every comparison is a red corner against a blue corner, mirrored across a centre
+   spine, the way a fight broadcast draws a tale of the tape. Graphite ground, flat slabs, hairlines, square
+   corners. Archivo at several widths: condensed and heavy for names and figures, normal width for the
+   interface. Gold only marks a state: champion, live, the model's lean. */
+:root{color-scheme:dark;--bg:#121419;--side:#0c0e12;--card:#1b1e25;--raise:#252932;--well:#16191f;--line:#2a2f38;--line2:#3b414c;
+ --ink:#f1efe9;--mute:#a9aeb8;--faint:#878d98;--red:#d7262e;--redt:#ff6a6e;--blue:#3a74ec;--bluet:#93b5ff;--gold:#e0a526;
+ --dur:.45s;--ease:cubic-bezier(.16,1,.3,1);--bone:var(--ink);--ver:var(--redt);--green:var(--bg)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--bone);font:14px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+html{scrollbar-color:var(--line2) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;caret-color:var(--red)}
+::selection{background:var(--red);color:#fff}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--ver);outline-offset:2px}
-.serif{font-family:var(--serif);font-weight:400}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.ch h3{margin:0;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center}
-.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px}.seg button{padding:5px 10px;border-radius:7px;font-size:12px;font-weight:500;color:var(--mute)}.seg button.on{background:rgba(239,231,218,.1);color:var(--bone)}
-.scroll{overflow-x:auto}.muted{color:var(--mute)}.faint{color:var(--faint)}.ver{color:var(--ver)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+em{font-style:normal}
+.serif,.cond{font-stretch:72%;font-weight:700;letter-spacing:0;line-height:1.05}
+h3{font-stretch:75%;font-weight:750;font-size:21px;line-height:1.1}
+.card{background:var(--card);padding:20px 22px}
+h3 .muted{font-stretch:100%;font-weight:400;letter-spacing:0}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.ch h3{margin:0;display:flex;gap:10px;align-items:center}
+.seg{display:inline-flex;gap:4px}.seg button{padding:6px 12px;border:1px solid var(--line2);border-radius:2px;font-size:13px;font-weight:500;color:var(--mute);transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink);background:var(--raise)}.seg button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.scroll{overflow-x:auto}.muted{color:var(--mute)}.faint{color:var(--faint)}.ver{color:var(--redt)}.blu{color:var(--bluet)}
+.lk{color:var(--mute);font-size:13px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.lk:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-/* Background: one soft, liquid white blob that trails the cursor (decoration only). It stretches in the
-   direction it moves and its outline keeps slowly changing. Not shown on touch screens or for visitors
-   who ask for reduced motion. */
-.app{position:relative;z-index:1}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
+/* Background: one soft, liquid blob that trails the cursor (decoration only). It stretches in the direction
+   it moves and its outline keeps slowly changing. Not shown on touch screens or for visitors who ask for
+   reduced motion. */
 .blob{position:fixed;left:0;top:0;z-index:0;width:380px;height:380px;pointer-events:none;opacity:0;transition:opacity .8s ease;will-change:transform}
-.blob i{position:absolute;inset:0;background:radial-gradient(circle at 42% 40%,rgba(239,231,218,.11),rgba(239,231,218,.04) 55%,rgba(239,231,218,0) 72%);
+.blob i{position:absolute;inset:0;background:radial-gradient(circle at 42% 40%,rgba(241,239,233,.08),rgba(241,239,233,.03) 55%,rgba(241,239,233,0) 72%);
  filter:blur(26px);border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:goo 9s ease-in-out infinite alternate}
 @keyframes goo{0%{border-radius:42% 58% 63% 37%/45% 41% 59% 55%;transform:rotate(0)}
  33%{border-radius:63% 37% 41% 59%/58% 62% 38% 42%;transform:rotate(60deg)}
  66%{border-radius:36% 64% 52% 48%/38% 55% 45% 62%;transform:rotate(-40deg)}
  100%{border-radius:55% 45% 37% 63%/62% 38% 62% 38%;transform:rotate(20deg)}}
-aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.ws{display:flex;gap:10px;align-items:center;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:12px;background:rgba(239,231,218,.04);margin-bottom:8px}
-.mk{width:30px;height:30px;border-radius:8px;background:var(--ver);display:grid;place-items:center;font:italic 22px var(--serif)}
-.grp{font-size:11px;font-weight:500;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding:14px 12px 6px}
-.nav{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--mute);font-size:14px;text-decoration:none;border:1px solid transparent}
-.nav:hover{background:rgba(239,231,218,.04);color:var(--bone)}.nav.on{background:rgba(239,231,218,.08);border-color:var(--line);color:var(--bone);font-weight:500}
-.nav svg{width:17px;height:17px;flex:none}.nav .sp{flex:1}.cnt{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
-.ev{display:flex;gap:12px;align-items:center;padding:7px 10px;border-radius:10px;cursor:pointer}.ev:hover{background:rgba(239,231,218,.04)}
-.dt{width:38px;height:40px;border-radius:8px;border:1px solid rgba(239,231,218,.12);display:grid;place-items:center;align-content:center;line-height:1.1;flex:none}.dt small{font-size:9px;letter-spacing:.08em;color:var(--mute)}.dt b{font-size:15px;font-weight:600}
-.ev.next .dt{background:var(--ver);border-color:var(--ver)}.ev.next .dt small{color:var(--bone)}
-.ec{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(239,231,218,.04);display:grid;gap:13px}
-.ec.live{border-color:rgba(232,57,43,.5);background:linear-gradient(180deg,rgba(232,57,43,.22),rgba(232,57,43,.04))}
-.live-b{display:inline-flex;align-items:center;gap:6px;background:var(--ver);border-radius:20px;padding:3px 9px 3px 8px;font-size:11px;font-weight:600;letter-spacing:.1em}
-.live-b i{width:7px;height:7px;border-radius:50%;background:var(--bone);box-shadow:0 0 8px var(--bone);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cd div{background:rgba(239,231,218,.05);border-radius:8px;text-align:center;padding:7px 0 6px}.cd b{display:block;font:22px/1 var(--serif)}.cd small{font-size:10px;color:var(--faint)}
-.rds{display:flex;gap:3px}.rds span{flex:1;height:4px;border-radius:2px;background:rgba(239,231,218,.15)}.rds span.d{background:var(--bone)}
-.btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:9px 14px;border-radius:10px;font-weight:500;font-size:13px}
-.btn.bone{background:var(--bone);color:var(--green)}.btn.red{background:var(--ver);color:var(--bone)}.btn.ghost{border:1px solid var(--line);background:rgba(239,231,218,.04)}a.btn{text-decoration:none}a.btn.ghost{color:var(--bone)}
-main{padding:22px 32px 48px;display:grid;gap:24px;align-content:start}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.crumb{display:flex;gap:10px;align-items:center;color:var(--mute)}.crumb b{color:var(--bone);font-weight:500}
-.acts{display:flex;gap:10px;align-items:center}.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(239,231,218,.04);display:grid;place-items:center;position:relative}
-.ib svg{width:17px}.av{width:40px;height:40px;border-radius:50%;background:var(--bone);color:var(--green);display:grid;place-items:center;font-weight:600;font-size:13px}
-.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.ttl small{color:var(--mute);font-size:13px}.ttl h1{margin:6px 0 0;font:400 clamp(38px,5vw,60px)/1 var(--serif);letter-spacing:-.01em}.ttl h1 em{color:var(--ver)}
-@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:12px;gap:6px;border-right:0;border-bottom:1px solid var(--line)}aside .grp,aside .ev,aside .ec,aside .srch,aside .xtra{display:none}.ws{margin:0;flex:none}.nav{flex:none}main{padding:18px 16px 40px}}
+aside{background:var(--side);border-right:1px solid var(--line);padding:20px 0 14px;display:flex;flex-direction:column;gap:1px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.ws{display:block;padding:0 20px 18px;text-decoration:none}
+.wm{font-stretch:62%;font-weight:900;font-size:31px;line-height:.9;letter-spacing:.01em}.wm b{color:var(--red);font-weight:900}
+.srch{margin:0 14px 10px;border:1px solid var(--line);border-radius:2px;padding:8px 10px!important}.srch:focus-within{border-color:var(--line2)}
+.grp{font-size:12.5px;color:var(--faint);padding:18px 20px 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:9px 20px;color:var(--mute);font-size:14.5px;text-decoration:none;transition:background .15s,color .15s}
+.nav:hover{color:var(--ink);background:#15181d}.nav.on{color:var(--ink);background:var(--raise);font-weight:600}.nav.on svg{color:var(--redt)}
+.nav svg{width:18px;height:18px;flex:none}.nav .sp{flex:1}.cnt{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.ev{display:flex;gap:12px;align-items:center;padding:7px 20px;cursor:pointer}.ev:hover{background:#15181d}
+.dt{width:40px;height:42px;border:1px solid var(--line2);border-radius:2px;display:grid;place-items:center;align-content:center;line-height:1.05;flex:none}
+.dt small{font-size:11px;color:var(--mute)}.dt b{font-stretch:75%;font-size:19px;font-weight:800}
+.ev.next .dt{background:var(--red);border-color:var(--red)}.ev.next .dt small{color:#fff}
+.ec{margin:auto 14px 8px;border:1px solid var(--line);background:var(--card);padding:16px;display:grid;gap:12px}
+.ec.live{border-color:var(--red);background:#2a1619}
+.live-b{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:2px;padding:3px 8px;font-size:12.5px;font-weight:700}
+.live-b i{width:7px;height:7px;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.cd div{background:var(--bg);text-align:center;padding:8px 0 6px}
+.cd b{display:block;font-stretch:70%;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.cd small{font-size:11.5px;color:var(--faint)}
+.rds{display:flex;gap:3px}.rds span{flex:1;height:4px;background:var(--line2)}.rds span.d{background:var(--ink)}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:9px 16px;border-radius:2px;font-weight:600;font-size:13.5px;transition:background .15s,border-color .15s}
+.btn.bone{background:var(--ink);color:var(--bg)}.btn.bone:hover{background:#fff}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#e3303a}
+.btn.ghost{border:1px solid var(--line2);color:var(--ink)}.btn.ghost:hover{background:var(--raise);border-color:#4b525e}
+a.btn{text-decoration:none}
+main{padding:0 36px 56px;display:grid;gap:26px;align-content:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:60px;margin:0 -36px;padding:12px 36px;border-bottom:1px solid var(--line);font-size:13.5px}
+.crumb{color:var(--mute)}.crumb b{color:var(--ink);font-weight:700;font-size:15px}
+.strip{display:flex;gap:4px 22px;flex-wrap:wrap;color:var(--mute)}
+.ib{width:36px;height:36px;border:1px solid var(--line2);border-radius:2px;display:grid;place-items:center;background:var(--card)}.ib svg{width:16px;height:16px}.ib:hover{background:var(--raise)}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:6px}
+.dek{margin:8px 0 0;color:var(--mute);font-size:14px;max-width:72ch}
+.ttl h1{margin:0;font-stretch:66%;font-weight:800;font-size:clamp(40px,4.6vw,62px);line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible;padding:12px 12px 10px;gap:2px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+ aside .grp,aside .ev,aside .ec,aside .srch,aside .xtra{display:none}.ws{padding:0 4px 8px;flex:1 0 100%}.wm{font-size:24px}.nav{flex:none;gap:6px;padding:6px 10px;font-size:13.5px}aside .nav svg{display:none}aside a.nav.xtra{display:flex}
+ main{padding:0 16px 40px}.top{margin:0 -16px;padding:10px 16px}}
 </style>
 <div class="blob" aria-hidden="true"><i></i></div>
 <div class="app">
 <aside>
-  <div class="ws"><div class="mk">O</div><div style="flex:1"><div class="serif" style="font-size:21px;line-height:1.1">Octagon IQ</div><div class="faint" style="font-size:11px">Fight analytics</div></div></div>
-  <label class="srch nav" style="cursor:text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search fighters" style="background:none;border:0;outline:0;width:100%;font-size:14px"></label>
-  <div class="grp">Analyze</div>
-  <nav id="nav" style="display:contents"></nav>
+  <a class="ws" href="#overview" aria-label="Octagon IQ: overview"><span class="wm">OCTAGON <b>IQ</b></span></a>
+  <label class="srch nav" style="cursor:text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search fighters" aria-label="Search fighters" style="background:none;border:0;outline:0;width:100%;font-size:14px"></label>
+  <nav id="nav" style="display:contents" aria-label="Pages"></nav>
   <div class="grp">Upcoming events</div>
   <div id="events"></div>
-  <a class="ev xtra muted" href="https://www.ufc.com/events" style="font-size:12.5px;text-decoration:none;padding-left:12px">Full schedule →</a>
+  <a class="ev xtra muted" href="https://www.ufc.com/events" style="font-size:13px;text-decoration:none">Full schedule →</a>
   <div class="ec" id="ec"></div>
-  <a class="nav xtra" href="#options" data-r="options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Preferences</a>
+  <a class="nav xtra" href="#options" data-r="options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Preferences</a>
 </aside>
 <main>
-  <div class="top"><div class="crumb" id="crumb"></div><div class="acts"><button class="ib" aria-label="Search" onclick="document.getElementById('q').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg></button><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--ver)"></i></div><div class="av">DB</div></div></div>
-  <div id="view" style="display:grid;gap:24px"></div>
-  <p class="faint" id="foot" style="font-size:12px;margin:0">Loading data…</p>
+  <div class="top"><div class="crumb" id="crumb"></div><div class="strip" id="strip"></div></div>
+  <div id="view" style="display:grid;gap:26px;container-type:inline-size"></div>
+  <p class="faint" id="foot" style="font-size:12.5px;margin:0">Loading data…</p>
 </main>
 </div>
-
 <style>
-.hero{position:relative;background:var(--hero);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:500px;display:grid;grid-template-columns:220px 1fr 220px;gap:24px;padding:28px 32px}
-.bign{position:absolute;inset:18px 0 auto;text-align:center;font:400 clamp(56px,7.2vw,104px)/1 var(--serif);opacity:.12;white-space:nowrap;pointer-events:none}
-.ports{position:absolute;inset:30px 0 0;display:flex;justify-content:center;gap:12px;pointer-events:none}
-.port{width:min(30%,360px);border-radius:18px 18px 0 0;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(239,231,218,.06),transparent 75%)}
-.port img{width:100%;height:100%;object-fit:cover}.port .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 180px var(--serif);opacity:.18}
-.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(23,62,50,.92) 55%,var(--hero));pointer-events:none}
-.side{position:relative;z-index:1;align-self:center}.side h4{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(239,231,218,.75);display:flex;gap:8px;align-items:center}
-.side h4 i{width:8px;height:8px;border-radius:50%}.side.r h4{justify-content:flex-end}
-.kv{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(239,231,218,.14)}.kv span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.kv b{font-weight:500}
-.mid{position:relative;z-index:1;align-self:end;text-align:center;display:grid;justify-items:center;gap:12px}
-.mid .lab{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(239,231,218,.65)}
-.pct{display:flex;align-items:center;gap:26px;font:400 clamp(56px,7vw,84px)/1 var(--serif)}.pct i{width:1px;height:56px;background:rgba(239,231,218,.25)}
-.sbar{display:flex;gap:3px;width:min(440px,100%)}.sbar span{height:6px;border-radius:3px;transition:flex-grow .5s}
-.photo{position:absolute;top:16px;right:16px;z-index:2;font-size:12px}
-@media(max-width:1000px){.hero{grid-template-columns:1fr;min-height:0}.ports{display:none}.bign{display:none}.side.r h4{justify-content:flex-start}.mid{order:-1}.hero::after{display:none}}
-.bouts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.bout{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;transition:transform .15s}.bout:hover{transform:translateY(-2px)}
-.bout .tg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}.bout .tg b{font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.bout .nm{font:22px/1.1 var(--serif)}.bout .nm em{opacity:.7}
-.mb{display:flex;gap:2px}.mb span{height:4px;border-radius:2px}
-.bout .ps{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500}
-.bout.on{background:var(--bone);color:var(--green)}.bout.on .tg{color:rgba(15,55,43,.6)}
-@media(max-width:1000px){.bouts{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
-.g3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+/* ---------- the tape: red half, centre spine, blue half, mirrored rows ---------- */
+.tape{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px) minmax(0,1fr);background:var(--card)}
+.th{display:flex;gap:20px;align-items:flex-end;padding:22px 24px 20px;border-top:4px solid var(--red);min-height:236px}
+.th.b{flex-direction:row-reverse;text-align:right;border-top-color:var(--blue)}
+.tph{position:relative;width:152px;height:190px;flex:none;overflow:hidden;background:#1d2027}
+.tph .duo .ini{left:50%;top:50%;translate:-50% -50%;font-size:64px}
+.tid{display:grid;gap:8px}
+.tnm{font-stretch:62%;font-weight:850;font-size:clamp(26px,calc((50cqi - 380px)/(var(--n,8)*.5)),60px);line-height:.88;text-transform:uppercase}
+.tnm small{display:block;font-size:max(.36em,14px);font-weight:700;line-height:1.1;margin-bottom:2px;color:var(--mute)}
+.tnk{font-size:15px;color:var(--ink);text-wrap:balance}.trec{font-size:13.5px;color:var(--mute)}
+.tsp{background:var(--well);border-top:4px solid var(--line2);padding:22px 20px 18px;display:grid;align-content:end;gap:10px;text-align:center}
+.tlab{font-size:13px;color:var(--mute)}
+.tpct{display:flex;justify-content:space-between;align-items:baseline;font-stretch:64%;font-weight:850;font-size:66px;line-height:.9;font-variant-numeric:tabular-nums}
+.tpct small{font-size:.38em;font-weight:700;margin-left:2px}.tpct .r{color:var(--redt)}.tpct .b{color:var(--bluet)}
+.split{display:flex;gap:2px;height:10px}.split i{background:var(--red);transform-origin:right}.split u{background:var(--blue);transform-origin:left}
+.split i,.split u{animation:grow var(--dur) var(--ease) backwards .06s}
+@keyframes grow{from{transform:scaleX(0)}}
+.tpick{font-size:14px}.tpick b{font-weight:700}
+.tmeta{font-size:12.5px;color:var(--faint)}
+.trows{grid-column:1/-1;border-top:1px solid var(--line)}.tft{grid-column:1/-1;display:flex;justify-content:flex-end;padding:10px 24px;border-top:1px solid var(--line);font-size:13px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px) minmax(0,1fr);padding:9px 24px;border-bottom:1px solid var(--line);font-size:16px;font-variant-numeric:tabular-nums}
+.trow:last-child{border-bottom:0}.trow span small{display:block;margin-top:2px;font-size:12px;color:var(--faint)}.trow span{text-align:center;color:var(--mute);font-size:13.5px;align-self:center}
+.trow b{font-weight:500;color:var(--mute)}.trow b:last-child{text-align:right}.trow b.w{font-weight:750;color:var(--ink)}
+@container (max-width:980px){.tape{grid-template-columns:1fr 1fr}.tsp{grid-column:1/-1;order:-1;border-top:0}
+ .th{flex-direction:column;align-items:flex-start;min-height:0;padding:16px}.th.b{flex-direction:column;align-items:flex-end}.tph{width:104px;height:130px}
+ .tnm{font-size:clamp(22px,calc((50cqi - 36px)/(var(--n,8)*.5)),48px)}
+ .trow{grid-template-columns:1fr auto 1fr;gap:10px;padding:9px 16px;font-size:14.5px}}
+/* bout strip */
+.bouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:2px}
+.bout{text-align:left;background:var(--card);padding:12px 14px;display:grid;gap:8px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.bout:hover{background:var(--raise)}.bout.on{border-color:var(--ink);background:var(--raise)}
+.bout .tg{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}.bout .tg b{font-weight:500}
+.bout .nm{font-stretch:70%;font-weight:750;font-size:19px;line-height:1.02}.bout .nm em{color:var(--mute)}
+.mb{display:flex;gap:2px}.mb span{height:4px}
+.bout .ps{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.g3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:2px}
 @media(max-width:1200px){.g3{grid-template-columns:1fr 1fr}.g3>:first-child{grid-column:1/-1}}@media(max-width:700px){.g3{grid-template-columns:1fr}}
 .fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.call{display:flex;gap:10px;align-items:center;background:rgba(232,57,43,.1);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px}.call i{width:7px;height:7px;border-radius:50%;background:var(--ver);flex:none}
-.leg{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}.leg span{display:flex;gap:10px;align-items:center}.leg i{width:10px;height:10px;border-radius:3px}
+.call{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line2);padding:12px 14px;margin-top:14px;font-size:13.5px}
+.call i{display:none}
+.leg{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}.leg span{display:flex;gap:10px;align-items:center}.leg i{width:10px;height:10px}
 .mk2{padding-top:14px;border-top:1px solid var(--line);display:grid;gap:9px;margin-top:14px}
-.dots{display:flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(239,231,218,.1)}
-.pill{font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap}
-table{width:100%;border-collapse:collapse}th{font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 10px}td{padding:13px 10px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:3px}.dots i{width:10px;height:10px;background:var(--line)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 8px;border-radius:2px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th{font-size:12.5px;font-weight:500;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}td{padding:12px 10px;border-top:1px solid var(--line)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cmp{display:flex;gap:6px;align-items:center}.cmp>div{flex:1;height:6px;border-radius:3px;background:rgba(239,231,218,.05);display:flex}.cmp>div:first-child{justify-content:flex-end}.cmp span{height:6px;border-radius:3px}
-tr.click{cursor:pointer}tr.click:hover td{background:rgba(239,231,218,.03)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi{padding:18px 20px}.kpi small{font-size:12px;color:var(--mute)}.kpi b{display:block;font:400 34px/1.1 var(--serif);margin:6px 0 2px}
-@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fc{text-align:left;display:grid;gap:10px}.fc:hover{border-color:rgba(239,231,218,.25)}
-.sk{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;font-size:12px}.sk div{height:4px;border-radius:2px;background:rgba(239,231,218,.08)}.sk span{display:block;height:4px;border-radius:2px;background:var(--bone)}
+.cmp{display:flex;gap:4px;align-items:center}.cmp>div{flex:1;height:6px;background:#20242c;display:flex}.cmp>div:first-child{justify-content:flex-end}.cmp span{height:6px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--raise)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card)}
+.kpis>.kpi{background:none;padding:18px 22px;border-left:1px solid var(--line)}.kpis>.kpi:first-child{border-left:0}
+.kpi small{font-size:13px;color:var(--mute)}.kpi b{display:block;font-stretch:66%;font-weight:800;font-size:44px;line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis>.kpi:nth-child(3){border-left:0}.kpis>.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+.sk{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;font-size:12.5px}.sk div{height:5px;background:#20242c}.sk span{display:block;height:5px;background:var(--ink)}
+/* ---------- Betting: each fighter's price, what it needs, and the model's chance ---------- */
+.bets{display:grid;gap:2px}
+.bet{background:var(--card)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px) minmax(0,1fr)}
+.bf{padding:16px 20px 18px;display:grid;gap:4px;align-content:start;border-top:3px solid var(--red)}
+.bf.b{text-align:right;justify-items:end;border-top-color:var(--blue)}.bf.lean{background:#211e16}
+.bn{font-stretch:66%;font-weight:800;font-size:27px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.bo{display:flex;align-items:baseline;gap:10px;margin-top:6px;font-stretch:75%;font-weight:800;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.bf.b .bo{flex-direction:row-reverse}.bo small{font-stretch:100%;font-size:12.5px;font-weight:500;color:var(--mute)}
+.bl{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}.bl b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;margin-top:8px;border:1px solid var(--gold);color:var(--gold);font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:2px;width:fit-content;max-width:100%;text-wrap:balance}
+.bsp{background:var(--well);padding:14px 18px;display:grid;gap:12px;align-content:center;border-top:3px solid var(--line2)}
+.b2{display:grid;gap:5px}.b2 .lv{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}.b2 .lv span{color:var(--mute)}
+.bnone{font-size:12.5px;color:var(--faint);text-align:center}
+.bsum{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;background:var(--card);padding:16px 22px}
+.bsum b{font-stretch:70%;font-weight:800;font-size:24px}
+@container (max-width:700px){.bgr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bsp{grid-column:1/-1;order:3}.bf{padding:14px}.bn{font-size:21px}.bo{font-size:29px}.bh{padding:10px 14px}}
 /* ---------- Fighters page: a character-select roster ----------
-   Slanted champion panels with their names above, then every fighter A-Z. Photos in their own colours. */
+   Slanted champion panels with their names above, then every fighter A-Z. Photos in their own colours;
+   former fighters in greyscale. */
 .sel{--ph:clamp(340px,58vh,540px);display:flex;gap:12px;perspective:1400px;margin:10px 0 30px;padding:0 calc(var(--ph)*.065);
  transform:translateY(calc(var(--sy,0)*.18px));opacity:calc(1 - var(--sy,0)/900)}
 .sel[hidden]{display:none}
 .cp{--rx:0deg;--ry:0deg;position:relative;flex:1 1 0;min-width:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;
- transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
+ transition:flex-grow .6s var(--ease);animation:wipe .6s var(--ease) backwards;animation-delay:calc(var(--i)*50ms)}
 .cp:hover,.cp:focus-visible{flex-grow:3.2;outline:0}
-.cp .cap{height:74px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;translate:calc(var(--ph)*.06) 0;padding-right:4px}
-.cp .cap i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.12em;color:#c9d2cc;white-space:nowrap}
-.cp .cap i em{font-style:normal;color:#ff6a5c;display:none}
-.cp .cap b{font:400 21px/1.05 var(--serif);color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.cp .cap b small{font-size:.62em;color:#c9d2cc;display:none}
-.cp .cap s{text-decoration:none;font-size:12px;color:#c9d2cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;margin-top:3px}
+.cp .cap{container-type:inline-size;height:104px;display:grid;grid-template-rows:minmax(0,1fr) 38px;min-width:0;translate:calc(var(--ph)*.06) 0;padding-right:4px}
+.cp .cap .cd{display:block;padding-top:6px;min-width:0}
+.cp .cap i{display:block;font-style:normal;font-size:11.5px;font-weight:500;font-stretch:87.5%;line-height:1.15;color:var(--mute);text-wrap:balance}
+.cp .cap i em{color:var(--gold);display:none}
+.cp .cap b{font-stretch:64%;font-weight:800;font-size:min(24px,calc(100cqi/(var(--n)*.56)));line-height:1;color:var(--ink);align-self:end;text-transform:uppercase}
+.cp .cap b small{font-size:.6em;color:var(--mute);display:none}
+.cp .cap s{text-decoration:none;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;margin-top:3px}
 .cp:hover .cap i em,.cp:focus-visible .cap i em,.cp:hover .cap s,.cp:focus-visible .cap s{display:inline}
 .cp:hover .cap s,.cp:focus-visible .cap s{display:block}
-.cp:hover .cap b,.cp:focus-visible .cap b{font-size:28px}.cp:hover .cap b small,.cp:focus-visible .cap b small{display:inline}
-.cp .pan{position:relative;height:var(--ph);border-radius:16px;overflow:hidden;border:2px solid rgba(239,231,218,.12);background:#0c2d23;
+.cp:hover .cap b,.cp:focus-visible .cap b{font-size:32px}.cp:hover .cap b small,.cp:focus-visible .cap b small{display:inline}
+.cp .pan{position:relative;height:var(--ph);border-radius:3px;overflow:hidden;border:2px solid var(--line2);background:#1d2027;
  transform:skewX(-7deg) rotateX(var(--rx)) rotateY(var(--ry));transition:border-color .3s,box-shadow .3s,transform .25s ease-out}
-.cp:hover .pan,.cp:focus-visible .pan{border-color:var(--bone);box-shadow:0 22px 60px rgba(0,0,0,.5)}
+.cp:hover .pan,.cp:focus-visible .pan{border-color:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+@container (max-width:820px){.sel{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-bottom:12px}.cp{flex:0 0 96px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:240px}}
 .cp .ph{position:absolute;inset:0 calc(var(--ph)*-.066);transform:skewX(7deg)}
-.belt{display:inline-block;background:var(--ver);color:var(--bone);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:5px}
-.duo{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#2a5d50,#0f372b 60%,#081f19)}
+.belt{display:inline-block;background:var(--gold);color:#17130a;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:2px}
+.duo{position:absolute;inset:0;background:#1d2027}
 .duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .duo img.ok{opacity:1}
-.fk .duo::after,.fsh-pic .duo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,31,24,0) 62%,rgba(7,31,24,.7))}
-.duo .ini{position:absolute;left:12%;top:9%;font:400 clamp(26px,32%,64px)/1 var(--serif);color:rgba(239,231,218,.5);letter-spacing:.02em}
-.sil{position:absolute;inset:16% 6% 0;width:88%;height:84%;color:rgba(239,231,218,.3)}
+.fk .duo::after,.fsh-pic .duo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,25,0) 62%,rgba(18,20,25,.72))}
+.duo .ini{position:absolute;left:12%;top:9%;font-stretch:66%;font-weight:800;font-size:clamp(26px,32%,64px);line-height:1;color:rgba(241,239,233,.45)}
+.sil{position:absolute;inset:16% 6% 0;width:88%;height:84%;color:rgba(241,239,233,.22)}
 .sil.sw{scale:-1 1}
 .fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.fsearch{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(239,231,218,.04)}
+.fsearch{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:2px;padding:11px 14px;background:var(--card)}
 .fsearch input{flex:1;background:none;border:0;outline:0;font-size:16px}
-.fsearch:focus-within{border-color:rgba(239,231,218,.35)}
-.az{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:2px;padding:12px 0 14px;background:linear-gradient(var(--bg) 75%,rgba(7,31,24,0))}
-.az button{min-width:23px;padding:4px 0;border-radius:6px;font-size:12.5px;font-weight:500;color:var(--mute)}
-.az button:hover{background:rgba(239,231,218,.08);color:var(--bone)}.az button:disabled{opacity:.25;cursor:default;background:none}
+.fsearch:focus-within{border-color:var(--mute)}
+.az{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.az button{min-width:26px;padding:5px 0;border-radius:2px;font-size:13px;font-weight:600;color:var(--mute)}
+.az button:hover{background:var(--raise);color:var(--ink)}.az button:disabled{opacity:.3;cursor:default;background:none}
+.gw{margin-left:auto;display:flex;gap:14px;align-items:baseline;font-size:12.5px;color:var(--faint)}.gw b{font-stretch:72%;font-weight:750;font-size:16px;color:var(--ink)}
 .lsec{content-visibility:auto;contain-intrinsic-size:auto 640px;scroll-margin-top:60px}
-.lt{display:flex;align-items:baseline;gap:16px;margin:30px 0 14px}.lt b{font:400 64px/.85 var(--serif)}.lt i{flex:1;height:1px;background:var(--line)}.lt small{color:var(--faint)}
+.lt{display:flex;align-items:baseline;gap:16px;margin:30px 0 14px}.lt b{font-stretch:62%;font-weight:900;font-size:72px;line-height:.8}.lt i{flex:1;height:1px;background:var(--line)}.lt small{color:var(--faint)}
 .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px;perspective:1100px}
 .fk{--rx:0deg;--ry:0deg;padding:0;text-align:left;display:grid;gap:9px;align-content:start;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
 .lsec:not(.in) .fk{opacity:0}
-.lsec.in .fk{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j)*28ms)}
-.fk .pic{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);transform:skewX(-5deg);background:#0c2d23;
- transition:border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.lsec.in .fk{animation:wipe .5s var(--ease) backwards;animation-delay:calc(var(--j)*24ms)}
+.fk .pic{position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;border:1px solid var(--line);transform:skewX(-5deg);background:#1d2027;
+ transition:border-color .3s,translate .4s var(--ease),box-shadow .4s}
 .fk .pic .in{position:absolute;inset:0 -6.5%;transform:skewX(5deg)}
-.fk:hover .pic,.fk:focus-visible .pic{translate:0 -7px;border-color:rgba(239,231,218,.55);box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.fk.isch .pic{border-color:rgba(232,57,43,.6)}
+.fk:hover .pic,.fk:focus-visible .pic{translate:0 -7px;border-color:rgba(241,239,233,.6);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.fk.isch .pic{border-color:var(--gold)}
 .fk .pic .belt{position:absolute;top:8px;right:14px;z-index:3;transform:skewX(5deg)}
-.fk .pic .fst{position:absolute;left:14px;bottom:9px;z-index:3;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transform:skewX(5deg)}
-.fk .fnm{font:400 20px/1.05 var(--serif)}.fk small{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
-.fk.old .fnm{color:rgba(239,231,218,.8)}
-@keyframes rise{from{opacity:0;translate:0 26px}}
+.fk .pic .fst{position:absolute;left:14px;bottom:9px;z-index:3;font-size:11.5px;color:var(--mute);transform:skewX(5deg)}
+.fk .fnm{font-stretch:72%;font-weight:700;font-size:19px;line-height:1.05}.fk small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.fk.old .fnm{color:var(--mute)}.fk.old .duo img{filter:grayscale(1)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
 .fsh{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-.fsh-pic{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid rgba(239,231,218,.2);
+.fsh-pic{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;border:2px solid var(--line2);
  transform:perspective(900px) skewX(-5deg) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
 .fsh-pic .in{position:absolute;inset:0 -6.5%;transform:skewX(5deg)}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.sgrid div{background:rgba(239,231,218,.05);border-radius:10px;padding:9px 12px}.sgrid b{display:block;font:400 24px/1.1 var(--serif)}.sgrid small{font-size:11px;color:var(--mute)}
-@media (max-width:640px){.fsh{grid-template-columns:1fr}.fsh-pic{max-width:220px}.sel{--ph:300px;gap:10px;padding:0 14px 10px 30px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.cp{flex:0 0 84px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:220px}.cp .cap b{font-size:17px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fname{font-stretch:64%;font-weight:850;font-size:46px;line-height:.92;text-transform:uppercase;margin-top:8px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
+.sgrid div{background:var(--bg);padding:9px 12px}.sgrid b{display:block;font-stretch:70%;font-weight:750;font-size:24px;line-height:1.1}.sgrid small{font-size:12px;color:var(--mute)}
+@media (max-width:640px){.fsh{grid-template-columns:1fr}.fsh-pic{max-width:220px}.fname{font-size:36px}.sel{--ph:300px;gap:10px;padding:0 14px 10px 30px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.cp{flex:0 0 84px;scroll-snap-align:center}.cp:hover,.cp:focus-visible{flex-basis:220px}.cp .cap b{font-size:min(18px,calc(100cqi/(var(--n)*.56)))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gw{display:none}}
 /* VS: two fighters side by side */
-.vsbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:14px;background:#163a2f;border:1px solid rgba(232,57,43,.55);box-shadow:0 16px 40px rgba(0,0,0,.5);font-size:13.5px;max-width:calc(100vw - 32px)}
-.vsbar b{font-weight:600}
-.vs-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:end;margin-top:28px}
+.vsbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:2px;background:var(--raise);border:1px solid var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.5);font-size:13.5px;max-width:calc(100vw - 32px)}
+.vsbar b{font-weight:700}
+.vs-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:end;margin-top:22px}
 .vs-top .fsh-pic{width:100%;max-width:200px}.vs-top>.r{text-align:right}.vs-top>.r .fsh-pic{margin-left:auto}
-.vs-x{font:italic 400 56px/1 var(--serif);color:var(--ver);align-self:center;padding:0 4px}
-.vs-n{font:400 28px/1.05 var(--serif);margin-top:12px}
-.vs-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(239,231,218,.1)}
-.vs-row span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center}
-.vs-row b{font-weight:400;font-size:15px;color:rgba(239,231,218,.72)}.vs-row b:last-child{text-align:right}
-.vs-row b.w{color:var(--bone);font-weight:600}
-.vs-row b.w:first-child::before,.vs-row b.w:last-child::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ver);margin:0 7px 2px}
-input.lnk{flex:1 1 240px;background:rgba(239,231,218,.05);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.vs-top>div:first-child .fsh-pic{border-top:4px solid var(--red)}.vs-top>.r .fsh-pic{border-top:4px solid var(--blue)}
+.vs-x{font-stretch:62%;font-weight:900;font-size:60px;line-height:1;color:var(--faint);align-self:center;padding:0 4px}
+.vs-n{font-stretch:64%;font-weight:850;font-size:30px;line-height:.95;margin-top:12px;text-transform:uppercase}
+.vs-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.vs-row span{font-size:13px;color:var(--mute);text-align:center}
+.vs-row b{font-weight:500;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}.vs-row b:last-child{text-align:right}
+.vs-row b.w{color:var(--ink);font-weight:700}
+.vs-row b.w:first-child::before,.vs-row b.w:last-child::after{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);margin:0 7px 2px}
+input.lnk{flex:1 1 240px;background:var(--bg);border:1px solid var(--line2);border-radius:2px;padding:9px 12px;font-size:13px}
 /* your picks on the fight card */
-.pk{display:flex;gap:4px}.pk button{padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:12.5px;white-space:nowrap;color:rgba(239,231,218,.8)}
-.pk button:hover:not(:disabled){border-color:rgba(239,231,218,.45);color:var(--bone)}
-.pk button.on{background:var(--bone);color:var(--green);border-color:var(--bone);font-weight:600}
+.pk{display:flex;gap:4px}.pk button{padding:6px 10px;border-radius:2px;border:1px solid var(--line2);font-size:13px;white-space:nowrap;color:var(--mute)}
+.pk button:hover:not(:disabled){border-color:var(--mute);color:var(--ink)}
+.pk button.on[data-pk=red]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.pk button.on[data-pk=blue]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 .pk button:disabled{cursor:default;opacity:.55}.pk button.on:disabled{opacity:1}
-@media (max-width:640px){.vs-x{font-size:36px}.vs-n{font-size:20px}.vs-top{gap:8px}.vsbar{bottom:14px;font-size:12.5px}}
-.modal{position:fixed;inset:0;background:rgba(3,14,10,.7);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}.modal .card{width:min(720px,100%);max-height:90vh;overflow:auto;position:relative}
-input.odd{width:84px;background:rgba(239,231,218,.05);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;text-align:right}
-.steps{display:grid;gap:0}.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}.step i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(239,231,218,.3);flex:none;display:grid;place-items:center;font-size:11px;font-style:normal}
-.step.done i{background:var(--bone);color:var(--green);border-color:var(--bone)}
-.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}.ps{padding:0 16px 0 0;position:relative}.ps i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;background:var(--green);border:1px solid rgba(239,231,218,.25);position:relative;z-index:1}.ps:not(:last-child)::before{content:"";position:absolute;top:15px;left:30px;right:0;height:1px;background:rgba(239,231,218,.18)}.ps:first-child i{background:var(--ver);border-color:var(--ver)}
+@media (max-width:640px){.vs-x{font-size:36px}.vs-n{font-size:21px}.vs-top{gap:8px}.vsbar{bottom:14px;font-size:12.5px}}
+.modal{position:fixed;inset:0;background:rgba(8,9,12,.8);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}
+.modal .card{width:min(720px,100%);max-height:90vh;overflow:auto;position:relative;border:1px solid var(--line2);padding:26px}
+.x{position:absolute;top:14px;right:14px;z-index:2}
+input.odd{width:84px;background:var(--bg);border:1px solid var(--line2);border-radius:2px;padding:8px;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+input.odd:focus{border-color:var(--mute);outline:0}
+.steps{display:grid;gap:0}.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}
+.step i{width:22px;height:22px;border-radius:2px;border:1px solid var(--line2);flex:none;display:grid;place-items:center;font-size:11.5px;font-style:normal}
+.step i svg{width:13px;height:13px}.step.done i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}.pipe .ps{padding:0 16px 0 0;position:relative}
+.pipe .ps i{width:30px;height:30px;border-radius:2px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line2);position:relative;z-index:1}
+.pipe .ps:not(:last-child)::before{content:"";position:absolute;top:15px;left:30px;right:0;height:1px;background:var(--line2)}.pipe .ps:first-child i{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:1000px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}@media(max-width:560px){.pipe{grid-template-columns:1fr 1fr}}
-.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}@media(max-width:1100px){.g2{grid-template-columns:1fr}}
-.contrib td{padding:10px 8px}.axis{position:relative;height:8px;background:rgba(239,231,218,.04);border-radius:4px}.axis::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(239,231,218,.25)}.axis span{position:absolute;top:0;height:8px;border-radius:4px}
-.eq{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(239,231,218,.05);font-size:13.5px}.eq b{font:400 26px var(--serif)}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2px}@media(max-width:1100px){.g2{grid-template-columns:1fr}}
+.contrib td{padding:10px 8px}.axis{position:relative;height:8px;background:#20242c}.axis::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.axis span{position:absolute;top:0;height:8px}
+.eq{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-top:16px;padding:14px 16px;background:var(--bg);font-size:13.5px}.eq b{font-stretch:70%;font-weight:800;font-size:28px}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tog{width:44px;height:26px;border-radius:13px;background:rgba(239,231,218,.15);position:relative;flex:none}.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--bone);transition:transform .2s}.tog.on{background:var(--ver)}.tog.on::after{transform:translateX(18px)}
+.tog{width:44px;height:24px;border-radius:2px;background:var(--line2);position:relative;flex:none}.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:1px;background:var(--ink);transition:transform .2s var(--ease)}.tog.on{background:var(--red)}.tog.on::after{transform:translateX(20px)}
 </style>
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="card" id="mbody"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -230,12 +292,14 @@ const TP=[["Significant strikes / min",""],["Strike accuracy","%"],["Takedowns /
 const TPK=["sig_str_per_min","str_acc_pct","td_per_15","td_def_pct","sub_att_per_15","finish_rate_pct"];
 const imp=o=>o<0?-o/(-o+100):100/(o+100);
 const fair=odds=>{if(!odds)return null;const a=imp(odds[0]),b=imp(odds[1]);return[a/(a+b)*100,b/(a+b)*100,(a+b-1)*100]};
-const S={bout:0,lab:0,rk:"elo",rkm:"This card",rkd:"",rev:0,lev:0,mf:"Both",sf:"Both",fmt:"us",live:false,photos:{},fq:"",fscope:"Current roster",fdiv:"All divisions"};
+const S={bout:0,bsort:"Card order",lab:0,rk:"elo",rkm:"This card",rkd:"",rev:0,lev:0,mf:"Both",sf:"Both",fmt:"us",live:false,photos:{},fq:"",fscope:"Current roster",fdiv:"All divisions"};
 try{S.fmt=localStorage.getItem("oiq-fmt")||"us"}catch(e){}
 const oddsTxt=o=>S.fmt==="us"?(o>0?"+"+o:"−"+(-o)):(o>0?1+o/100:1+100/-o).toFixed(2);
 const sgn=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1);
-const IC={overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',card:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',predictions:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',fighters:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',market:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',lab:'<path d="M10 2v7.5L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14 9.5V2M8.5 2h7M7 16h10"/>',record:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>'};
-const R=[["overview","Overview"],["card","Fight card"],["predictions","Predictions"],["fighters","Fighters"],["market","Market"],["lab","Model lab"],["record","Track record"]];
+const IC={overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',card:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',predictions:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',fighters:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',market:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',lab:'<path d="M10 2v7.5L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14 9.5V2M8.5 2h7M7 16h10"/>',record:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',betting:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M9 7v10" stroke-dasharray="2 2"/>'};
+const XI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const R=[["overview","Overview"],["card","Fight card"],["predictions","Predictions"],["betting","Betting"],["fighters","Fighters"],["market","Market"],["lab","Model lab"],["record","Track record"]];
 
 // ---------- data: everything shown comes from data/predictions.json (written by `python -m src.export`) ----------
 let D=null,F={},B=[],TEMP=1,EVS="",EVDATE="",DAY0=0,START=0;
@@ -276,21 +340,23 @@ const checkCard=async()=>{clearTimeout(PT);if(!D||typeof cardProgress!=="functio
  if(Date.now()<until&&LEFT!==0)PT=setTimeout(checkCard,18e4)};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&LEFT!==0&&Date.now()-CHECKED>18e4)checkCard()});
 const events=()=>{$("#events").innerHTML=D.upcoming_events.slice(0,3).map((e,i)=>{const[t,h]=e.name.split(/:\s*/),city=e.location.split(",")[0];
- return`<div class="ev ${i?"":"next"}" onclick="location.hash='overview'"><div class="dt"><small>${day(e.date,{month:"short"}).toUpperCase()}</small><b>${day(e.date,{day:"numeric"})}</b></div><div><div style="font-weight:500;font-size:13.5px">${esc(t)}</div><div class="muted" style="font-size:11.5px">${line(h?vs(h):"",i||!h?esc(city):"")}</div></div></div>`}).join("")};
+ return`<div class="ev ${i?"":"next"}" onclick="location.hash='overview'"><div class="dt"><small>${day(e.date,{month:"short"})}</small><b>${day(e.date,{day:"numeric"})}</b></div><div><div style="font-weight:500;font-size:13.5px">${esc(t)}</div><div class="muted" style="font-size:11.5px">${line(h?vs(h):"",i||!h?esc(city):"")}</div></div></div>`}).join("")};
 const when=iso=>new Date(iso).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const strip=()=>{const e=D.event,st=e.start,at=D.sources.odds_fetched_at;
+ $("#strip").innerHTML=[day(EVDATE),esc([e.venue,e.location.split(",")[0]].filter(Boolean).join(", ")),st?esc(`${st.what} ${st.entered}`):"",at?`Odds checked ${when(at)}`:""].filter(Boolean).map(s=>`<span>${s}</span>`).join("")};
 const foot=()=>{const s=D.sources;$("#foot").innerHTML=`Fight data from ufcstats.com through ${day(D.data_status.stats_through,{month:"short",day:"numeric",year:"numeric"})}${D.data_status.backup_events.length?`, later results from Wikipedia through ${day(D.data_through,{month:"short",day:"numeric",year:"numeric"})}`:""} · card from <a href="${esc(s.card)}" style="color:inherit">Wikipedia</a> (CC BY-SA) · odds from <a href="https://www.bestfightodds.com/" style="color:inherit">BestFightOdds</a>${s.odds_fetched_at?`, fetched ${when(s.odds_fetched_at)}`:" (unavailable this update)"} · predictions updated ${when(D.generated_at)}. Analysis only, not betting advice.`};
 // the fight data can fall behind (its source stalled on 22 Nov 2026): say so wherever predictions are shown
 const behind=()=>{const ds=D.data_status||{},m=ds.missing_events||[],bk=ds.backup_events||[],nm=e=>`${vs(e.name.split(/:\s*/).pop())} (${day(e.date,{month:"short",day:"numeric"})})`;
- if(!m.length&&bk.length)return`<div class="call" role="status" style="margin:0 0 18px;background:rgba(239,231,218,.06)"><i></i><span>Detailed fight stats stop at ${day(ds.stats_through,{month:"short",day:"numeric"})}. Results of ${bk.length===1?"1 later event":`${bk.length} later events`} (${bk.map(nm).join(", ")}) come from Wikipedia, so ratings and records include ${bk.length===1?"it":"them"}, but striking and grappling numbers don't yet.</span></div>`;
+ if(!m.length&&bk.length)return`<div class="call" role="status" style="margin:0"><i></i><span>Detailed fight stats stop at ${day(ds.stats_through,{month:"short",day:"numeric"})}. Results of ${bk.length===1?"1 later event":`${bk.length} later events`} (${bk.map(nm).join(", ")}) come from Wikipedia, so ratings and records include ${bk.length===1?"it":"them"}, but striking and grappling numbers don't yet.</span></div>`;
  if(!m.length)return"";const ev=m.map(nm).join(", ");
- return`<div class="call" role="status" style="margin:0 0 18px"><i></i><span>Fight results stop at ${day(D.data_status.results_through,{month:"short",day:"numeric"})}: ${m.length===1?"1 completed event is":`${m.length} completed events are`} not in the data yet (${ev}), so ratings, records and stats can be out of date. They're added automatically when the source catches up.</span></div>`};
+ return`<div class="call" role="status" style="margin:0"><i></i><span>Fight results stop at ${day(D.data_status.results_through,{month:"short",day:"numeric"})}: ${m.length===1?"1 completed event is":`${m.length} completed events are`} not in the data yet (${ev}), so ratings, records and stats can be out of date. They're added automatically when the source catches up.</span></div>`};
 
 // ---------- event card (next / live preview) ----------
 const ec=()=>{const el=$("#ec");if(!D){el.className="ec";el._h=null;el.innerHTML=`<div class="muted" style="font-size:12.5px">Loading the next event…</div>`;return}
  const live=S.live,m=B[0];el.className="ec"+(live?" live":"");
- const hd=`<div><div class="muted" style="font-size:12px">${EVS}</div><div class="serif" style="font-size:24px;line-height:1.05">${m.a.s} <em class="ver">vs</em> ${m.b.s}</div></div>`;
+ const hd=`<div><div class="muted" style="font-size:12.5px">${EVS} · main event</div><div class="cond" style="font-size:27px;font-weight:800;font-stretch:64%;line-height:.95;text-transform:uppercase;margin-top:4px"><span class="ver">${m.a.s}</span> <span class="faint">vs</span> <span class="blu">${m.b.s}</span></div></div>`;
  if(live){const t=(Date.now()/1000|0)%300,rd=2;
-  el._h=null;el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="live-b"><i></i>LIVE</span><span class="muted" style="font-size:11.5px">Main event · preview</span></div>${hd}<div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:500"><span>Round ${rd} of ${m.rds}</span><span class="muted">${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</span></div><div class="rds">${Array.from({length:m.rds},(_,i)=>`<span class="${i<rd?"d":""}"></span>`).join("")}</div></div><button class="btn red" onclick="location.hash='predictions'">Watch live breakdown</button>`;}
+  el._h=null;el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="live-b"><i></i>Live</span><span class="muted" style="font-size:11.5px">Main event · preview</span></div>${hd}<div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:500"><span>Round ${rd} of ${m.rds}</span><span class="muted">${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</span></div><div class="rds">${Array.from({length:m.rds},(_,i)=>`<span class="${i<rd?"d":""}"></span>`).join("")}</div></div><button class="btn red" onclick="location.hash='predictions'">Watch live breakdown</button>`;}
  else{const now=Date.now(),st=D.event.start,mid=new Date(new Date(now).toDateString()).getTime(),cal=Math.round((DAY0-mid)/864e5);
   const over=st?now>=START+7*36e5:now>=DAY0+864e5;
   const pill=over?"Results pending":st&&now>=START?"Under way":cal<=0?"Today":cal===1?"Tomorrow":`In ${cal} days`;
@@ -301,7 +367,7 @@ const ec=()=>{const el=$("#ec");if(!D){el.className="ec";el._h=null;el.innerHTML
   else{const n=Math.max(0,cal);
    box=`<div class="cd" style="grid-template-columns:1fr"><div><b>${n?n:"Today"}</b><small>${n?(n===1?"day":"days")+" to fight day":"fight day"}</small></div></div>`;
    note="start time not listed yet"}
-  const html=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mute)">NEXT EVENT</span><span class="pill" style="border:1px solid rgba(239,231,218,.14)">${pill}</span></div>${hd}${box}<div class="muted" style="font-size:11.5px">${esc(D.event.location)} · ${day(EVDATE)} · ${note}</div><button class="btn bone" onclick="location.hash='card'">View fight card</button><button class="btn ghost" data-act="ics">Add to calendar</button>`;
+  const html=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600">Next event</span><span class="pill" style="border:1px solid var(--line2);color:var(--mute)">${pill}</span></div>${hd}${box}<div class="muted" style="font-size:11.5px">${esc(D.event.location)} · ${day(EVDATE)} · ${note}</div><button class="btn bone" onclick="location.hash='card'">View fight card</button><button class="btn ghost" data-act="ics">Add to calendar</button>`;
   if(html!==el._h){el.innerHTML=html;el._h=html}}};
 setInterval(ec,1000);
 
@@ -310,47 +376,52 @@ const polar=(svg,a,b,mode)=>{const W=svg.clientWidth,H=svg.clientHeight,cx=W/2,c
  const p=(d,r)=>{const t=(d-90)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
  const wd=(a1,a2,r,c,o)=>{const[x1,y1]=p(a1,r),[x2,y2]=p(a2,r);return`<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="${c}" fill-opacity="${o}"><animate attributeName="opacity" from="0" to="1" dur=".4s"/></path>`};
  const sa=a.sk||[0,0,0,0,0,0],sb=b.sk||[0,0,0,0,0,0];
- let h=SK.map((_,i)=>wd(i*60+1,i*60+59,Rr,"#EFE7DA",.04)).join("")+[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${Rr*v/100}" fill="none" stroke="#EFE7DA" stroke-opacity="${v===100?.16:.07}"/>`).join("");
- SK.forEach((n,i)=>{const s=i*60;if(mode==="Both"){h+=wd(s+2.5,s+29,Rr*sa[i]/100,"#E8392B",.92)+wd(s+31,s+57.5,Rr*sb[i]/100,"#EFE7DA",.88)}else{const v=(mode==="Red"?sa:sb)[i];h+=wd(s+2.5,s+57.5,Rr*v/100,mode==="Red"?"#E8392B":"#EFE7DA",.9)}
-  const[x,y]=p(s+30,Rr+17);h+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="#EFE7DA" fill-opacity=".6" font-size="11.5">${W<260?n.slice(0,4):n}</text>`});
+ let h=SK.map((_,i)=>wd(i*60+1,i*60+59,Rr,"#F1EFE9",.04)).join("")+[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${Rr*v/100}" fill="none" stroke="#F1EFE9" stroke-opacity="${v===100?.16:.07}"/>`).join("");
+ SK.forEach((n,i)=>{const s=i*60;if(mode==="Both"){h+=wd(s+2.5,s+29,Rr*sa[i]/100,"#D7262E",.92)+wd(s+31,s+57.5,Rr*sb[i]/100,"#3A74EC",.92)}else{const v=(mode==="Red"?sa:sb)[i];h+=wd(s+2.5,s+57.5,Rr*v/100,mode==="Red"?"#D7262E":"#3A74EC",.9)}
+  const[x,y]=p(s+30,Rr+17);h+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="#F1EFE9" fill-opacity=".6" font-size="11.5">${W<260?n.slice(0,4):n}</text>`});
  const none=mode==="Both"?!a.sk&&!b.sk:!(mode==="Red"?a:b).sk;
- if(none)h+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#EFE7DA" fill-opacity=".7" font-size="12.5">UFC debut: no stats yet</text>`;svg.innerHTML=h};
+ if(none)h+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#F1EFE9" fill-opacity=".7" font-size="12.5">UFC debut: no stats yet</text>`;svg.innerHTML=h};
 const bars=(svg,m,mode)=>{const W=svg.clientWidth,H=svg.clientHeight,base=H-46,top=20,L=34,mx=Math.max(30,...m),sl=(W-L)/6,bw=Math.min(34,sl*.55);
- let h=[0,10,20,30].map(v=>{const y=base-(base-top)*v/mx;return`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#EFE7DA" stroke-opacity="${v?.06:.14}"/><text x="0" y="${y+4}" font-size="11" fill="#EFE7DA" fill-opacity=".4">${v}%</text>`}).join("");
+ let h=[0,10,20,30].map(v=>{const y=base-(base-top)*v/mx;return`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#F1EFE9" stroke-opacity="${v?.06:.14}"/><text x="0" y="${y+4}" font-size="11" fill="#F1EFE9" fill-opacity=".4">${v}%</text>`}).join("");
  const mR=Math.max(m[0],m[1],m[2]),mB=Math.max(m[3],m[4],m[5]);
  ["KO","Sub","Dec","Dec","Sub","KO"].forEach((k,i)=>{const v=m[i],red=i<3,show=mode==="Both"||(mode==="Red")===red,hh=Math.max(3,(base-top)*v/mx),x=L+sl*i+(sl-bw)/2;
-  const c=v===(red?mR:mB)?(red?"#E8392B":"#EFE7DA"):red?"rgba(232,57,43,.32)":"rgba(239,231,218,.24)";
-  h+=`<g opacity="${show?1:.15}"><rect x="${x}" y="${base-hh}" width="${bw}" height="${hh}" rx="5" fill="${c}"/><text x="${x+bw/2}" y="${base-hh-7}" text-anchor="middle" font-size="12" font-weight="500" fill="#EFE7DA">${v}%</text></g><text x="${x+bw/2}" y="${base+18}" text-anchor="middle" font-size="12" fill="#EFE7DA" fill-opacity=".55">${k}</text>`});
- h+=`<line x1="${L+sl*3}" x2="${L+sl*3}" y1="${top}" y2="${base+40}" stroke="#EFE7DA" stroke-opacity=".08"/>`;svg.innerHTML=h};
+  const c=v===(red?mR:mB)?(red?"#D7262E":"#3A74EC"):red?"rgba(215,38,46,.35)":"rgba(58,116,236,.35)";
+  h+=`<g opacity="${show?1:.15}"><rect x="${x}" y="${base-hh}" width="${bw}" height="${hh}" fill="${c}"/><text x="${x+bw/2}" y="${base-hh-7}" text-anchor="middle" font-size="12" font-weight="500" fill="#F1EFE9">${v}%</text></g><text x="${x+bw/2}" y="${base+18}" text-anchor="middle" font-size="12" fill="#F1EFE9" fill-opacity=".55">${k}</text>`});
+ h+=`<line x1="${L+sl*3}" x2="${L+sl*3}" y1="${top}" y2="${base+40}" stroke="#F1EFE9" stroke-opacity=".08"/>`;svg.innerHTML=h};
 
 // ---------- views ----------
-const ttl=(sub,t)=>`<div class="ttl"><div><small>${sub}</small><h1>${t}</h1></div>`;
+const ttl=(sub,t)=>`<div class="ttl"><div><h1>${t}</h1>${sub?`<p class="dek">${sub}</p>`:""}</div>`;
 const bt=()=>B[S.bout];
 const V={};
 V.predictions=()=>{const x=bt(),a=x.a,b=x.b,m=meth(x),fr=fair(x.odds),pick=x.p>=50?a:b,ix=m.indexOf(Math.max(...m)),who=ix<3?a:b,how=["KO","submission","decision","decision","submission","KO"][ix];
- const side=(f,cls,c,lab)=>`<div class="side ${cls}"><h4><i style="background:${c}"></i>${lab}</h4>${[["UFC record",f.rec],["Height",f.ht],["Reach",f.rch],["Stance",f.st],["Age",f.age]].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
- const port=f=>`<div class="port">${S.photos[f.k]?`<img alt="${f.n}" src="${S.photos[f.k]}">`:`<div class="ini">${f.s[0]}</div>`}</div>`;
+ if(!FX&&!FXERR)loadFX();   // the roster has the fighters' photos; the tape redraws once it arrives
+ const nm=f=>{const t=f.n.split(" ");let s=t.pop();if(/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(s)&&t.length>1)s=t.pop()+" "+s;return`<div class="tnm" style="--n:${Math.max(6,s.length)}">${t.length?`<small>${t.join(" ")}</small>`:""}${s}</div>`};
+ const ph=f=>{const r=FX&&FX.by[f.k];return`<div class="tph">${S.photos[f.k]?`<div class="duo"><img alt="" src="${S.photos[f.k]}" data-fx="50" data-fy="30"></div>`:r?pic(r,152,190):`<div class="duo"><span class="ini">${f.s[0]}</span></div>`}</div>`};
+ const half=(f,c,lab)=>`<div class="th ${c}">${ph(f)}<div class="tid">${nm(f)}${nk(f)?`<div class="tnk">${nk(f)}</div>`:""}<div class="trec">${line(f.rec,lab)}</div></div></div>`;
+ const elo=v=>v==null?"—":Math.round(v).toLocaleString();
+ // [label, red, blue, red value, blue value]: the last two only where the higher number is the better one
+ const rows=[["Age",a.age,b.age],["Height",a.ht,b.ht],["Reach",a.rch,b.rch],["Stance",a.st,b.st],["Elo rating",elo(a.elo),elo(b.elo),a.elo,b.elo],["Odds<small>Analysis only, not betting advice</small>",x.odds?oddsTxt(x.odds[0]):"—",x.odds?oddsTxt(x.odds[1]):"—"]];
  const tv=(v,u)=>v==null?"—":v+u;
- return ttl(`${EVS} · ${x.tag} · ${x.wc} · ${x.rds} rounds`,`${a.s} <em>vs</em> ${b.s}`)+`<div class="seg" role="tablist"><button class="on" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Prediction</button><button onclick="document.getElementById('tape').scrollIntoView({behavior:'smooth'})">Tale of the tape</button><button onclick="document.getElementById('mkt').scrollIntoView({behavior:'smooth'})">Market</button></div></div>${behind()}
- <section class="hero" id="hero"><div class="bign">${a.s} <em>vs</em> ${b.s}</div><div class="ports">${port(a)}${port(b)}</div><button class="photo btn ghost" data-act="photo">Add photos</button>
- ${side(a,"",`var(--ver)`,line("Red corner",nk(a)))}
- <div class="mid"><div class="lab">Model win probability</div><div class="pct"><span class="ver">${x.p}%</span><i></i><span>${100-x.p}%</span></div><div class="sbar"><span style="flex-grow:${x.p};background:var(--ver)"></span><span style="flex-grow:${100-x.p};background:var(--bone)"></span></div><div style="display:flex;justify-content:space-between;width:min(440px,100%);font-size:13px"><span class="muted">${a.s}${pick===a?" · model pick":""}</span><span style="font-weight:500">${b.s}${pick===b?" · model pick":""}</span></div><div class="muted" style="font-size:12.5px">${day(EVDATE)} · ${esc(D.event.location)}</div></div>
- ${side(b,"r","var(--bone)",line("Blue corner",nk(b)))}</section>
- <div class="bouts">${B.map(o=>`<button class="bout ${o.i===S.bout?"on":""}" data-bout="${o.i}"><div class="tg"><b>${o.tag}</b><span>${o.rds} rds</span></div><div class="nm">${o.a.s}<br><em>${o.b.s}</em></div><div class="mb"><span style="flex:${o.p};background:var(--ver)"></span><span style="flex:${100-o.p};background:${o.i===S.bout?"rgba(15,55,43,.3)":"rgba(239,231,218,.35)"}"></span></div><div class="ps"><span>${o.p}%</span><span>${100-o.p}%</span></div></button>`).join("")}</div>
- <div class="g3"><div class="card"><div class="ch"><h3>Method of victory</h3><div class="seg" data-g="mf">${["Both","Red","Blue"].map(s=>`<button class="${S.mf===s?"on":""}">${s}</button>`).join("")}</div></div><div class="fig" style="min-height:260px"><svg id="bars"></svg></div><div style="display:flex;justify-content:space-around;font-size:11px;letter-spacing:.08em;text-transform:uppercase" class="faint"><span>${a.s}</span><span>${b.s}</span></div><div class="call"><i></i>Most likely single ending: ${who.s} by ${how} (${m[ix]}%)</div></div>
- <div class="card"><div class="ch"><h3>Skill profile</h3><div class="seg" data-g="sf">${["Both","Red","Blue"].map(s=>`<button class="${S.sf===s?"on":""}">${s}</button>`).join("")}</div></div><div class="fig" style="min-height:270px"><svg id="polar"></svg></div>${[[a,"var(--ver)"],[b,"var(--bone)"]].map(([f,c])=>{const i=f.sk?f.sk.indexOf(Math.max(...f.sk)):-1;return`<div class="leg"><span><i style="background:${c}"></i>${f.s}</span><span class="muted">${f.sk?`Best: ${SK[i]} ${f.sk[i]}`:"UFC debut · no stats yet"}</span></div>`}).join("")}</div>
- <div class="card" id="mkt"><div class="ch"><h3>Model vs market</h3></div>${fr?`<div class="muted" style="font-size:12.5px">Median of ${x.raw.odds.books} sportsbooks, margin (${fr[2].toFixed(1)}%) removed. Analysis only, not betting advice.</div>${[[b,1,"var(--bone)"],[a,0,"var(--ver)"]].map(([f,j,c])=>{const mod=j?100-x.p:x.p,mk=fr[j],e=mod-mk,d=(n,col)=>`<div class="dots">${Array.from({length:10},(_,i)=>`<i style="${i<Math.round(n/10)?`background:${col}`:""}"></i>`).join("")}</div>`;return`<div class="mk2"><div style="display:flex;justify-content:space-between;align-items:center"><span><span class="serif" style="font-size:22px">${f.s}</span> <span class="muted" style="font-size:12.5px">${oddsTxt(x.odds[j])}</span></span><span class="pill" style="${e>0?"background:var(--bone);color:var(--green)":"border:1px solid rgba(232,57,43,.6);color:var(--ver)"}">${sgn(e)} pts</span></div><div style="display:flex;gap:12px;align-items:center;font-size:12px"><span class="muted" style="width:80px">Market ${mk.toFixed(0)}%</span>${d(mk,"rgba(239,231,218,.45)")}</div><div style="display:flex;gap:12px;align-items:center;font-size:12px"><span class="muted" style="width:80px">Model ${mod}%</span>${d(mod,c)}</div></div>`}).join("")}`:`<div class="muted" style="font-size:12.5px">No sportsbook prices for this bout yet. Analysis only, not betting advice.</div>`}</div></div>
- <div class="card" id="tape"><div class="ch"><h3>Tale of the tape</h3><a href="#fighters" class="muted" style="font-size:13px;text-decoration:none">Full fighter profiles ↗</a></div><div class="scroll"><table><tr><th>Stat</th><th class="num">${a.s}</th><th style="text-align:center">Comparison</th><th>${b.s}</th></tr>${TP.map(([k,u],i)=>{const va=a.t?a.t[i]:null,vb=b.t?b.t[i]:null,mx=Math.max(va??0,vb??0)||1,both=va!=null&&vb!=null,aw=both&&va>=vb,bw=both&&vb>va;return`<tr><td style="min-width:170px">${k}</td><td class="num" style="${aw?"color:var(--ver);font-weight:600":both?"color:var(--faint)":""}">${tv(va,u)}</td><td style="min-width:220px"><div class="cmp"><div><span style="width:${(va??0)/mx*100}%;background:${aw?"var(--ver)":"rgba(232,57,43,.35)"}"></span></div><div><span style="width:${(vb??0)/mx*100}%;background:${bw?"var(--bone)":"rgba(239,231,218,.3)"}"></span></div></div></td><td class="num" style="text-align:left;${bw?"font-weight:600":both?"color:var(--faint)":""}">${tv(vb,u)}</td></tr>`}).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">UFC career numbers from ufcstats.com. “—” means a UFC debut: no stats yet.</p></div>`};
+ return ttl(`${EVS} · ${x.tag} · ${x.wc} · ${x.rds} rounds`,`${a.s} vs ${b.s}`)+`<div class="seg" role="tablist"><button class="on" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Prediction</button><button onclick="document.getElementById('tape').scrollIntoView({behavior:'smooth'})">Tale of the tape</button><button onclick="document.getElementById('mkt').scrollIntoView({behavior:'smooth'})">Market</button></div></div>${behind()}
+ <section class="tape" id="hero">${half(a,"r","Red corner")}
+ <div class="tsp"><div class="tlab">Model win chance</div><div class="tpct"><span class="r">${x.p}<small>%</small></span><span class="b">${100-x.p}<small>%</small></span></div><div class="split"><i style="flex:${x.p}"></i><u style="flex:${100-x.p}"></u></div><div class="tpick">Model pick: <b>${pick.n}</b></div><div class="tmeta">${day(EVDATE)} · ${esc(D.event.location)}</div></div>
+ ${half(b,"b","Blue corner")}
+ <div class="trows">${rows.map(([l,va,vb,ra,rb])=>{const w=ra!=null&&rb!=null&&ra!==rb?(ra>rb?0:1):-1;return`<div class="trow"><b class="${w===0?"w":""}">${va}</b><span>${l}</span><b class="${w===1?"w":""}">${vb}</b></div>`}).join("")}</div><div class="tft"><button class="lk" data-act="photo">Use your own photos</button></div></section>
+ <div class="bouts">${B.map(o=>`<button class="bout ${o.i===S.bout?"on":""}" data-bout="${o.i}"><div class="tg"><b>${o.tag}</b><span>${o.rds} rds</span></div><div class="nm">${o.a.s}<br><em>${o.b.s}</em></div><div class="mb"><span style="flex:${o.p};background:var(--red)"></span><span style="flex:${100-o.p};background:var(--blue)"></span></div><div class="ps"><span class="ver">${o.p}%</span><span class="blu">${100-o.p}%</span></div></button>`).join("")}</div>
+ <div class="g3"><div class="card"><div class="ch"><h3>Method of victory</h3><div class="seg" data-g="mf">${["Both","Red","Blue"].map(s=>`<button class="${S.mf===s?"on":""}">${s}</button>`).join("")}</div></div><div class="fig" style="min-height:260px"><svg id="bars"></svg></div><div style="display:flex;justify-content:space-around;font-size:12.5px"><span class="ver">${a.s}</span><span class="blu">${b.s}</span></div><div class="call"><i></i>Most likely single ending: ${who.s} by ${how} (${m[ix]}%)</div></div>
+ <div class="card"><div class="ch"><h3>Skill profile</h3><div class="seg" data-g="sf">${["Both","Red","Blue"].map(s=>`<button class="${S.sf===s?"on":""}">${s}</button>`).join("")}</div></div><div class="fig" style="min-height:270px"><svg id="polar"></svg></div>${[[a,"var(--red)"],[b,"var(--blue)"]].map(([f,c])=>{const i=f.sk?f.sk.indexOf(Math.max(...f.sk)):-1;return`<div class="leg"><span><i style="background:${c}"></i>${f.s}</span><span class="muted">${f.sk?`Best: ${SK[i]} ${f.sk[i]}`:"UFC debut · no stats yet"}</span></div>`}).join("")}</div>
+ <div class="card" id="mkt"><div class="ch"><h3>Model vs market</h3></div>${fr?`<div class="muted" style="font-size:13px">Median of ${x.raw.odds.books} sportsbooks, margin (${fr[2].toFixed(1)}%) removed. Analysis only, not betting advice.</div>${[[a,0,"var(--red)"],[b,1,"var(--blue)"]].map(([f,j,c])=>{const mod=j?100-x.p:x.p,mk=fr[j],e=mod-mk,d=(n,col)=>`<div class="dots">${Array.from({length:10},(_,i)=>`<i style="${i<Math.round(n/10)?`background:${col}`:""}"></i>`).join("")}</div>`;return`<div class="mk2"><div style="display:flex;justify-content:space-between;align-items:center"><span><span class="serif" style="font-size:22px">${f.s}</span> <span class="muted" style="font-size:13px">${oddsTxt(x.odds[j])}</span></span><span class="pill" style="${e>0?"border:1px solid var(--gold);color:var(--gold)":"border:1px solid var(--line2);color:var(--mute)"}">${sgn(e)} pts vs market</span></div><div style="display:flex;gap:12px;align-items:center;font-size:12.5px"><span class="muted" style="width:84px">Market ${mk.toFixed(0)}%</span>${d(mk,"var(--faint)")}</div><div style="display:flex;gap:12px;align-items:center;font-size:12.5px"><span class="muted" style="width:84px">Model ${mod}%</span>${d(mod,c)}</div></div>`}).join("")}`:`<div class="muted" style="font-size:13px">No sportsbook prices for this bout yet. Analysis only, not betting advice.</div>`}<p style="margin:14px 0 0"><a href="#betting" class="lk">Every bout's odds on the Betting page</a></p></div></div>
+ <div class="card" id="tape"><div class="ch"><h3>Tale of the tape</h3><a href="#fighters" class="lk">Full fighter profiles</a></div><div class="scroll"><table><tr><th>Stat</th><th class="num">${a.s}</th><th style="text-align:center">Comparison</th><th>${b.s}</th></tr>${TP.map(([k,u],i)=>{const va=a.t?a.t[i]:null,vb=b.t?b.t[i]:null,mx=Math.max(va??0,vb??0)||1,both=va!=null&&vb!=null,aw=both&&va>=vb,bw=both&&vb>va;return`<tr><td style="min-width:170px">${k}</td><td class="num" style="${aw?"color:var(--redt);font-weight:700":both?"color:var(--faint)":""}">${tv(va,u)}</td><td style="min-width:220px"><div class="cmp"><div><span style="width:${(va??0)/mx*100}%;background:${aw?"var(--red)":"rgba(215,38,46,.35)"}"></span></div><div><span style="width:${(vb??0)/mx*100}%;background:${bw?"var(--blue)":"rgba(58,116,236,.35)"}"></span></div></div></td><td class="num" style="text-align:left;${bw?"color:var(--bluet);font-weight:700":both?"color:var(--faint)":""}">${tv(vb,u)}</td></tr>`}).join("")}</table></div><p class="faint" style="font-size:12.5px;margin:14px 0 0">UFC career numbers from ufcstats.com. “—” means a UFC debut: no stats yet.</p></div>`};
 V.overview=()=>{const fav=B.filter(o=>Math.abs(o.p-50)>=10).length,close=B.reduce((m,o)=>Math.abs(o.p-50)<Math.abs(m.p-50)?o:m),five=B.filter(o=>o.rds===5).length,
  edges=B.filter(o=>o.odds).map(o=>{const f=fair(o.odds),e=[o.p-f[0],100-o.p-f[1]];return{o,e:Math.max(...e),f:e[0]>e[1]?o.a:o.b}}).sort((p,q)=>q.e-p.e)[0];
  const now=Date.now(),tonight=now>=DAY0&&now<DAY0+864e5;
- return ttl(`${EVS} · ${day(EVDATE)}`,`${tonight?"Tonight":day(EVDATE,{weekday:"long"})} at a <em>glance</em>`)+`</div>${behind()}<div class="kpis"><div class="card kpi"><small>Bouts on the card</small><b>${B.length}</b><span class="faint" style="font-size:12px">${five} five-round bout${five===1?"":"s"}</span></div><div class="card kpi"><small>Clear favorites</small><b>${fav} of ${B.length}</b><span class="faint" style="font-size:12px">Model gives 60% or more</span></div><div class="card kpi"><small>Closest fight</small><b>${close.a.s.slice(0,9)}</b><span class="faint" style="font-size:12px">${close.p}–${100-close.p} vs ${close.b.s}</span></div><div class="card kpi"><small>Biggest gap vs market</small><b class="${edges&&edges.e>0?"":"ver"}">${edges?sgn(edges.e):"—"}</b><span class="faint" style="font-size:12px">${edges?`${edges.f.s}, model over market`:"No odds yet"}</span></div></div>
- <div class="card"><div class="ch"><h3>Model picks</h3><a href="#card" class="muted" style="font-size:13px;text-decoration:none">Full card →</a></div><table>${B.map(o=>{const pk=o.p>=50?o.a:o.b,pp=Math.max(o.p,100-o.p);return`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted" style="width:110px">${o.tag}</td><td><span class="serif" style="font-size:20px">${o.a.s}</span> <span class="faint">vs</span> <span class="serif" style="font-size:20px">${o.b.s}</span></td><td class="num"><span class="pill" style="background:${pk===o.a?"rgba(232,57,43,.15)":"rgba(239,231,218,.1)"}">${pk.s} ${pp}%</span></td></tr>`}).join("")}</table></div>`};
-V.card=()=>ttl(`${EVS} · ${day(EVDATE)}`,"The fight <em>card</em>")+`</div>${behind()}<div class="card">${pkTop()}<div class="scroll"><table><tr><th>Slot</th><th>Red corner</th><th class="num">Model</th><th>Blue corner</th><th class="num">Odds</th><th class="num">Rounds</th><th>Your pick</th></tr>${B.map(o=>`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted">${o.tag}</td><td><div class="serif" style="font-size:21px">${o.a.n}</div><div class="faint" style="font-size:12px">${line(o.a.rec,nk(o.a))}</div></td><td style="min-width:160px"><div style="display:flex;justify-content:space-between;font-weight:500;font-size:12.5px"><span class="ver">${o.p}%</span><span>${100-o.p}%</span></div><div class="mb" style="display:flex;gap:2px;margin-top:6px"><span style="flex:${o.p};background:var(--ver);height:4px;border-radius:2px"></span><span style="flex:${100-o.p};background:var(--bone);height:4px;border-radius:2px"></span></div></td><td><div class="serif" style="font-size:21px">${o.b.n}</div><div class="faint" style="font-size:12px">${line(o.b.rec,nk(o.b))}</div></td><td class="num muted">${o.odds?`${oddsTxt(o.odds[0])} / ${oddsTxt(o.odds[1])}`:"—"}</td><td class="num">${o.rds}</td>${pkCell(o)}</tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Select a bout to open its full prediction. Records count UFC bouts only.</p></div>`;
+ return ttl(`${tonight?"Tonight":day(EVDATE,{weekday:"long",month:"short",day:"numeric"})} · ${esc(D.event.venue||D.event.location)}`,vs(D.event.name))+`</div>${behind()}<div class="bsum"><span><b>${B.length}</b> bouts${five?`, ${five} over five rounds`:""}</span><span><b>${fav} of ${B.length}</b> clear favorites (model 60% or more)</span><span>Closest: <b>${close.a.s}</b> ${close.p}–${100-close.p} <b>${close.b.s}</b></span><span>${edges?`Biggest gap vs market: <b>${sgn(edges.e)}</b> pts, ${edges.f.s}`:"No odds yet"}</span></div>
+ <div class="card"><div class="ch"><h3>Model picks</h3><a href="#card" class="muted" style="font-size:13px;text-decoration:none">Full card →</a></div><table>${B.map(o=>{const pk=o.p>=50?o.a:o.b,pp=Math.max(o.p,100-o.p);return`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted" style="width:110px">${o.tag}</td><td><span class="serif" style="font-size:20px">${o.a.s}</span> <span class="faint">vs</span> <span class="serif" style="font-size:20px">${o.b.s}</span></td><td class="num"><span class="pill" style="${pk===o.a?"background:rgba(215,38,46,.2);color:var(--redt)":"background:rgba(58,116,236,.22);color:var(--bluet)"}">${pk.s} ${pp}%</span></td></tr>`}).join("")}</table></div>`};
+V.card=()=>ttl(`${EVS} · ${day(EVDATE)}`,"Fight card")+`</div>${behind()}<div class="card">${pkTop()}<div class="scroll"><table><tr><th>Slot</th><th>Red corner</th><th class="num">Model</th><th>Blue corner</th><th class="num">Odds</th><th class="num">Rounds</th><th>Your pick</th></tr>${B.map(o=>`<tr class="click" data-bout="${o.i}" data-go="predictions"><td class="muted">${o.tag}</td><td><div class="serif" style="font-size:21px">${o.a.n}</div><div class="faint" style="font-size:12px">${line(o.a.rec,nk(o.a))}</div></td><td style="min-width:160px"><div style="display:flex;justify-content:space-between;font-weight:500;font-size:12.5px"><span class="ver">${o.p}%</span><span class="blu">${100-o.p}%</span></div><div class="mb" style="margin-top:6px"><span style="flex:${o.p};background:var(--red)"></span><span style="flex:${100-o.p};background:var(--blue)"></span></div></td><td><div class="serif" style="font-size:21px">${o.b.n}</div><div class="faint" style="font-size:12px">${line(o.b.rec,nk(o.b))}</div></td><td class="num muted">${o.odds?`${oddsTxt(o.odds[0])} / ${oddsTxt(o.odds[1])}`:"—"}</td><td class="num">${o.rds}</td>${pkCell(o)}</tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Select a bout to open its full prediction. Records count UFC bouts only. Odds: the median sportsbook price. Analysis only, not betting advice.</p></div>`;
 // ---------- Fighters page: every UFC fighter (data/fighters.json, built by src/roster.py) ----------
 let FX=null,FXP=null,FXERR="",FXOBS=null;
 const loadFX=()=>FXP||(FXP=fetch("data/fighters.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()})
- .then(d=>{FX=d;FX.by={};for(const f of d.fighters){FX.by[f.id]=f;f.key=fold(f.name+" "+(f.nickname||""));f.sur=surname(f.name)}if(/^#(fighters$|vs\/|fighter\/)/.test(location.hash))render();return d})
+ .then(d=>{FX=d;FX.by={};for(const f of d.fighters){FX.by[f.id]=f;f.key=fold(f.name+" "+(f.nickname||""));f.sur=surname(f.name)}if(/^#(fighters$|vs\/|fighter\/|predictions$)|^$/.test(location.hash))render();return d})
  .catch(e=>{FXP=null;FXERR=String(e.message||e);if(/^#(fighters$|vs\/|fighter\/)/.test(location.hash))render()}));
 const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const surname=n=>{const p=String(n).split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w));return p.length>1?p[p.length-1]:p[0]||n};
@@ -388,11 +459,11 @@ const fxList=()=>{const q=fold(S.fq.trim()).replace(/\s+/g," ");const out=[];
  for(const f of FX.fighters){if(!(S.fscope==="All-time"||f.active)||!(S.fdiv==="All divisions"||f.division===S.fdiv))continue;const sc=fxScore(f,q);if(sc){f.score=sc;out.push(f)}}
  return out};
 V.fighters=()=>{
- if(!FX){loadFX();return ttl("Every UFC fighter, past and present","Choose your <em>fighter</em>")+`</div><div class="card" aria-busy="true">${FXERR?`<p style="margin:0 0 12px">Couldn't load data/fighters.json (${esc(FXERR)}).</p><button class="btn bone" data-act="fxretry">Try again</button>`:`<span class="muted">Loading every UFC fighter…</span>`}</div>`}
+ if(!FX){loadFX();return ttl("Every UFC fighter, past and present","Choose your fighter")+`</div><div class="card" aria-busy="true">${FXERR?`<p style="margin:0 0 12px">Couldn't load data/fighters.json (${esc(FXERR)}).</p><button class="btn bone" data-act="fxretry">Try again</button>`:`<span class="muted">Loading every UFC fighter…</span>`}</div>`}
  const c=FX.counts,divs=["All divisions",...Object.keys(ABBR).filter(d=>FX.fighters.some(f=>f.division===d))];
  const champs=FX.champions.map((ch,i)=>{const f=FX.by[ch.id];if(!f)return"";const[first,...rest]=f.name.split(" ");
-  return`<button class="cp tilt" data-fx="${f.id}" style="--i:${i}" aria-label="${esc(f.name)}, ${esc(ch.division)} champion"><span class="cap"><i>${ch.division.startsWith("Women")?"W·":""}${ABBR[ch.division]||""}<em> · CHAMPION</em></i><b>${rest.length?`<small>${esc(first)} </small>${esc(rest.join(" "))}`:esc(first)}</b><s>${line(f.record&&f.record+" UFC",f.stance)}</s></span><div class="pan"><div class="ph">${pic(f,440,560)}</div></div></button>`}).join("");
- return ttl(`${c.fighters.toLocaleString()} UFC fighters since 1993 · ${c.active} on the current roster · ${FX.champions.length} champions`,"Choose your <em>fighter</em>")+`</div>
+  return`<button class="cp tilt" data-fx="${f.id}" style="--i:${i};--n:${Math.max(5,...(rest.length?rest:[first]).map(w=>w.length))}" aria-label="${esc(f.name)}, ${esc(ch.division)} champion"><span class="cap"><b>${rest.length?`<small>${esc(first)} </small>${esc(rest.join(" "))}`:esc(first)}</b><span class="cd"><i>${esc(ch.division[0]+ch.division.slice(1).toLowerCase())}<em> champion</em></i><s>${line(f.record&&f.record+" UFC",f.stance)}</s></span></span><div class="pan"><div class="ph">${pic(f,440,560)}</div></div></button>`}).join("");
+ return ttl(`${c.fighters.toLocaleString()} UFC fighters since 1993 · ${c.active} on the current roster · ${FX.champions.length} champions`,"Choose your fighter")+`</div>
  <svg width="0" height="0" style="position:absolute" aria-hidden="true">${SIL}</svg>
  ${vsBar()}<div class="sel" id="sel"${S.fq?" hidden":""}>${champs}</div>
  <div class="fbar"><label class="fsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg><input id="fq" placeholder="Search any fighter, past or present: name or nickname" value="${esc(S.fq)}" autocomplete="off"></label>
@@ -400,7 +471,7 @@ V.fighters=()=>{
  <div class="seg" data-g="fdiv" style="flex-wrap:wrap;margin-top:8px">${divs.map(x=>`<button class="${S.fdiv===x?"on":""}">${esc(x)}</button>`).join("")}</div>
  <div class="az" id="az"></div><div id="fgrid"></div>
  <p class="faint" style="font-size:12px;margin:26px 0 0">Records, ratings and career numbers are UFC bouts only, from the ufcstats.com data (${esc(FX.stats_source.split(", ")[0])}). Roster and champions: Wikipedia's <a href="${esc(FX.roster_source.split(" ")[0])}" target="_blank" rel="noopener" style="color:inherit">List of current UFC fighters</a> (CC BY-SA 4.0). Photos: freely licensed images from Wikimedia Commons for ${(c.photos-(c.espn_photos||0)).toLocaleString()} fighters; where a fighter has none, ESPN's headshot for ${(c.espn_photos||0).toLocaleString()} more (ESPN's photos, loaded from ESPN, not free to reuse). The rest show a figure in their stance. Credits are on each fighter.</p>`};
-const fxCard=(f,j)=>`<button class="fk tilt${f.champion?" isch":""}${f.active?"":" old"}" data-fx="${f.id}" style="--j:${Math.min(j,14)}"><div class="pic"><div class="in">${pic(f,200,270)}</div>${f.champion?`<span class="belt">Champ</span>`:""}${f.stance?`<span class="fst">${esc(f.stance)}</span>`:""}</div><div><div class="fnm">${esc(f.name)}</div><small>${line(f.record,f.division?f.division.replace("Women's ","W. "):"",f.active?"":"former")}</small></div></button>`;
+const fxCard=(f,j)=>`<button class="fk tilt${f.champion?" isch":""}${f.active?"":" old"}" data-fx="${f.id}" style="--j:${Math.min(j,14)}"><div class="pic"><div class="in">${pic(f,200,270)}</div>${f.champion?`<span class="belt">Champion</span>`:""}${f.stance?`<span class="fst">${esc(f.stance)}</span>`:""}</div><div><div class="fnm">${esc(f.name)}</div><small>${line(f.record,f.division?f.division.replace("Women's ","W. "):"",f.active?"":"former")}</small></div></button>`;
 const paintGrid=()=>{const g=$("#fgrid");if(!g||!FX)return;const list=fxList(),groups={};
  if(S.fq.trim()){const best=[...list].sort((a,b)=>b.score-a.score||(b.active-a.active)||(b.ufc_fights-a.ufc_fights)).slice(0,120);
   $("#az").innerHTML=`<span class="faint" style="font-size:12px">${list.length.toLocaleString()} match${list.length===1?"":"es"}${list.length>120?", best 120 shown":""}${best.length&&best[0].score<3?" · closest spellings":""}</span>`;
@@ -410,11 +481,11 @@ const paintGrid=()=>{const g=$("#fgrid");if(!g||!FX)return;const list=fxList(),g
  const letters=Object.keys(groups).sort((a,b)=>a==="#"?1:b==="#"?-1:a.localeCompare(b));
  // in each letter, fighters with a photo come first, then A-Z
  for(const L of letters)groups[L].sort((a,b)=>(!a.photo-!b.photo)||fold(a.sur).localeCompare(fold(b.sur))||fold(a.name).localeCompare(fold(b.name)));
- $("#az").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>`<button data-az="${L}"${groups[L]?"":" disabled"}>${L}</button>`).join("")+`<span class="faint" style="margin-left:auto;font-size:12px;align-self:center">${list.length.toLocaleString()} fighter${list.length===1?"":"s"}</span>`;
+ $("#az").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>`<button data-az="${L}"${groups[L]?"":" disabled"}>${L}</button>`).join("")+`<span class="gw"><span id="gw"></span><span>${list.length.toLocaleString()} fighter${list.length===1?"":"s"}</span></span>`;
  g.innerHTML=list.length?letters.map(L=>`<section class="lsec" id="L-${L}"><div class="lt"><b>${L}</b><i></i><small>${groups[L].length}</small></div><div class="kg">${groups[L].map(fxCard).join("")}</div></section>`).join("")
   :`<div class="card muted" style="margin-top:12px">No fighter matches “${esc(S.fq)}”${S.fscope==="Current roster"?` on the current roster. <button class="btn ghost" style="display:inline-flex;margin-left:8px" data-act="fxall">Search all-time</button>`:"."}</div>`;
  if(FXOBS)FXOBS.disconnect();FXOBS=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");FXOBS.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"});
- g.querySelectorAll(".lsec").forEach(s=>FXOBS.observe(s))};
+ g.querySelectorAll(".lsec").forEach(s=>FXOBS.observe(s));requestAnimationFrame(guide)};
 // ---------- VS: any two fighters side by side, with a shareable link ----------
 // Win chance from the two Elo ratings alone: the same formula as expected() in src/elo.py.
 const eloP=(a,b)=>1/(1+10**((b-a)/400));
@@ -430,11 +501,11 @@ const vsOpen=(ia,ib)=>{const a=FX.by[ia],b=FX.by[ib];if(!a||!b)return;S.vsA=null
   return`<div class="vs-row"><b class="${w===0?"w":""}">${x==null?"—":esc(fm(x))}</b><span>${l}</span><b class="${w===1?"w":""}">${y==null?"—":esc(fm(y))}</b></div>`};
  const side=(f,r)=>`<div class="${r?"r":""}"><div class="fsh-pic tilt"><div class="in">${pic(f,250,330)}</div></div><div class="vs-n">${esc(f.name)}</div><div class="muted" style="font-size:13px">${esc(line(f.record&&f.record+" UFC",f.division,f.active?"":"former fighter"))}</div></div>`;
  const notes=[a.division&&b.division&&a.division!==b.division?"They are listed in different divisions.":"",!a.active||!b.active?"A former fighter's rating is from their last UFC bout.":""].filter(Boolean).join(" ");
- $("#mbody").innerHTML=`<button class="ib" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2;background:var(--card)" onclick="document.getElementById('modal').classList.remove('on')">✕</button>
- <small class="muted" style="letter-spacing:.08em;text-transform:uppercase;font-size:11px">Fantasy matchup</small>
+ $("#mbody").innerHTML=`<button class="ib x" aria-label="Close" onclick="document.getElementById('modal').classList.remove('on')">${XI}</button>
+ <small class="muted" style="font-size:13px">Fantasy matchup</small>
  <div class="vs-top">${side(a,0)}<div class="vs-x">vs</div>${side(b,1)}</div>
- ${pa==null?`<p class="muted" style="margin:18px 0 0">No rating for one of them yet, so no win chance.</p>`:`<div style="margin:20px 0 4px"><div style="display:flex;justify-content:space-between;font-weight:500"><span class="ver">${esc(short(a.name))} ${pa}%</span><span>${100-pa}% ${esc(short(b.name))}</span></div>
- <div style="display:flex;gap:2px;margin-top:6px"><span style="flex:${pa};background:var(--ver);height:6px;border-radius:3px"></span><span style="flex:${100-pa};background:var(--bone);height:6px;border-radius:3px"></span></div></div>
+ ${pa==null?`<p class="muted" style="margin:18px 0 0">No rating for one of them yet, so no win chance.</p>`:`<div style="margin:20px 0 4px"><div style="display:flex;justify-content:space-between;font-weight:500"><span class="ver">${esc(short(a.name))} ${pa}%</span><span class="blu">${100-pa}% ${esc(short(b.name))}</span></div>
+ <div style="display:flex;gap:2px;margin-top:6px"><span style="flex:${pa};background:var(--red);height:6px"></span><span style="flex:${100-pa};background:var(--blue);height:6px"></span></div></div>
  <p class="faint" style="font-size:12px;margin:8px 0 14px">Win chance from the two Elo ratings alone (the formula in src/elo.py). On every UFC bout since 2024 it picked the winner ${acc("elo_formula")} of the time; the full model, which only runs for booked bouts, picked ${acc("dashboard")}. ${notes} Analysis only, not betting advice.</p>`}
  ${VSROWS.map(row).join("")}
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn bone" data-act="copy" data-u="vs/${a.id}/${b.id}">Copy link</button><button class="btn ghost" data-act="vsswap" data-a="${b.id}" data-b="${a.id}">Swap sides</button><button class="btn ghost" data-act="vsstart" data-id="${a.id}">Change opponent</button></div>
@@ -458,7 +529,7 @@ const pkTop=()=>{const n=B.filter(o=>PK[pkKey(D.event.name,o.raw)]).length,lk=Da
 const pkScore=()=>{let mine=0,n=0,you=0,mod=0;
  for(const e of(D.live_record&&D.live_record.events)||[])for(const r of e.bouts){const v=PK[pkKey(e.event,r)];if(!v)continue;mine++;if(r.status!=="graded")continue;n++;you+=v===r.winner;mod+=!!r.correct}
  return{mine,n,you,mod}};
-const pkCard=()=>{const s=pkScore(),big=(v,l)=>`<div><div class="serif" style="font-size:44px;line-height:1">${v}</div><small class="muted">${l}</small></div>`;
+const pkCard=()=>{const s=pkScore(),big=(v,l)=>`<div><div class="cond" style="font-size:48px;font-weight:800;font-stretch:64%;line-height:1">${v}</div><small class="muted">${l}</small></div>`;
  const body=!s.mine?`<p class="muted" style="font-size:13.5px;margin:0">Pick the winners yourself on the <a href="#card" style="color:inherit">Fight card</a> page before the fights start. Your picks are scored here against the model's once the results are in.</p>`
   :!s.n?`<p class="muted" style="font-size:13.5px;margin:0">You've picked ${s.mine} bout${s.mine>1?"s":""}. They're scored here against the model's picks once the results are in.</p>`
   :`<div style="display:flex;gap:36px;margin:4px 0 8px">${big(`${s.you}/${s.n}`,"You")}${big(`${s.mod}/${s.n}`,"The model")}</div><p class="muted" style="font-size:13.5px;margin:0">${s.you>s.mod?"You're beating the model.":s.you<s.mod?"The model is ahead.":"Dead level."} Counted on the bouts you picked that have a winner.</p>`;
@@ -477,7 +548,7 @@ const sheet=id=>{const f=FX.by[id];if(!f)return;const v=(x,u="")=>x==null?"—":
   ["Height",ft(f.height_in)],["Reach",v(f.reach_in,"″")],["Stance",v(f.stance)],["Strikes landed / min",v(f.sig_per_min)],["Striking accuracy",v(f.sig_acc_pct,"%")],["Strikes absorbed / min",v(f.absorbed_per_min)],
   ["Takedowns / 15 min",v(f.td_per_15)],["Takedown defense",v(f.td_def_pct,"%")],["Sub attempts / 15 min",v(f.sub_per_15)],["KO/TKO wins",v(f.ko_wins)],["Decision wins",v(f.dec_wins)],["Status",f.active?"Current roster":"Former fighter"]];
  $("#mbody").innerHTML=`<div class="fsh"><div><div class="fsh-pic tilt"><div class="in">${pic(f,250,330)}</div></div>${f.photo?`<p class="faint" style="font-size:11px;margin:10px 0 0">Photo: <a href="${esc(f.photo.file_page)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.credit)}</a>, ${f.photo.license_url?`<a href="${esc(f.photo.license_url)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.photo.license)}</a>`:esc(f.photo.license)}.</p>`:""}</div>
- <div><div class="isch" style="margin-bottom:6px;align-items:flex-start"><div>${f.champion?`<span class="belt">${esc(f.champion)} champion</span>`:""}<div class="serif" style="font-size:40px;line-height:1;margin-top:8px">${esc(f.name)}</div><div class="muted">${line(f.nickname&&`“${esc(f.nickname)}”`,esc(f.division||"Open weight era"))}</div></div><button class="ib" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2;background:var(--card)" onclick="document.getElementById('modal').classList.remove('on')">✕</button></div>
+ <div><div class="isch" style="margin-bottom:6px;align-items:flex-start"><div>${f.champion?`<span class="belt">${esc(f.champion)} champion</span>`:""}<div class="fname">${esc(f.name)}</div><div class="muted">${line(f.nickname&&`“${esc(f.nickname)}”`,esc(f.division||"Open weight era"))}</div></div><button class="ib x" aria-label="Close" onclick="document.getElementById('modal').classList.remove('on')">${XI}</button></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn bone" data-act="vsstart" data-id="${f.id}">Match up vs…</button><button class="btn ghost" data-act="copy" data-u="fighter/${f.id}">Copy link</button>${F[f.id]?`<button class="btn ghost" data-f="${f.id}">On this week's card: skills and breakdown</button>`:""}${f.ufcstats_url?`<a class="btn ghost" href="${esc(f.ufcstats_url)}" target="_blank" rel="noopener">ufcstats.com</a>`:""}${f.wiki?`<a class="btn ghost" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikipedia</a>`:""}</div>
  <div class="sgrid">${st.map(([k,x])=>`<div><b>${esc(String(x))}</b><small>${k}</small></div>`).join("")}</div>
  <p class="faint" style="font-size:11.5px;margin:12px 0 0">UFC bouts only. Rates are per minute or per 15 minutes of UFC fight time.</p></div></div>`;
@@ -487,12 +558,18 @@ let tiltEl=null;
 document.addEventListener("pointermove",e=>{const el=e.target.closest(".tilt");if(tiltEl&&tiltEl!==el){tiltEl.style.removeProperty("--rx");tiltEl.style.removeProperty("--ry")}tiltEl=el;if(!el||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",`${(x*12).toFixed(2)}deg`);el.style.setProperty("--rx",`${(-y*10).toFixed(2)}deg`)},{passive:true});
 // the champions strip drifts and fades as you scroll down to the A-Z
-addEventListener("scroll",()=>{const s=$("#sel");if(s)s.style.setProperty("--sy",Math.min(scrollY,900))},{passive:true});
+addEventListener("scroll",()=>{const s=$("#sel");if(s)s.style.setProperty("--sy",Math.min(scrollY,900));if(!gwR)gwR=requestAnimationFrame(guide)},{passive:true});
+// guide words: the first and last fighter in view, like the head of a dictionary page
+let gwR=0;
+const guide=()=>{gwR=0;const g=$("#gw");if(!g)return;const top=$("#az").getBoundingClientRect().bottom+4,bot=innerHeight;let first=null,last=null;
+ for(const s of document.querySelectorAll("#fgrid .lsec")){const r=s.getBoundingClientRect();if(r.bottom<top)continue;if(r.top>bot)break;
+  for(const k of s.querySelectorAll(".fk")){const q=k.getBoundingClientRect();if(q.bottom<top||q.top>bot)continue;first??=k;last=k}}
+ const nm=k=>esc(k.querySelector(".fnm").textContent);g.innerHTML=first?`<b>${nm(first)}</b> to <b>${nm(last)}</b>`:""};
 let fqT=0;
 document.addEventListener("input",e=>{if(e.target.id!=="fq")return;S.fq=e.target.value;$("#q").value=S.fq;clearTimeout(fqT);fqT=setTimeout(()=>{const s=$("#sel");if(s)s.hidden=!!S.fq;paintGrid()},110)});
-V.market=()=>ttl("Model vs sportsbook, every bout","Where the books <em>disagree</em>")+`</div>${behind()}<div class="card"><div class="scroll"><table><tr><th>Bout</th><th class="num">Red odds</th><th class="num">Blue odds</th><th class="num">Margin</th><th class="num">Market (red)</th><th class="num">Model (red)</th><th class="num">Biggest gap</th></tr>${B.map(o=>{if(!o.odds)return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num muted" colspan="4">No prices yet</td><td class="num">${o.p}%</td><td></td></tr>`;const f=fair(o.odds),e=[o.p-f[0],100-o.p-f[1]],j=e[0]>e[1]?0:1;return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[0]}" data-o="${o.i}-0" aria-label="Red odds"></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[1]}" data-o="${o.i}-1" aria-label="Blue odds"></td><td class="num muted">${f[2].toFixed(1)}%</td><td class="num">${f[0].toFixed(1)}%</td><td class="num">${o.p}%</td><td class="num"><span class="pill" style="${e[j]>0?"background:var(--bone);color:var(--green)":"color:var(--mute)"}">${(j?o.b:o.a).s} ${sgn(e[j])}</span></td></tr>`}).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Prices: median of the sportsbooks on BestFightOdds, ${D.sources.odds_fetched_at?`fetched ${when(D.sources.odds_fetched_at)}`:"unavailable this update"}. Type American odds to recompute. The book's margin is removed before comparing. Analysis only, not betting advice.</p></div>`;
-const spark=v=>{const a=Math.min(...v),b=Math.max(...v),pts=v.map((y,i)=>`${i*14},${22-(y-a)/(b-a||1)*18}`).join(" ");const up=v[5]>=v[4];return`<svg width="72" height="24" viewBox="-1 0 74 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?"#EFE7DA":"#E8392B"}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="70" cy="${22-(v[5]-a)/(b-a||1)*18}" r="2.5" fill="${up?"#EFE7DA":"#E8392B"}"/></svg>`};
-const eloBar=(v,lo,hi,hot)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div style="width:80px;height:4px;border-radius:2px;background:rgba(239,231,218,.08)"><div style="height:4px;border-radius:2px;width:${(v-lo)/(hi-lo||1)*100}%;background:${hot?"var(--ver)":"var(--bone)"}"></div></div><b style="font-weight:600">${v}</b></div>`;
+V.market=()=>ttl("Every bout, with the sportsbooks' prices","Model vs the odds")+`</div>${behind()}<div class="card"><div class="scroll"><table><tr><th>Bout</th><th class="num">Red odds</th><th class="num">Blue odds</th><th class="num">Margin</th><th class="num">Market (red)</th><th class="num">Model (red)</th><th class="num">Biggest gap</th></tr>${B.map(o=>{if(!o.odds)return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num muted" colspan="4">No prices yet</td><td class="num">${o.p}%</td><td></td></tr>`;const f=fair(o.odds),e=[o.p-f[0],100-o.p-f[1]],j=e[0]>e[1]?0:1;return`<tr><td><span class="serif" style="font-size:19px">${o.a.s} <em class="faint">vs</em> ${o.b.s}</span></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[0]}" data-o="${o.i}-0" aria-label="Red odds"></td><td class="num"><input class="odd" type="number" step="5" value="${o.odds[1]}" data-o="${o.i}-1" aria-label="Blue odds"></td><td class="num muted">${f[2].toFixed(1)}%</td><td class="num">${f[0].toFixed(1)}%</td><td class="num">${o.p}%</td><td class="num"><span class="pill" style="${e[j]>0?"border:1px solid var(--gold);color:var(--gold)":"color:var(--mute)"}">${(j?o.b:o.a).s} ${sgn(e[j])}</span></td></tr>`}).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Prices: median of the sportsbooks on BestFightOdds, ${D.sources.odds_fetched_at?`fetched ${when(D.sources.odds_fetched_at)}`:"unavailable this update"}. Type American odds to recompute. The book's margin is removed before comparing. Analysis only, not betting advice.</p></div>`;
+const spark=v=>{const a=Math.min(...v),b=Math.max(...v),pts=v.map((y,i)=>`${i*14},${22-(y-a)/(b-a||1)*18}`).join(" ");const up=v[5]>=v[4];return`<svg width="72" height="24" viewBox="-1 0 74 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?"#F1EFE9":"#D7262E"}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="70" cy="${22-(v[5]-a)/(b-a||1)*18}" r="2.5" fill="${up?"#F1EFE9":"#D7262E"}"/></svg>`};
+const eloBar=(v,lo,hi,hot)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div style="width:80px;height:4px;border-radius:2px;background:rgba(241,239,233,.08)"><div style="height:4px;border-radius:2px;width:${(v-lo)/(hi-lo||1)*100}%;background:${hot?"var(--red)":"var(--ink)"}"></div></div><b style="font-weight:600">${v}</b></div>`;
 V.lab=()=>{const o=B[S.lab],m=model(o),mx=Math.max(...m.c.map(x=>Math.abs(x.v)),1e-9),pa=Math.round(m.p*100),M=D.model;
  const steps=[["Collect","Every UFC bout since 1994, round by round, from ufcstats.com."],["Freeze the past","Each fight only sees stats from before fight night, so nothing leaks from the result."],["Rate","An Elo rating moves after every fight, more for beating strong opponents or finishing."],["Compare",`Red minus blue on ${M.n_features} measures: rating, record, age, size, striking, wrestling, defense.`],["Predict",`Weights learned from every UFC bout since ${M.trained_from.slice(0,4)} turn the differences into one score; an S-curve turns it into a win %.`],["Check",`Tested on ${M.test_bouts.toLocaleString()} bouts from 2024 on that it never saw, then compared with the betting market.`]];
  const fs=Object.keys(F).map(fx).map(f=>{const bo=B.find(x=>x.a.k===f.k||x.b.k===f.k),red=bo.a.k===f.k;return{f,elo:f.elo,form:f.form,win:red?bo.p:100-bo.p,opp:red?bo.b:bo.a,st:f.sk?f.sk[0]:null,gr:f.sk?Math.round((f.sk[2]+f.sk[3])/2):null,ca:f.sk?f.sk[5]:null}});
@@ -502,29 +579,29 @@ V.lab=()=>{const o=B[S.lab],m=model(o),mx=Math.max(...m.c.map(x=>Math.abs(x.v)),
  const dv=D.rankings.divisions.find(x=>x.division===S.rkd)||D.rankings.divisions[0],dl=dv.fighters.length?Math.min(...dv.fighters.map(x=>x.elo))-40:0,dh=dv.fighters.length?Math.max(...dv.fighters.map(x=>x.elo)):1;
  const rankCard=S.rkm==="By division"
   ?`<div class="seg" data-g="rkd" style="flex-wrap:wrap;margin-bottom:14px">${D.rankings.divisions.map(x=>`<button class="${x.division===dv.division?"on":""}">${esc(x.division)}</button>`).join("")}</div><div class="scroll"><table><tr><th style="width:40px">#</th><th>Fighter</th><th class="num">Rating</th><th>Form</th><th class="num">UFC record</th><th class="num">Last fight</th></tr>${dv.fighters.map((x,i)=>`<tr${F[x.id]?` class="click" data-f="${x.id}"`:""}><td class="serif" style="font-size:22px;color:${i<3?"var(--bone)":"var(--faint)"}">${x.rank}</td><td><div class="serif" style="font-size:20px">${esc(x.name)}</div>${F[x.id]?`<div class="faint" style="font-size:12px">On this card</div>`:""}</td><td class="num" style="min-width:150px">${eloBar(x.elo,dl,dh,i===0)}</td><td>${spark(x.elo_history)}</td><td class="num">${x.record}</td><td class="num muted">${day(x.last_fight,{month:"short",year:"numeric"})}</td></tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">${esc(D.rankings.rule)}. Every rating comes from replaying each fighter's UFC history; form is the last six ratings.</p>`
-  :`<div class="scroll"><table><tr><th style="width:40px">#</th><th>Fighter</th>${th("elo","Rating")}<th>Form</th>${th("st","Striking")}${th("gr","Grappling")}${th("ca","Cardio")}${th("win","Next fight")}</tr>${fs.map((x,i)=>`<tr class="click" data-f="${x.f.k}"><td class="serif" style="font-size:22px;color:${i<3?"var(--bone)":"var(--faint)"}">${i+1}</td><td><div class="serif" style="font-size:20px">${x.f.n}</div><div class="faint" style="font-size:12px">${line(x.f.rec,nk(x.f))}</div></td><td class="num" style="min-width:150px">${eloBar(x.elo,lo,hi,i===0&&S.rk==="elo")}</td><td>${spark(x.form)}</td><td class="num">${x.st??"—"}</td><td class="num">${x.gr??"—"}</td><td class="num">${x.ca??"—"}</td><td class="num"><span class="pill" style="${x.win>=50?"background:rgba(239,231,218,.1)":"color:var(--mute)"}">${x.win}% vs ${x.opp.s}</span></td></tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Every rating comes from replaying each fighter's UFC history (debutants start at 1500); form is the last six ratings. Grappling averages the wrestling and grappling skills.</p>`;
- return ttl(`Trained on ${M.train_bouts.toLocaleString()} bouts through ${day(M.trained_through,{month:"short",day:"numeric",year:"numeric"})} · tested on ${M.test_bouts.toLocaleString()} it never saw`,"How the model <em>thinks</em>")+`</div>${behind()}
+  :`<div class="scroll"><table><tr><th style="width:40px">#</th><th>Fighter</th>${th("elo","Rating")}<th>Form</th>${th("st","Striking")}${th("gr","Grappling")}${th("ca","Cardio")}${th("win","Next fight")}</tr>${fs.map((x,i)=>`<tr class="click" data-f="${x.f.k}"><td class="serif" style="font-size:22px;color:${i<3?"var(--bone)":"var(--faint)"}">${i+1}</td><td><div class="serif" style="font-size:20px">${x.f.n}</div><div class="faint" style="font-size:12px">${line(x.f.rec,nk(x.f))}</div></td><td class="num" style="min-width:150px">${eloBar(x.elo,lo,hi,i===0&&S.rk==="elo")}</td><td>${spark(x.form)}</td><td class="num">${x.st??"—"}</td><td class="num">${x.gr??"—"}</td><td class="num">${x.ca??"—"}</td><td class="num"><span class="pill" style="${x.win>=50?"background:rgba(241,239,233,.1)":"color:var(--mute)"}">${x.win}% vs ${x.opp.s}</span></td></tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Every rating comes from replaying each fighter's UFC history (debutants start at 1500); form is the last six ratings. Grappling averages the wrestling and grappling skills.</p>`;
+ return ttl(`Trained on ${M.train_bouts.toLocaleString()} bouts through ${day(M.trained_through,{month:"short",day:"numeric",year:"numeric"})} · tested on ${M.test_bouts.toLocaleString()} it never saw`,"How the model works")+`</div>${behind()}
  <div class="card"><div class="ch"><h3>From raw fights to a win %</h3><span class="pill" style="border:1px solid var(--line)">6 steps</span></div><div class="pipe">${steps.map(([t,s],i)=>`<div class="ps"><i>${i+1}</i><div style="font-weight:500;margin:10px 0 4px">${t}</div><div class="muted" style="font-size:12.5px;line-height:1.45">${s}</div></div>`).join("")}</div></div>
  <div class="g2"><div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Walk through one prediction</h3><div class="seg" data-g="lab" style="flex-wrap:wrap">${B.map(b=>`<button class="${b.i===S.lab?"on":""}" data-v="${b.i}">${b.a.s}</button>`).join("")}</div></div>
-  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span class="ver">◀ pushes toward ${o.a.s}</span><span>pushes toward ${o.b.s} ▶</span></div>
-  <div class="scroll"><table class="contrib"><tr><th>Feature</th><th class="num">${o.a.s}</th><th class="num">${o.b.s}</th><th style="text-align:center">Effect</th><th class="num">Points</th></tr>${m.c.map(x=>{const w=Math.abs(x.v)/mx*50;return`<tr><td>${x.n}<div class="faint" style="font-size:11.5px;margin-top:2px">${x.sh}</div></td><td class="num muted">${x.ra}</td><td class="num muted">${x.rb}</td><td style="min-width:150px"><div class="axis"><span style="${x.v>=0?`right:50%;width:${w}%;background:var(--ver)`:`left:50%;width:${w}%;background:var(--bone)`}"></span></div></td><td class="num" style="color:${x.v>=0?"var(--ver)":"var(--bone)"}">${(x.v>=0?"+":"−")+Math.abs(x.v).toFixed(2)}</td></tr>`}).join("")}</table></div>
-  <div class="eq"><span>Score <b>${m.z.toFixed(2)}</b></span><span class="faint">÷ ${TEMP.toFixed(2)} calibration</span><span class="faint">→ S-curve →</span><span><b class="ver">${pa}%</b> ${o.a.s}</span><span><b>${100-pa}%</b> ${o.b.s}</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span class="ver">← Pushes toward ${o.a.s}</span><span class="blu">Pushes toward ${o.b.s} →</span></div>
+  <div class="scroll"><table class="contrib"><tr><th>Feature</th><th class="num">${o.a.s}</th><th class="num">${o.b.s}</th><th style="text-align:center">Effect</th><th class="num">Points</th></tr>${m.c.map(x=>{const w=Math.abs(x.v)/mx*50;return`<tr><td>${x.n}<div class="faint" style="font-size:11.5px;margin-top:2px">${x.sh}</div></td><td class="num muted">${x.ra}</td><td class="num muted">${x.rb}</td><td style="min-width:150px"><div class="axis"><span style="${x.v>=0?`right:50%;width:${w}%;background:var(--red)`:`left:50%;width:${w}%;background:var(--blue)`}"></span></div></td><td class="num" style="color:${x.v>=0?"var(--redt)":"var(--bluet)"}">${(x.v>=0?"+":"−")+Math.abs(x.v).toFixed(2)}</td></tr>`}).join("")}</table></div>
+  <div class="eq"><span>Score <b>${m.z.toFixed(2)}</b></span><span class="faint">÷ ${TEMP.toFixed(2)} calibration</span><span class="faint">→ S-curve →</span><span><b class="ver">${pa}%</b> ${o.a.s}</span><span><b class="blu">${100-pa}%</b> ${o.b.s}</span></div>
   <p class="faint" style="font-size:12px;margin:12px 0 0">Each row adds up the model's pushes from one group of related stats, and the rows add up to the score. The values are one example stat from each group, named under it; “(est.)” marks a profile value ufcstats doesn't list.</p></div>
- <div class="card"><div class="ch"><h3>The S-curve</h3></div><p class="muted" style="font-size:13px;margin:0 0 6px">Any score maps to a probability between 0 and 100%. Bigger gaps flatten out, so no fighter ever gets 100%.</p><div class="fig" style="min-height:260px"><svg id="curve"></svg></div><div style="margin-top:14px">${G.map(g=>`<div class="sk" style="grid-template-columns:150px 1fr 40px;margin:7px 0" title="${esc(g.includes.join(", "))}"><span class="muted" style="height:auto;background:none">${esc(g.group)}</span><div><span style="width:${g.avg_push_test/gmx*100}%;background:var(--ver)"></span></div><b style="font-weight:500;text-align:right">${g.avg_push_test.toFixed(2)}</b></div>`).join("")}<p class="faint" style="font-size:12px;margin:8px 0 0">How far each group of stats moves a typical prediction: the average push on the ${M.test_bouts.toLocaleString()} test bouts, in score points after calibration. Measured with the tested copy (trained on ${M.tested_copy_trained[0].slice(0,4)}–${M.tested_copy_trained[1]} bouts); the predictions use the same recipe refit on every bout through ${day(M.trained_through,{month:"short",year:"numeric"})}. Related stats share credit, so read groups, not single stats. Hover a group to see its stats.</p></div></div></div>
+ <div class="card"><div class="ch"><h3>The S-curve</h3></div><p class="muted" style="font-size:13px;margin:0 0 6px">Any score maps to a probability between 0 and 100%. Bigger gaps flatten out, so no fighter ever gets 100%.</p><div class="fig" style="min-height:260px"><svg id="curve"></svg></div><div style="margin-top:14px">${G.map(g=>`<div class="sk" style="grid-template-columns:150px 1fr 40px;margin:7px 0" title="${esc(g.includes.join(", "))}"><span class="muted" style="height:auto;background:none">${esc(g.group)}</span><div><span style="width:${g.avg_push_test/gmx*100}%"></span></div><b style="font-weight:500;text-align:right">${g.avg_push_test.toFixed(2)}</b></div>`).join("")}<p class="faint" style="font-size:12px;margin:8px 0 0">How far each group of stats moves a typical prediction: the average push on the ${M.test_bouts.toLocaleString()} test bouts, in score points after calibration. Measured with the tested copy (trained on ${M.tested_copy_trained[0].slice(0,4)}–${M.tested_copy_trained[1]} bouts); the predictions use the same recipe refit on every bout through ${day(M.trained_through,{month:"short",year:"numeric"})}. Related stats share credit, so read groups, not single stats. Hover a group to see its stats.</p></div></div></div>
  <div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Fighter rankings</h3><div class="seg" data-g="rkm">${["This card","By division"].map(s=>`<button class="${S.rkm===s?"on":""}">${s}</button>`).join("")}</div></div>${rankCard}</div>
- <div class="card"><div class="ch"><h3>Build status</h3></div><div class="steps">${[["Design the dashboard",1,"This app."],["Get the data",1,"Every UFC bout since 1994 from ufcstats.com, plus historical odds as a benchmark."],["Clean and engineer features",1,`${M.n_features} pre-fight measures and an Elo rating, with tests that nothing leaks from the result.`],["Train and calibrate",1,"Logistic regression, calibrated on 2023 bouts; LightGBM was tried and did no better, so the simpler model stays."],["Connect to the app",1,"This page reads data/predictions.json, written by python -m src.export."],["Keep it fresh",0,"Weekly automatic refresh and deploy."]].map(([t,d,s],i)=>`<div class="step ${d?"done":""}"><i>${d?"✓":i+1}</i><div><div style="font-weight:500">${t}</div><div class="muted" style="font-size:13px">${s}</div></div></div>`).join("")}</div></div>`};
+ <div class="card"><div class="ch"><h3>Build status</h3></div><div class="steps">${[["Design the dashboard",1,"This app."],["Get the data",1,"Every UFC bout since 1994 from ufcstats.com, plus historical odds as a benchmark."],["Clean and engineer features",1,`${M.n_features} pre-fight measures and an Elo rating, with tests that nothing leaks from the result.`],["Train and calibrate",1,"Logistic regression, calibrated on 2023 bouts; LightGBM was tried and did no better, so the simpler model stays."],["Connect to the app",1,"This page reads data/predictions.json, written by python -m src.export."],["Keep it fresh",0,"Weekly automatic refresh and deploy."]].map(([t,d,s],i)=>`<div class="step ${d?"done":""}"><i>${d?CK:i+1}</i><div><div style="font-weight:500">${t}</div><div class="muted" style="font-size:13px">${s}</div></div></div>`).join("")}</div></div>`};
 const curve=(svg)=>{const W2=svg.clientWidth,H=svg.clientHeight,L=34,Bt=H-28,X=z=>L+(z+4)/8*(W2-L-8),Y=p=>Bt-p*(Bt-10);const o=B[S.lab],m=model(o),zz=Math.max(-4,Math.min(4,m.z/TEMP));
  let pts="";for(let z=-4;z<=4.001;z+=.1)pts+=`${X(z).toFixed(1)},${Y(1/(1+Math.exp(-z))).toFixed(1)} `;
- let h=[0,.5,1].map(p=>`<line x1="${L}" x2="${W2}" y1="${Y(p)}" y2="${Y(p)}" stroke="#EFE7DA" stroke-opacity="${p===.5?.12:.07}"/><text x="0" y="${Y(p)+4}" font-size="11" fill="#EFE7DA" fill-opacity=".4">${p*100}%</text>`).join("");
- h+=`<text x="${X(-4)}" y="${H-6}" font-size="11" fill="#EFE7DA" fill-opacity=".4">Favors ${o.b.s}</text><text x="${X(4)}" y="${H-6}" text-anchor="end" font-size="11" fill="#EFE7DA" fill-opacity=".4">Favors ${o.a.s}</text>`;
- h+=`<polyline points="${pts}" fill="none" stroke="#EFE7DA" stroke-width="2"/><line x1="${X(zz)}" x2="${X(zz)}" y1="${Y(m.p)}" y2="${Bt}" stroke="#E8392B" stroke-dasharray="3 3"/><circle cx="${X(zz)}" cy="${Y(m.p)}" r="6" fill="#E8392B" stroke="#0C2D23" stroke-width="2"/><text x="${X(zz)+(zz>2?-10:10)}" y="${Y(m.p)-8}" text-anchor="${zz>2?"end":"start"}" font-size="13" font-weight="500" fill="#EFE7DA">${Math.round(m.p*100)}% ${o.a.s}</text>`;svg.innerHTML=h};
+ let h=[0,.5,1].map(p=>`<line x1="${L}" x2="${W2}" y1="${Y(p)}" y2="${Y(p)}" stroke="#F1EFE9" stroke-opacity="${p===.5?.12:.07}"/><text x="0" y="${Y(p)+4}" font-size="11" fill="#F1EFE9" fill-opacity=".4">${p*100}%</text>`).join("");
+ h+=`<text x="${X(-4)}" y="${H-6}" font-size="11" fill="#F1EFE9" fill-opacity=".4">Favors ${o.b.s}</text><text x="${X(4)}" y="${H-6}" text-anchor="end" font-size="11" fill="#F1EFE9" fill-opacity=".4">Favors ${o.a.s}</text>`;
+ h+=`<polyline points="${pts}" fill="none" stroke="#F1EFE9" stroke-width="2"/><line x1="${X(zz)}" x2="${X(zz)}" y1="${Y(m.p)}" y2="${Bt}" stroke="#D7262E" stroke-dasharray="3 3"/><circle cx="${X(zz)}" cy="${Y(m.p)}" r="6" fill="#D7262E" stroke="#1B1E25" stroke-width="2"/><text x="${X(zz)+(zz>2?-10:10)}" y="${Y(m.p)-8}" text-anchor="${zz>2?"end":"start"}" font-size="13" font-weight="500" fill="#F1EFE9">${Math.round(m.p*100)}% ${o.a.s}</text>`;svg.innerHTML=h};
 const calib=svg=>{const c=D.track_record.calibration,all=[...c.dashboard,...(c.market||[])].flatMap(q=>[q.pred,q.actual]),lo=Math.floor(Math.min(...all)*10)/10,hi=Math.ceil(Math.max(...all)*10)/10;
  const W2=svg.clientWidth,H=svg.clientHeight,L=34,Bt=H-30,X=p=>L+(p-lo)/(hi-lo)*(W2-L-8),Y=p=>Bt-(p-lo)/(hi-lo)*(Bt-24),tk=[];for(let v=Math.ceil(lo*10);v<=hi*10+1e-9;v+=2)tk.push(v/10);
- let h=tk.map(p=>`<line x1="${L}" x2="${W2}" y1="${Y(p)}" y2="${Y(p)}" stroke="#EFE7DA" stroke-opacity=".07"/><text x="0" y="${Y(p)+4}" font-size="11" fill="#EFE7DA" fill-opacity=".4">${Math.round(p*100)}%</text><text x="${X(p)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#EFE7DA" fill-opacity=".4">${Math.round(p*100)}%</text>`).join("");
- h+=`<text x="${W2}" y="${H}" text-anchor="end" font-size="11" fill="#EFE7DA" fill-opacity=".4">Chance given to the red corner →</text><text x="${L}" y="10" font-size="11" fill="#EFE7DA" fill-opacity=".4">↑ How often red won</text>`;
- h+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="#EFE7DA" stroke-opacity=".3" stroke-dasharray="3 3"/>`;
- const ser=(arr,col,w,r)=>`<polyline points="${arr.map(q=>`${X(q.pred).toFixed(1)},${Y(q.actual).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`+arr.map(q=>`<circle cx="${X(q.pred)}" cy="${Y(q.actual)}" r="${r}" fill="${col}" stroke="#0C2D23" stroke-width="1.5"><title>Said ${pc(q.pred)}%, won ${pc(q.actual)}% (${q.n} bouts)</title></circle>`).join("");
- if(c.market)h+=ser(c.market,"rgba(239,231,218,.55)",1.5,3.5);h+=ser(c.dashboard,"#E8392B",2,5);svg.innerHTML=h};
+ let h=tk.map(p=>`<line x1="${L}" x2="${W2}" y1="${Y(p)}" y2="${Y(p)}" stroke="#F1EFE9" stroke-opacity=".07"/><text x="0" y="${Y(p)+4}" font-size="11" fill="#F1EFE9" fill-opacity=".4">${Math.round(p*100)}%</text><text x="${X(p)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#F1EFE9" fill-opacity=".4">${Math.round(p*100)}%</text>`).join("");
+ h+=`<text x="${W2}" y="${H}" text-anchor="end" font-size="11" fill="#F1EFE9" fill-opacity=".4">Chance given to the red corner →</text><text x="${L}" y="10" font-size="11" fill="#F1EFE9" fill-opacity=".4">↑ How often red won</text>`;
+ h+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="#F1EFE9" stroke-opacity=".3" stroke-dasharray="3 3"/>`;
+ const ser=(arr,col,w,r)=>`<polyline points="${arr.map(q=>`${X(q.pred).toFixed(1)},${Y(q.actual).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`+arr.map(q=>`<circle cx="${X(q.pred)}" cy="${Y(q.actual)}" r="${r}" fill="${col}" stroke="#1B1E25" stroke-width="1.5"><title>Said ${pc(q.pred)}%, won ${pc(q.actual)}% (${q.n} bouts)</title></circle>`).join("");
+ if(c.market)h+=ser(c.market,"rgba(241,239,233,.55)",1.5,3.5);h+=ser(c.dashboard,"#D7262E",2,5);svg.innerHTML=h};
 V.record=()=>{const T=D.track_record,dm=T.dashboard,mk=T.with_odds.market,dw=T.with_odds.dashboard,el=T.elo_formula,pr=T.preregistered,ev=[...T.recent_events].reverse(),e=ev[Math.min(S.rev,ev.length-1)],hasM=e.bouts.some(r=>r.p_market!=null);
  const P=v=>(v*100).toFixed(1)+"%",kp=(l,v,s)=>`<div class="card kpi"><small>${l}</small><b>${v}</b><span class="faint" style="font-size:12px">${s}</span></div>`;
  const evl=n=>esc(n.startsWith("UFC Fight Night")&&n.includes(":")?n.split(/:\s*/)[1].replace(/ vs\. /g," vs "):n.split(":")[0]);
@@ -534,27 +611,49 @@ V.record=()=>{const T=D.track_record,dm=T.dashboard,mk=T.with_odds.market,dw=T.w
  const md=d=>day(d,{month:"short",day:"numeric"}),res=r=>r.status==="graded"?esc(r[r.winner+"_name"]):{draw:"Draw","no contest":"No contest","not found":"No result (cancelled or changed)",pending:"Not fought yet"}[r.status];
  const wait=pend.length?`Waiting for results: ${pend.map(x=>`${evl(x.event)} (${md(x.date)})`).join(", ")}. `:"";
  const live=LR.graded?`<div class="kpis">${kp("Bouts graded",LR.graded,LR.no_winner?`plus ${LR.no_winner} draw${LR.no_winner>1?"s":""} or no contest${LR.no_winner>1?"s":""}`:`since ${day(LR.first_prediction,{month:"short",day:"numeric",year:"numeric"})}`)}${kp("Winners picked",P(LR.accuracy),`${LR.correct} of ${LR.graded} · backtest ${P(dm.accuracy)}`)}${kp("Log loss",LR.log_loss.toFixed(3),"lower is better · a coin flip scores 0.693")}${LR.market?kp("Betting market",P(LR.market.accuracy),`picked right; model ${P(LR.market.model_accuracy)} on the same ${LR.market.n} bouts`):kp("Betting market","—","no odds on the graded bouts")}</div>
- <div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Graded events</h3><div class="seg" data-g="lev" style="flex-wrap:wrap">${lg.map((x,i)=>`<button class="${x===le?"on":""}" data-v="${i}">${evl(x.event)} · ${md(x.date)}</button>`).join("")}</div></div><div class="scroll"><table><tr><th>Bout</th><th class="num">Model pick</th><th class="num">Market pick</th><th>Result</th><th class="num">Right?</th></tr>${le.bouts.map(r=>`<tr><td><span class="serif" style="font-size:19px">${esc(short(r.red_name))} <em class="faint">vs</em> ${esc(short(r.blue_name))}</span></td><td class="num"><span class="pill" style="background:${r.correct===false?"rgba(232,57,43,.15)":"rgba(239,231,218,.1)"}">${pick(r.p_red,r)}</span></td><td class="num muted">${r.p_market==null?"—":pick(r.p_market,r)}</td><td>${res(r)}${r.method?` <span class="faint" style="font-size:12px">· ${esc(r.method)}</span>`:""}</td><td class="num" style="color:${r.correct===false?"var(--ver)":"var(--bone)"}">${r.correct==null?"—":r.correct?"✓":"✗"}</td></tr>`).join("")}</table></div>
+ <div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Graded events</h3><div class="seg" data-g="lev" style="flex-wrap:wrap">${lg.map((x,i)=>`<button class="${x===le?"on":""}" data-v="${i}">${evl(x.event)} · ${md(x.date)}</button>`).join("")}</div></div><div class="scroll"><table><tr><th>Bout</th><th class="num">Model pick</th><th class="num">Market pick</th><th>Result</th><th class="num">Right?</th></tr>${le.bouts.map(r=>`<tr><td><span class="serif" style="font-size:19px">${esc(short(r.red_name))} <em class="faint">vs</em> ${esc(short(r.blue_name))}</span></td><td class="num"><span class="pill" style="background:${r.correct===false?"rgba(215,38,46,.15)":"rgba(241,239,233,.1)"}">${pick(r.p_red,r)}</span></td><td class="num muted">${r.p_market==null?"—":pick(r.p_market,r)}</td><td>${res(r)}${r.method?` <span class="faint" style="font-size:12px">· ${esc(r.method)}</span>`:""}</td><td class="num" style="color:${r.correct===false?"var(--ver)":"var(--bone)"}">${r.correct==null?"—":r.correct?CK:XI}</td></tr>`).join("")}</table></div>
  <p class="faint" style="font-size:12px;margin:14px 0 0">${esc(LR.what)} ${esc(LR.rule)} ${wait}One card is a small sample: judge this over many events, not one night.</p></div>`
   :`<div class="card"><h3 style="margin:0 0 8px">No graded fights yet</h3><p class="muted" style="font-size:13.5px;margin:0">${pend.length?`The first live check is ${evl(pend[0].event)} on ${day(pend[0].date,{weekday:"long",month:"short",day:"numeric"})}. Its ${pend[0].bouts.length} predictions were saved on ${md(pend[0].bouts[0].predicted_at.slice(0,10))}, before the fights, and are graded in the first weekly update after the results are in.`:"Each week's predictions are saved before the fights and graded here once the results are in."}</p><p class="faint" style="font-size:12px;margin:12px 0 0">${esc(LR.what)} The saved predictions are in data/prediction_log.csv; git history shows when each was saved. Analysis only, not betting advice.</p></div>`;
- return ttl("Live predictions, then the backtest","Track <em>record</em>")+`</div>
+ return ttl("Live predictions, then the backtest","Track record")+`</div>
  <h3 style="margin:0 0 12px">Live record <span class="muted" style="font-size:13px;font-weight:400">· predictions saved before each fight</span></h3>
  ${live}
  ${pkCard()}
  <h3 style="margin:30px 0 12px">Backtest <span class="muted" style="font-size:13px;font-weight:400">· ${day(T.period[0],{month:"short",year:"numeric"})} – ${day(T.period[1],{month:"short",year:"numeric"})} · bouts the model never saw</span></h3>
  <div class="kpis">${kp("Bouts graded",dm.n.toLocaleString(),"none used in training")}${kp("Winners picked",P(dm.accuracy),`Elo rating alone: ${P(el.accuracy)}`)}${kp("Log loss",dm.log_loss.toFixed(3),"lower is better · a coin flip scores 0.693")}${kp("Betting market",P(mk.accuracy),`picked right; model ${P(dw.accuracy)} on the same ${mk.n} bouts`)}</div>
  <div class="g2"><div class="card"><div class="ch"><h3>Year by year</h3><span class="muted" style="font-size:12.5px">Log loss: lower is better</span></div><div class="scroll"><table><tr><th>Year</th><th class="num">Bouts</th><th class="num">Picked right</th><th class="num">Log loss</th><th class="num">Market*</th><th class="num">Model*</th></tr>${T.by_year.map(y=>`<tr><td class="serif" style="font-size:20px">${y.year}</td><td class="num">${y.n}</td><td class="num">${P(y.acc)}</td><td class="num">${y.dash.toFixed(3)}</td><td class="num muted">${y.market==null?"—":y.market.toFixed(3)}</td><td class="num muted">${y.dash_on_odds==null?"—":y.dash_on_odds.toFixed(3)}</td></tr>`).join("")}</table></div><p class="faint" style="font-size:12px;margin:14px 0 0">Bouts with a winner only: draws and no contests can't be graded${new Set(T.by_year.map(y=>y.n)).size===1&&T.by_year.length>1?` (each year happens to have ${T.by_year[0].n})`:""}. * Log loss on the bouts with odds in the historical odds dataset (${mk.n} of ${dm.n.toLocaleString()}). Analysis only, not betting advice.</p></div>
- <div class="card"><div class="ch"><h3>Calibration</h3><div class="muted" style="font-size:12.5px;display:flex;gap:14px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ver);margin-right:6px"></i>Model</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(239,231,218,.55);margin-right:6px"></i>Market</span></div></div><p class="muted" style="font-size:13px;margin:0 0 6px">Bouts sorted by the chance given to the red corner, in ten equal groups. Honest chances sit on the dashed line.</p><div class="fig" style="min-height:280px"><svg id="calib"></svg></div></div></div>
- <div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Latest graded events</h3><div class="seg" data-g="rev" style="flex-wrap:wrap">${ev.map((x,i)=>`<button class="${x===e?"on":""}" data-v="${i}">${evl(x.event)} · ${day(x.date,{month:"short",day:"numeric"})}</button>`).join("")}</div></div><div class="scroll"><table><tr><th>Bout</th><th class="num">Model pick</th>${hasM?`<th class="num">Market pick</th>`:""}<th>Winner</th><th class="num">Right?</th></tr>${e.bouts.map(r=>`<tr><td><span class="serif" style="font-size:19px">${esc(short(r.red_name))} <em class="faint">vs</em> ${esc(short(r.blue_name))}</span></td><td class="num"><span class="pill" style="background:${r.correct?"rgba(239,231,218,.1)":"rgba(232,57,43,.15)"}">${pick(r.p_red,r)}</span></td>${hasM?`<td class="num muted">${r.p_market==null?"—":pick(r.p_market,r)}</td>`:""}<td>${esc(r.red_won?r.red_name:r.blue_name)}</td><td class="num" style="color:${r.correct?"var(--bone)":"var(--ver)"}">${r.correct?"✓":"✗"}</td></tr>`).join("")}</table></div>
+ <div class="card"><div class="ch"><h3>Calibration</h3><div class="muted" style="font-size:12.5px;display:flex;gap:14px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ver);margin-right:6px"></i>Model</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(241,239,233,.55);margin-right:6px"></i>Market</span></div></div><p class="muted" style="font-size:13px;margin:0 0 6px">Bouts sorted by the chance given to the red corner, in ten equal groups. Honest chances sit on the dashed line.</p><div class="fig" style="min-height:280px"><svg id="calib"></svg></div></div></div>
+ <div class="card"><div class="ch" style="flex-wrap:wrap"><h3>Latest graded events</h3><div class="seg" data-g="rev" style="flex-wrap:wrap">${ev.map((x,i)=>`<button class="${x===e?"on":""}" data-v="${i}">${evl(x.event)} · ${day(x.date,{month:"short",day:"numeric"})}</button>`).join("")}</div></div><div class="scroll"><table><tr><th>Bout</th><th class="num">Model pick</th>${hasM?`<th class="num">Market pick</th>`:""}<th>Winner</th><th class="num">Right?</th></tr>${e.bouts.map(r=>`<tr><td><span class="serif" style="font-size:19px">${esc(short(r.red_name))} <em class="faint">vs</em> ${esc(short(r.blue_name))}</span></td><td class="num"><span class="pill" style="background:${r.correct?"rgba(241,239,233,.1)":"rgba(215,38,46,.15)"}">${pick(r.p_red,r)}</span></td>${hasM?`<td class="num muted">${r.p_market==null?"—":pick(r.p_market,r)}</td>`:""}<td>${esc(r.red_won?r.red_name:r.blue_name)}</td><td class="num" style="color:${r.correct?"var(--bone)":"var(--ver)"}">${r.correct?CK:XI}</td></tr>`).join("")}</table></div>
  <p class="faint" style="font-size:12px;margin:14px 0 0">${esc(T.what)} ${esc(T.caveat)} The model fixed before the test picked ${P(pr.accuracy)} with log loss ${pr.log_loss.toFixed(3)}. Live predictions are graded in the Live record above.${hasM?" “—”: no odds in the historical dataset for that bout.":" The historical odds dataset has no prices for this event, so there is no market pick."}</p></div>`};
 V.options=()=>ttl("Display and preview","Preferences")+`</div><div class="card"><div class="opt" style="border:0"><div><div style="font-weight:500">Odds format</div><div class="muted" style="font-size:13px">How betting odds are shown across the app.</div></div><div class="seg" data-g="fmt"><button class="${S.fmt==="us"?"on":""}" data-v="us">American</button><button class="${S.fmt==="dec"?"on":""}" data-v="dec">Decimal</button></div></div><div class="opt"><div><div style="font-weight:500">Preview live event</div><div class="muted" style="font-size:13px">Shows the sidebar card in its LIVE state, as it looks during a fight (sample round and clock).</div></div><button class="tog ${S.live?"on":""}" data-act="live" aria-label="Preview live event" aria-pressed="${S.live}"></button></div></div>`;
 
+// ---------- Betting: every fighter's price, the chance that price needs, and the model's chance ----------
+// Break-even: how often a fighter has to win for a bet at that price to pay back, the bookmaker's cut
+// included (1 / decimal odds). The model leans to a side when its chance is above that. The prices are the
+// median across the sportsbooks on BestFightOdds (src/odds.py); the model never sees them.
+const leanWord=g=>g>=10?"strong lean":g>=5?"lean":"slight lean";
+V.betting=()=>{const T=D.track_record,mk=T.with_odds.market,dw=T.with_odds.dashboard,P=v=>(v*100).toFixed(1)+"%";
+ const rows=B.map(o=>{if(!o.odds)return{o,best:-1e9};const be=o.odds.map(v=>imp(v)*100),fr=fair(o.odds),m=[o.p,100-o.p],g=[m[0]-be[0],m[1]-be[1]],j=g[0]>=g[1]?0:1,s=Math.round(fr[0]);
+  return{o,be,say:[s,100-s],m,g,j,best:g[j]}});
+ const list=S.bsort==="Biggest lean"?[...rows].sort((p,q)=>q.best-p.best):rows,leans=rows.filter(r=>r.best>0).sort((p,q)=>q.best-p.best),priced=rows.filter(r=>r.o.odds).length;
+ const books=Math.max(0,...B.map(o=>o.raw.odds?o.raw.odds.books:0)),at=D.sources.odds_fetched_at;
+ const half=(r,k)=>{const o=r.o,f=k?o.b:o.a,on=r.best>0&&r.j===k,side=o.odds[k]===o.odds[1-k]?"Even":o.odds[k]<o.odds[1-k]?"Favorite":"Underdog";
+  return`<div class="bf ${k?"b":"r"}${on?" lean":""}"><div class="bn">${f.n}</div><div class="bo">${oddsTxt(o.odds[k])}<small>${side}</small></div><div class="bl">Needs <b>${r.be[k].toFixed(0)}%</b> to break even · Model <b>${r.m[k]}%</b></div>${on?`<span class="tag">Model's ${leanWord(r.g[k])} · +${r.g[k].toFixed(1)} pts</span>`:""}</div>`};
+ const bar=(l,x,y)=>`<div class="b2"><div class="lv"><b class="ver">${x}%</b><span>${l}</span><b class="blu">${y}%</b></div><div class="split"><i style="flex:${x}"></i><u style="flex:${y}"></u></div></div>`;
+ const bout=r=>{const o=r.o,head=`<div class="bh"><span>${line(o.tag,o.wc,o.rds+" rounds")}</span><button class="lk" data-bout="${o.i}" data-go="predictions">Full breakdown</button></div>`;
+  if(!o.odds)return`<article class="bet">${head}<div class="bgr"><div class="bf r"><div class="bn">${o.a.n}</div></div><div class="bsp"><p class="bnone" style="margin:0">No sportsbook prices yet</p></div><div class="bf b"><div class="bn">${o.b.n}</div></div></div></article>`;
+  return`<article class="bet">${head}<div class="bgr">${half(r,0)}<div class="bsp">${bar("Odds say",r.say[0],r.say[1])}${bar("Model says",r.m[0],r.m[1])}${r.best>0?"":`<p class="bnone" style="margin:0">No lean: the price needs more than the model's chance on both sides.</p>`}</div>${half(r,1)}</div></article>`};
+ return ttl(`${EVS} · median of ${books} sportsbooks · ${at?`odds checked ${when(at)}`:"no odds this update"}`,"Betting")+`<div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" data-g="bsort">${["Card order","Biggest lean"].map(s=>`<button class="${S.bsort===s?"on":""}">${s}</button>`).join("")}</div><div class="seg" data-g="fmt"><button class="${S.fmt==="us"?"on":""}" data-v="us">American</button><button class="${S.fmt==="dec"?"on":""}" data-v="dec">Decimal</button></div></div></div>
+ <div class="call" role="note" style="margin:0"><i></i><span><b>Analysis only, not betting advice.</b> A lean means the model gives a fighter a better chance than their price needs. It isn't a tip: on ${mk.n.toLocaleString()} past bouts with odds, the betting market picked the winner ${P(mk.accuracy)} of the time and the model ${P(dw.accuracy)}. Betting is for adults only (21+ in most US states).</span></div>
+ ${leans.length?`<div class="bsum"><span class="muted">Model's strongest leans</span>${leans.slice(0,3).map(r=>`<span><b>${(r.j?r.o.b:r.o.a).s}</b> <span class="muted">${oddsTxt(r.o.odds[r.j])} · +${r.best.toFixed(1)} pts</span></span>`).join("")}<span class="faint" style="margin-left:auto">${leans.length} of ${priced} bouts have a lean</span></div>`:priced?`<div class="bsum"><span class="muted">No leans on this card: every price needs more than the model's chance.</span></div>`:""}
+ <div class="bets">${list.map(bout).join("")}</div>
+ <p class="faint" style="font-size:12.5px;margin:0">Odds: the median price across the sportsbooks on <a href="https://www.bestfightodds.com/">BestFightOdds</a> that list both fighters${at?`, fetched ${when(at)}`:""}. Needs to break even: how often a fighter must win for a bet at that price to pay back, with the bookmaker's cut included. Odds say: the same prices with the cut removed. Model says: Octagon IQ's chance, which never uses the odds. Pts: percentage points of the model's chance above break-even. Prices you edit on the Market page carry over here until you reload.</p>`};
+
 // ---------- router ----------
-const LBL={overview:"Overview",card:"Fight card",predictions:"Predictions",fighters:"Fighters",market:"Market",lab:"Model lab",record:"Track record",options:"Preferences"};
+const LBL={overview:"Overview",card:"Fight card",predictions:"Predictions",betting:"Betting",fighters:"Fighters",market:"Market",lab:"Model lab",record:"Track record",options:"Preferences"};
 let ro=null;
 const render=()=>{if(!D)return;const h=location.hash.slice(1);let r=h.split("/")[0];if(r==="vs"||r==="fighter")r="fighters";if(!V[r])r="predictions";
  document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
- $("#crumb").innerHTML=`<span>${LBL[r]}</span><span class="faint">/</span><b>${r==="predictions"?bt().a.s+" vs "+bt().b.s:`${EVS}, ${day(EVDATE,{month:"short",day:"numeric"})}`}</b>`;
+ $("#crumb").innerHTML=`<b>${vs(D.event.name)}</b>`;document.title=`${LBL[r]} · Octagon IQ`;
  $("#view").innerHTML=V[r]();if(r==="fighters"){paintGrid();if(FX)deep(h)}if(ro)ro.disconnect();
  const sb=$("#bars"),sp=$("#polar"),sc=$("#curve"),sl=$("#calib");if(sc){ro=new ResizeObserver(()=>curve(sc));ro.observe(sc);return}
  if(sl){ro=new ResizeObserver(()=>calib(sl));ro.observe(sl);return}
@@ -577,7 +676,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-pk],[data-
  if(t.dataset.pk){const k=t.dataset.k;if(PK[k]===t.dataset.pk)delete PK[k];else PK[k]=t.dataset.pk;pkSave();render();return}
  if(t.dataset.rk){S.rk=t.dataset.rk;render();return}
  if(t.dataset.bout!=null){S.bout=+t.dataset.bout;if(t.dataset.go&&location.hash!=="#"+t.dataset.go){location.hash=t.dataset.go;return}render();return}
- if(t.dataset.f){const f=fx(t.dataset.f),o=B.find(x=>x.a.k===f.k||x.b.k===f.k);$("#mbody").innerHTML=`<div class="ch"><div><div class="serif" style="font-size:34px;line-height:1">${f.n}</div><div class="muted">${line(nk(f),f.rec,f.ht!=="—"&&f.ht,f.rch!=="—"&&f.rch+" reach",f.st!=="—"&&f.st,f.age!=="—"&&"age "+f.age)}</div></div><button class="ib" aria-label="Close" onclick="document.getElementById('modal').classList.remove('on')">✕</button></div><div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="fig" style="min-height:260px"><svg id="mp"></svg></div><div>${TP.map(([k,u],i)=>`<div class="kv"><span style="text-transform:none;letter-spacing:0">${k}</span><b>${f.t&&f.t[i]!=null?f.t[i]+u:"—"}</b></div>`).join("")}<div class="kv"><span style="text-transform:none;letter-spacing:0">Elo rating</span><b>${f.elo}</b></div><button class="btn bone" style="margin-top:16px;width:100%" data-bout="${o.i}" data-go="predictions" onclick="document.getElementById('modal').classList.remove('on')">Open ${o.a.s} vs ${o.b.s}</button></div></div>`;$("#modal").classList.add("on");polar($("#mp"),f,f,f.k===o.a.k?"Red":"Blue");return}
+ if(t.dataset.f){const f=fx(t.dataset.f),o=B.find(x=>x.a.k===f.k||x.b.k===f.k);$("#mbody").innerHTML=`<div class="ch"><div><div class="fname" style="font-size:38px;margin:0">${f.n}</div><div class="muted">${line(nk(f),f.rec,f.ht!=="—"&&f.ht,f.rch!=="—"&&f.rch+" reach",f.st!=="—"&&f.st,f.age!=="—"&&"age "+f.age)}</div></div><button class="ib" aria-label="Close" onclick="document.getElementById('modal').classList.remove('on')">${XI}</button></div><div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="fig" style="min-height:260px"><svg id="mp"></svg></div><div>${TP.map(([k,u],i)=>`<div class="kv"><span style="text-transform:none;letter-spacing:0">${k}</span><b>${f.t&&f.t[i]!=null?f.t[i]+u:"—"}</b></div>`).join("")}<div class="kv"><span style="text-transform:none;letter-spacing:0">Elo rating</span><b>${f.elo}</b></div><button class="btn bone" style="margin-top:16px;width:100%" data-bout="${o.i}" data-go="predictions" onclick="document.getElementById('modal').classList.remove('on')">Open ${o.a.s} vs ${o.b.s}</button></div></div>`;$("#modal").classList.add("on");polar($("#mp"),f,f,f.k===o.a.k?"Red":"Blue");return}
  if(t.dataset.act==="live"){S.live=!S.live;ec();render();return}
  if(t.dataset.act==="photo"){$("#file").click();return}
  const g=t.parentElement.dataset.g;if(g==="lab"){S.lab=+t.dataset.v;render();return}
@@ -590,14 +689,14 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.dataset.o)return;co
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modal").classList.remove("on")});
 
 // ---------- load ----------
-const showError=err=>{$("#crumb").innerHTML=`<b>Data unavailable</b>`;$("#foot").textContent="";$("#ec").className="ec";$("#ec")._h=null;$("#ec").innerHTML=`<div class="muted" style="font-size:12.5px">No event data.</div>`;
+const showError=err=>{$("#crumb").innerHTML=`<b>Data unavailable</b>`;$("#strip").innerHTML="";$("#foot").textContent="";$("#ec").className="ec";$("#ec")._h=null;$("#ec").innerHTML=`<div class="muted" style="font-size:12.5px">No event data.</div>`;
  $("#view").innerHTML=`<div class="card" role="alert" style="text-align:center;padding:56px 24px"><div class="serif" style="font-size:34px">Couldn't load the predictions</div><p class="muted" style="max-width:540px;margin:10px auto 6px">This page reads <b style="font-weight:500">data/predictions.json</b>. Create it with <b style="font-weight:500">python -m src.export</b>, then serve the web folder with <b style="font-weight:500">python -m http.server</b>. Browsers won't load it when the page is opened straight from disk.</p><p class="faint" style="font-size:12px;margin:0 0 20px">${esc(err&&err.message||err)}</p><button class="btn bone" style="display:inline-flex" data-act="retry">Try again</button></div>`};
 const init=async()=>{nav();ec();$("#crumb").innerHTML=`<b>Loading…</b>`;
  $("#view").innerHTML=`<div class="card" aria-busy="true" style="text-align:center;padding:56px 24px"><div class="serif" style="font-size:34px">Loading the latest predictions…</div><p class="muted" style="margin:10px 0 0">Reading data/predictions.json</p></div>`;
  try{const r=await fetch("data/predictions.json",{cache:"no-cache"});if(!r.ok)throw new Error(`data/predictions.json: HTTP ${r.status} ${r.statusText}`);
   const d=await r.json();if(!d||!Array.isArray(d.bouts)||!d.bouts.length)throw new Error("data/predictions.json has no bouts");load(d);}
  catch(err){showError(err);return}
- nav();events();foot();ec();render();checkCard()};
+ nav();events();strip();foot();ec();render();checkCard()};
 // the cursor blob: eases toward the pointer each frame and stretches with its speed
 (()=>{const b=document.querySelector(".blob");if(!b)return;
  if(matchMedia("(hover:none),(prefers-reduced-motion:reduce)").matches){b.remove();return}
