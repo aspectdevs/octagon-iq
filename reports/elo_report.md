@@ -25,18 +25,18 @@ For reference, a coin flip scores log loss 0.6931, Brier 0.25, accuracy 50%. Tes
 | 1 | Jon Jones | 2012 | 2012 | 24 | Heavyweight | 1942 > 1953 > 1966 > 1979 > 1994 > 2012 |
 | 2 | Islam Makhachev | 1991 | 1991 | 19 | Welterweight | 1881 > 1914 > 1938 > 1954 > 1973 > 1991 |
 | 3 | Alexander Volkanovski | 1892 | 1908 | 19 | Featherweight | 1893 > 1860 > 1818 > 1840 > 1862 > 1892 |
-| 4 | Charles Oliveira | 1868 | 1883 | 37 | Lightweight | 1874 > 1830 > 1842 > 1808 > 1832 > 1868 |
-| 5 | Ciryl Gane | 1864 | 1864 | 15 | Heavyweight | 1757 > 1779 > 1811 > 1811 > 1845 > 1864 |
-| 6 | Dricus Du Plessis | 1857 | 1859 | 11 | Middleweight | 1768 > 1801 > 1834 > 1859 > 1823 > 1857 |
-| 7 | Max Holloway | 1857 | 1880 | 33 | Welterweight | 1857 > 1880 > 1840 > 1868 > 1833 > 1857 |
-| 8 | Petr Yan | 1846 | 1846 | 17 | Bantamweight | 1664 > 1704 > 1745 > 1768 > 1811 > 1846 |
-| 9 | Valentina Shevchenko | 1840 | 1840 | 19 | Women's Flyweight | 1801 > 1756 > 1750 > 1778 > 1808 > 1840 |
-| 10 | Justin Gaethje | 1830 | 1830 | 16 | Lightweight | 1718 > 1762 > 1739 > 1762 > 1792 > 1830 |
+| 4 | Ciryl Gane | 1864 | 1864 | 15 | Heavyweight | 1757 > 1779 > 1811 > 1811 > 1845 > 1864 |
+| 5 | Dricus Du Plessis | 1857 | 1859 | 11 | Middleweight | 1768 > 1801 > 1834 > 1859 > 1823 > 1857 |
+| 6 | Max Holloway | 1857 | 1880 | 33 | Welterweight | 1857 > 1880 > 1840 > 1868 > 1833 > 1857 |
+| 7 | Petr Yan | 1846 | 1846 | 17 | Bantamweight | 1664 > 1704 > 1745 > 1768 > 1811 > 1846 |
+| 8 | Valentina Shevchenko | 1840 | 1840 | 19 | Women's Flyweight | 1801 > 1756 > 1750 > 1778 > 1808 > 1840 |
+| 9 | Justin Gaethje | 1830 | 1830 | 16 | Lightweight | 1718 > 1762 > 1739 > 1762 > 1792 > 1830 |
+| 10 | Alex Pereira | 1829 | 1837 | 14 | Heavyweight | 1820 > 1836 > 1801 > 1836 > 1802 > 1829 |
 | 11 | Arman Tsarukyan | 1827 | 1827 | 13 | Lightweight | 1674 > 1696 > 1737 > 1781 > 1808 > 1827 |
-| 12 | Ilia Topuria | 1823 | 1862 | 10 | Lightweight | 1714 > 1746 > 1788 > 1829 > 1862 > 1823 |
-| 13 | Alexander Volkov | 1822 | 1822 | 20 | Heavyweight | 1754 > 1780 > 1748 > 1780 > 1807 > 1822 |
-| 14 | Stipe Miocic | 1819 | 1877 | 19 | Heavyweight | 1840 > 1806 > 1845 > 1877 > 1838 > 1819 |
-| 15 | Magomed Ankalaev | 1817 | 1834 | 17 | Light Heavyweight | 1754 > 1778 > 1799 > 1834 > 1799 > 1817 |
+| 12 | Charles Oliveira | 1824 | 1883 | 38 | Lightweight | 1830 > 1842 > 1808 > 1832 > 1868 > 1824 |
+| 13 | Ilia Topuria | 1823 | 1862 | 10 | Lightweight | 1714 > 1746 > 1788 > 1829 > 1862 > 1823 |
+| 14 | Alexander Volkov | 1822 | 1822 | 20 | Heavyweight | 1754 > 1780 > 1748 > 1780 > 1807 > 1822 |
+| 15 | Stipe Miocic | 1819 | 1877 | 19 | Heavyweight | 1840 > 1806 > 1845 > 1877 > 1838 > 1819 |
 
 ## Rating spread
-- Active fighters: 926; Elo median 1538, 10th-90th percentile 1419-1695, max 2012.
+- Active fighters: 927; Elo median 1538, 10th-90th percentile 1419-1695, max 2012.

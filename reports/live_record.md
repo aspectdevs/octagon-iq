@@ -6,22 +6,23 @@ Live record: for every bout, the last prediction saved before fight day, graded 
 
 Picks are the fighter given 50% or more. Draws and no contests are not graded. Market = BestFightOdds consensus with the margin removed, on bouts with odds. Analysis only, not betting advice.
 
-No graded bouts yet.
+**6 of 12 winners picked (50.0%)**, log loss 0.706 (coin flip 0.693), Brier 0.250.
+On the 12 graded bouts with odds: model 6 right (log loss 0.706), market 6 right (log loss 0.706).
 
 ## UFC 335: Oliveira vs. Lopes (2026-12-12)
 
 | Red | Blue | Model P(red) | Market P(red) | Saved | Result | Pick right? |
 |---|---|---|---|---|---|---|
-| Charles Oliveira | Diego Lopes | 47% | 58% | 2026-12-11 | not fought yet / no result yet |  |
-| Alex Pereira | Sergei Pavlovich | 49% | 38% | 2026-12-11 | not fought yet / no result yet |  |
-| Brandon Moreno | Charles Johnson | 68% | 68% | 2026-12-11 | not fought yet / no result yet |  |
-| King Green | Jared Gordon | 61% | 68% | 2026-12-11 | not fought yet / no result yet |  |
-| Damian Pinas | Christopher Ewert | 81% | 89% | 2026-12-11 | not fought yet / no result yet |  |
-| Kyler Phillips | Ethyn Ewing | 35% | 29% | 2026-12-11 | not fought yet / no result yet |  |
-| Chase Hooper | Chris Padilla | 51% | 38% | 2026-12-11 | not fought yet / no result yet |  |
-| Chris Gutiérrez | Cody Haddon | 36% | 25% | 2026-12-11 | not fought yet / no result yet |  |
-| Quentin Pasley | Junior Tafa | 51% | 74% | 2026-12-11 | not fought yet / no result yet |  |
-| Jacqueline Cavalcanti | Michelle Montague | 60% | 41% | 2026-12-11 | not fought yet / no result yet |  |
-| Malcolm Wellmaker | John Yannis | 40% | 59% | 2026-12-11 | not fought yet / no result yet |  |
-| Angela Hill | Shanelle Dyer | 16% | 30% | 2026-12-11 | not fought yet / no result yet |  |
-| Roque Conceição Jr. | Nilson Rojas | 48% | 66% | 2026-12-11 | not fought yet / no result yet |  |
+| Charles Oliveira | Diego Lopes | 47% | 58% | 2026-12-11 | Diego Lopes won (KO (punches), Wikipedia) | yes |
+| Alex Pereira | Sergei Pavlovich | 49% | 38% | 2026-12-11 | Alex Pereira won (KO (punches), Wikipedia) | no |
+| Brandon Moreno | Charles Johnson | 68% | 68% | 2026-12-11 | Brandon Moreno won (Decision (unanimous) (29–28, 29–28, 29–28), Wikipedia) | yes |
+| King Green | Jared Gordon | 61% | 68% | 2026-12-11 | Jared Gordon won (Decision (unanimous) (29–27, 29–27, 29–27), Wikipedia) | no |
+| Damian Pinas | Christopher Ewert | 81% | 89% | 2026-12-11 | Damian Pinas won (TKO (punch), Wikipedia) | yes |
+| Kyler Phillips | Ethyn Ewing | 35% | 29% | 2026-12-11 | Ethyn Ewing won (Decision (unanimous) (29–28, 29–28, 30–27), Wikipedia) | yes |
+| Chase Hooper | Chris Padilla | 51% | 38% | 2026-12-11 | no contest |  |
+| Chris Gutiérrez | Cody Haddon | 36% | 25% | 2026-12-11 | Cody Haddon won (Submission (rear-naked choke), Wikipedia) | yes |
+| Quentin Pasley | Junior Tafa | 51% | 74% | 2026-12-11 | Junior Tafa won (TKO (punches), Wikipedia) | no |
+| Jacqueline Cavalcanti | Michelle Montague | 60% | 41% | 2026-12-11 | Michelle Montague won (Technical Submission (kimura), Wikipedia) | no |
+| Malcolm Wellmaker | John Yannis | 40% | 59% | 2026-12-11 | John Yannis won (Decision (split) (29–28, 28–29, 29–28), Wikipedia) | yes |
+| Angela Hill | Shanelle Dyer | 16% | 30% | 2026-12-11 | Angela Hill won (Decision (unanimous) (29–28, 29–28, 29–28), Wikipedia) | no |
+| Roque Conceição Jr. | Nilson Rojas | 48% | 66% | 2026-12-11 | Roque Conceição Jr. won (Decision (unanimous) (30–27, 29–27, 29–27), Wikipedia) | no |
