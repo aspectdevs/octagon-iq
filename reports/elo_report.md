@@ -33,7 +33,7 @@ For reference, a coin flip scores log loss 0.6931, Brier 0.25, accuracy 50%. Tes
 | 9 | Justin Gaethje | 1830 | 1830 | 16 | Lightweight | 1718 > 1762 > 1739 > 1762 > 1792 > 1830 |
 | 10 | Alex Pereira | 1829 | 1837 | 14 | Heavyweight | 1820 > 1836 > 1801 > 1836 > 1802 > 1829 |
 | 11 | Arman Tsarukyan | 1827 | 1827 | 13 | Lightweight | 1674 > 1696 > 1737 > 1781 > 1808 > 1827 |
-| 12 | Charles Oliveira | 1824 | 1883 | 38 | Lightweight | 1830 > 1842 > 1808 > 1832 > 1868 > 1824 |
+| 12 | Charles Oliveira | 1824 | 1883 | 38 | Unknown | 1830 > 1842 > 1808 > 1832 > 1868 > 1824 |
 | 13 | Ilia Topuria | 1823 | 1862 | 10 | Lightweight | 1714 > 1746 > 1788 > 1829 > 1862 > 1823 |
 | 14 | Alexander Volkov | 1822 | 1822 | 20 | Heavyweight | 1754 > 1780 > 1748 > 1780 > 1807 > 1822 |
 | 15 | Stipe Miocic | 1819 | 1877 | 19 | Heavyweight | 1840 > 1806 > 1845 > 1877 > 1838 > 1819 |

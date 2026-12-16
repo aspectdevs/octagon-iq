@@ -28624,12 +28624,13 @@
 "artist": "Angelainmpls",
 "checked": "2026-12-10",
 "fx": 33,
-"fy": 28,
+"fy": 30,
 "h": 744,
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "mime": "image/jpeg",
 "sharp": 2680.7,
+"v": 2,
 "w": 750
 },
 "Brad_Pickett_WEC_53.jpg": {
@@ -34180,14 +34181,14 @@
 "Marvin_Vettori_La_Gazzetta_dello_Sport_2025.png": {
 "artist": "La Gazzetta dello Sport",
 "checked": "2026-12-10",
-"fx": 50,
-"fy": 25,
+"fx": 48,
+"fy": 26,
 "h": 800,
 "license": "CC BY 3.0",
 "license_url": "https://creativecommons.org/licenses/by/3.0",
 "mime": "image/png",
-"pending": true,
-"sharp": null,
+"sharp": 76.7,
+"v": 2,
 "w": 800
 },
 "Mateusz_Gamrot.jpg": {

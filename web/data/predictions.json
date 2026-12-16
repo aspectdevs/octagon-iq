@@ -1,18 +1,12 @@
 {
- "generated_at": "2026-12-13T07:48:55Z",
+ "generated_at": "2026-12-16T22:28:10Z",
  "disclaimer": "Analysis only, not betting advice.",
  "data_through": "2026-12-12",
  "data_status": {
   "results_through": "2026-12-12",
-  "stats_through": "2026-12-05",
-  "backup_events": [
-   {
-    "name": "UFC 335: Oliveira vs. Lopes",
-    "date": "2026-12-12",
-    "bouts": 13
-   }
-  ],
-  "checked_on": "2026-12-13",
+  "stats_through": "2026-12-12",
+  "backup_events": [],
+  "checked_on": "2026-12-16",
   "missing_events": [],
   "rule": "Missing: completed UFC events listed on Wikipedia, more than 2 days old, that are later than the last event with results. Their results, ratings and stats are not in the model's inputs yet. Backup: events after the last ufcstats event whose results (winner, method, round) were read from Wikipedia; they count for ratings and records, not for striking or grappling rates."
  },
@@ -660,30 +654,30 @@
     1730
    ],
    "skills": {
-    "striking": 70,
-    "power": 69,
+    "striking": 68,
+    "power": 68,
     "wrestling": 22,
     "grappling": 47,
-    "defense": 29,
+    "defense": 28,
     "cardio": 87
    },
    "skills_pool": {
     "division": "Featherweight",
-    "fighters": 124
+    "fighters": 125
    },
    "skills_inputs": {
-    "slpm": 4.6136,
+    "slpm": 4.614,
     "str_acc": 0.4691,
-    "kd15": 0.3562,
-    "ko_rate": 0.246,
-    "td15": 0.7612,
+    "kd15": 0.3568,
+    "ko_rate": 0.2462,
+    "td15": 0.7605,
     "td_acc": 0.3036,
-    "ctrl_share": 0.0908,
-    "sub15": 0.6256,
-    "str_def": 0.53,
+    "ctrl_share": 0.0907,
+    "sub15": 0.6259,
+    "str_def": 0.5299,
     "td_def": 0.5977,
-    "late_vs_r1": 1.2233,
-    "dec_win_rate": 0.8245
+    "late_vs_r1": 1.2234,
+    "dec_win_rate": 0.8242
    },
    "tape": {
     "sig_str_per_min": 4.65,
@@ -723,28 +717,28 @@
    "skills": {
     "striking": 71,
     "power": 99,
-    "wrestling": 50,
+    "wrestling": 51,
     "grappling": 64,
     "defense": 98,
-    "cardio": 25
+    "cardio": 27
    },
    "skills_pool": {
     "division": "Featherweight",
-    "fighters": 124
+    "fighters": 125
    },
    "skills_inputs": {
-    "slpm": 4.8236,
+    "slpm": 4.8244,
     "str_acc": 0.4697,
-    "kd15": 1.5135,
-    "ko_rate": 0.5986,
-    "td15": 0.9934,
-    "td_acc": 0.5054,
-    "ctrl_share": 0.1569,
-    "sub15": 0.4428,
-    "str_def": 0.6124,
-    "td_def": 0.7674,
-    "late_vs_r1": 1.0241,
-    "dec_win_rate": 0.5321
+    "kd15": 1.515,
+    "ko_rate": 0.5989,
+    "td15": 0.9915,
+    "td_acc": 0.5059,
+    "ctrl_share": 0.1567,
+    "sub15": 0.4438,
+    "str_def": 0.612,
+    "td_def": 0.7677,
+    "late_vs_r1": 1.0245,
+    "dec_win_rate": 0.5313
    },
    "tape": {
     "sig_str_per_min": 4.98,
@@ -1160,14 +1154,14 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 3.1483,
+    "slpm": 3.1481,
     "str_acc": 0.4094,
-    "kd15": 0.8035,
+    "kd15": 0.8037,
     "ko_rate": 0.239,
-    "td15": 1.1618,
-    "td_acc": 0.341,
+    "td15": 1.1614,
+    "td_acc": 0.3409,
     "ctrl_share": 0.222,
-    "sub15": 1.4108,
+    "sub15": 1.4107,
     "str_def": 0.4343,
     "td_def": 0.5127,
     "late_vs_r1": 1.4796,
@@ -1221,16 +1215,16 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 2.7329,
-    "str_acc": 0.5691,
-    "kd15": 0.1755,
+    "slpm": 2.7324,
+    "str_acc": 0.5689,
+    "kd15": 0.1762,
     "ko_rate": 0.0604,
-    "td15": 3.1121,
-    "td_acc": 0.3998,
-    "ctrl_share": 0.4453,
-    "sub15": 0.1093,
-    "str_def": 0.4567,
-    "td_def": 0.5032,
+    "td15": 3.1107,
+    "td_acc": 0.3997,
+    "ctrl_share": 0.4451,
+    "sub15": 0.109,
+    "str_def": 0.4569,
+    "td_def": 0.5034,
     "late_vs_r1": 0.8998,
     "dec_win_rate": 0.804
    },
@@ -1282,14 +1276,14 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 4.5854,
-    "str_acc": 0.4976,
-    "kd15": 0.3415,
+    "slpm": 4.5853,
+    "str_acc": 0.4975,
+    "kd15": 0.3417,
     "ko_rate": 0.3707,
-    "td15": 0.6278,
-    "td_acc": 0.442,
+    "td15": 0.6275,
+    "td_acc": 0.4419,
     "ctrl_share": 0.1804,
-    "sub15": 0.2259,
+    "sub15": 0.2258,
     "str_def": 0.5125,
     "td_def": 0.8025,
     "late_vs_r1": 1.704,
@@ -1343,16 +1337,16 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 3.8975,
-    "str_acc": 0.4787,
-    "kd15": 0.3164,
+    "slpm": 3.8966,
+    "str_acc": 0.4784,
+    "kd15": 0.3176,
     "ko_rate": 0.1007,
-    "td15": 0.9791,
-    "td_acc": 0.2448,
-    "ctrl_share": 0.1655,
-    "sub15": 0.197,
-    "str_def": 0.4284,
-    "td_def": 0.7508,
+    "td15": 0.9766,
+    "td_acc": 0.2443,
+    "ctrl_share": 0.1653,
+    "sub15": 0.1965,
+    "str_def": 0.4286,
+    "td_def": 0.7512,
     "late_vs_r1": 0.9427,
     "dec_win_rate": 0.6079
    },
@@ -1515,29 +1509,29 @@
    ],
    "skills": {
     "striking": 38,
-    "power": 54,
+    "power": 51,
     "wrestling": 80,
     "grappling": 75,
-    "defense": 71,
+    "defense": 72,
     "cardio": 94
    },
    "skills_pool": {
     "division": "Flyweight",
-    "fighters": 68
+    "fighters": 69
    },
    "skills_inputs": {
-    "slpm": 3.822,
+    "slpm": 3.825,
     "str_acc": 0.4205,
-    "kd15": 0.0867,
+    "kd15": 0.0865,
     "ko_rate": 0.2252,
-    "td15": 1.9718,
-    "td_acc": 0.4969,
-    "ctrl_share": 0.174,
-    "sub15": 1.1896,
-    "str_def": 0.6444,
-    "td_def": 0.5516,
-    "late_vs_r1": 1.3905,
-    "dec_win_rate": 0.8529
+    "td15": 1.9711,
+    "td_acc": 0.4975,
+    "ctrl_share": 0.1739,
+    "sub15": 1.1877,
+    "str_def": 0.6442,
+    "td_def": 0.5512,
+    "late_vs_r1": 1.3913,
+    "dec_win_rate": 0.8536
    },
    "tape": {
     "sig_str_per_min": 3.84,
@@ -1576,29 +1570,29 @@
    ],
    "skills": {
     "striking": 14,
-    "power": 46,
-    "wrestling": 10,
-    "grappling": 77,
-    "defense": 34,
-    "cardio": 10
+    "power": 47,
+    "wrestling": 9,
+    "grappling": 78,
+    "defense": 33,
+    "cardio": 12
    },
    "skills_pool": {
     "division": "Flyweight",
-    "fighters": 68
+    "fighters": 69
    },
    "skills_inputs": {
-    "slpm": 2.2123,
-    "str_acc": 0.4309,
-    "kd15": 0.1705,
-    "ko_rate": 0.063,
-    "td15": 0.8756,
-    "td_acc": 0.2305,
-    "ctrl_share": 0.2459,
-    "sub15": 0.8382,
-    "str_def": 0.5121,
-    "td_def": 0.6277,
-    "late_vs_r1": 0.967,
-    "dec_win_rate": 0.2794
+    "slpm": 2.2183,
+    "str_acc": 0.4312,
+    "kd15": 0.17,
+    "ko_rate": 0.0629,
+    "td15": 0.8742,
+    "td_acc": 0.2308,
+    "ctrl_share": 0.2458,
+    "sub15": 0.8346,
+    "str_def": 0.5119,
+    "td_def": 0.6272,
+    "late_vs_r1": 0.969,
+    "dec_win_rate": 0.2803
    },
    "tape": {
     "sig_str_per_min": 0.67,
@@ -1671,26 +1665,26 @@
     "power": 66,
     "wrestling": 4,
     "grappling": 13,
-    "defense": 66,
+    "defense": 64,
     "cardio": 79
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 129
+    "fighters": 128
    },
    "skills_inputs": {
-    "slpm": 5.6311,
+    "slpm": 5.6308,
     "str_acc": 0.5769,
-    "kd15": 0.4372,
-    "ko_rate": 0.1999,
-    "td15": 0.4632,
-    "td_acc": 0.1252,
-    "ctrl_share": 0.1288,
-    "sub15": 0.1007,
-    "str_def": 0.5201,
-    "td_def": 0.7364,
-    "late_vs_r1": 1.0444,
-    "dec_win_rate": 0.8864
+    "kd15": 0.4364,
+    "ko_rate": 0.1995,
+    "td15": 0.4643,
+    "td_acc": 0.1254,
+    "ctrl_share": 0.129,
+    "sub15": 0.0996,
+    "str_def": 0.5202,
+    "td_def": 0.7363,
+    "late_vs_r1": 1.0443,
+    "dec_win_rate": 0.8868
    },
    "tape": {
     "sig_str_per_min": 5.94,
@@ -1733,25 +1727,25 @@
     "wrestling": 61,
     "grappling": 28,
     "defense": 98,
-    "cardio": 69
+    "cardio": 70
    },
    "skills_pool": {
     "division": "Lightweight",
-    "fighters": 129
+    "fighters": 128
    },
    "skills_inputs": {
-    "slpm": 4.5802,
+    "slpm": 4.5794,
     "str_acc": 0.5135,
-    "kd15": 0.1967,
-    "ko_rate": 0.0996,
-    "td15": 1.7678,
-    "td_acc": 0.3447,
-    "ctrl_share": 0.1305,
-    "sub15": 0.2757,
-    "str_def": 0.6058,
-    "td_def": 0.7782,
-    "late_vs_r1": 1.0047,
-    "dec_win_rate": 0.7729
+    "kd15": 0.1944,
+    "ko_rate": 0.0985,
+    "td15": 1.7709,
+    "td_acc": 0.3446,
+    "ctrl_share": 0.1309,
+    "sub15": 0.2726,
+    "str_def": 0.6062,
+    "td_def": 0.7778,
+    "late_vs_r1": 1.0044,
+    "dec_win_rate": 0.7736
    },
    "tape": {
     "sig_str_per_min": 4.93,
@@ -1832,17 +1826,17 @@
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 4.7825,
-    "str_acc": 0.4508,
-    "kd15": 0.1762,
+    "slpm": 4.7853,
+    "str_acc": 0.4507,
+    "kd15": 0.1754,
     "ko_rate": 0.0824,
-    "td15": 0.869,
-    "td_acc": 0.3575,
-    "ctrl_share": 0.1024,
-    "sub15": 0.2309,
-    "str_def": 0.4545,
+    "td15": 0.8682,
+    "td_acc": 0.3574,
+    "ctrl_share": 0.1023,
+    "sub15": 0.2314,
+    "str_def": 0.4547,
     "td_def": 0.755,
-    "late_vs_r1": 1.3003,
+    "late_vs_r1": 1.3023,
     "dec_win_rate": 0.2682
    },
    "tape": {
@@ -1893,17 +1887,17 @@
     "fighters": 112
    },
    "skills_inputs": {
-    "slpm": 2.6691,
-    "str_acc": 0.4653,
-    "kd15": 0.1711,
+    "slpm": 2.6718,
+    "str_acc": 0.4651,
+    "kd15": 0.1703,
     "ko_rate": 0.033,
-    "td15": 1.8145,
-    "td_acc": 0.2217,
-    "ctrl_share": 0.2348,
-    "sub15": 1.1951,
-    "str_def": 0.4398,
+    "td15": 1.8138,
+    "td_acc": 0.2216,
+    "ctrl_share": 0.2347,
+    "sub15": 1.1956,
+    "str_def": 0.44,
     "td_def": 0.6689,
-    "late_vs_r1": 2.3832,
+    "late_vs_r1": 2.3916,
     "dec_win_rate": 0.5363
    },
    "tape": {
@@ -1954,16 +1948,16 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 6.6288,
+    "slpm": 6.6285,
     "str_acc": 0.5283,
-    "kd15": 0.9504,
+    "kd15": 0.9509,
     "ko_rate": 0.3255,
-    "td15": 0.3536,
-    "td_acc": 0.3034,
-    "ctrl_share": 0.1483,
-    "sub15": 0.3499,
-    "str_def": 0.4875,
-    "td_def": 0.8744,
+    "td15": 0.3527,
+    "td_acc": 0.3028,
+    "ctrl_share": 0.1482,
+    "sub15": 0.3497,
+    "str_def": 0.4876,
+    "td_def": 0.8747,
     "late_vs_r1": 0.6491,
     "dec_win_rate": 0.536
    },
@@ -2004,7 +1998,7 @@
    ],
    "skills": {
     "striking": 65,
-    "power": 94,
+    "power": 95,
     "wrestling": 19,
     "grappling": 54,
     "defense": 47,
@@ -2015,16 +2009,16 @@
     "fighters": 71
    },
    "skills_inputs": {
-    "slpm": 4.7232,
-    "str_acc": 0.4921,
-    "kd15": 0.8557,
+    "slpm": 4.7225,
+    "str_acc": 0.4919,
+    "kd15": 0.8566,
     "ko_rate": 0.651,
-    "td15": 0.7698,
-    "td_acc": 0.1766,
-    "ctrl_share": 0.1753,
-    "sub15": 0.1549,
-    "str_def": 0.4523,
-    "td_def": 0.7508,
+    "td15": 0.7679,
+    "td_acc": 0.1763,
+    "ctrl_share": 0.1751,
+    "sub15": 0.1545,
+    "str_def": 0.4525,
+    "td_def": 0.7512,
     "late_vs_r1": 0.7661,
     "dec_win_rate": 0.6079
    },
@@ -2064,11 +2058,11 @@
     1533
    ],
    "skills": {
-    "striking": 63,
+    "striking": 64,
     "power": 35,
-    "wrestling": 36,
-    "grappling": 62,
-    "defense": 65,
+    "wrestling": 40,
+    "grappling": 61,
+    "defense": 67,
     "cardio": 43
    },
    "skills_pool": {
@@ -2076,17 +2070,17 @@
     "fighters": 62
    },
    "skills_inputs": {
-    "slpm": 4.3912,
+    "slpm": 4.3924,
     "str_acc": 0.4741,
-    "kd15": 0.0104,
+    "kd15": 0.0103,
     "ko_rate": 0.0836,
-    "td15": 1.1536,
-    "td_acc": 0.2998,
+    "td15": 1.1532,
+    "td_acc": 0.2997,
     "ctrl_share": 0.265,
-    "sub15": 0.2059,
-    "str_def": 0.5791,
+    "sub15": 0.2058,
+    "str_def": 0.579,
     "td_def": 0.6346,
-    "late_vs_r1": 1.2105,
+    "late_vs_r1": 1.2106,
     "dec_win_rate": 0.4545
    },
    "tape": {
@@ -2128,8 +2122,8 @@
     "striking": 60,
     "power": 1,
     "wrestling": 10,
-    "grappling": 19,
-    "defense": 78,
+    "grappling": 20,
+    "defense": 80,
     "cardio": 70
    },
    "skills_pool": {
@@ -2137,14 +2131,14 @@
     "fighters": 62
    },
    "skills_inputs": {
-    "slpm": 5.4639,
+    "slpm": 5.4647,
     "str_acc": 0.4311,
     "kd15": 0.0068,
     "ko_rate": 0.0043,
-    "td15": 0.4234,
-    "td_acc": 0.2498,
-    "ctrl_share": 0.1096,
-    "sub15": 0.1922,
+    "td15": 0.4231,
+    "td_acc": 0.2497,
+    "ctrl_share": 0.1095,
+    "sub15": 0.192,
     "str_def": 0.568,
     "td_def": 0.7404,
     "late_vs_r1": 1.1504,
@@ -2159,6 +2153,98 @@
     "finish_rate_pct": 11.0
    },
    "ufcstats_url": "http://ufcstats.com/fighter-details/d7c3816669784109"
+  },
+  {
+   "id": "3eeec2f53cebdf12",
+   "name": "Jackson McVey",
+   "ufcstats_name": "Jackson McVey",
+   "nickname": "The Moose",
+   "record": "2-2-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 4,
+   "debut": false,
+   "last_fight": "2026-08-22",
+   "age": 27,
+   "height_in": 76.0,
+   "reach_in": 77.0,
+   "stance": "Southpaw",
+   "division": "Middleweight",
+   "elo": 1513,
+   "elo_history": [
+    1500,
+    1500,
+    1462,
+    1424,
+    1478,
+    1513
+   ],
+   "skills": {
+    "striking": 97,
+    "power": 80,
+    "wrestling": 17,
+    "grappling": 74,
+    "defense": 1,
+    "cardio": 16
+   },
+   "skills_pool": {
+    "division": "Middleweight",
+    "fighters": 97
+   },
+   "skills_inputs": {
+    "slpm": 5.6837,
+    "str_acc": 0.5633,
+    "kd15": 1.133,
+    "ko_rate": 0.2422,
+    "td15": 0.7032,
+    "td_acc": 0.3124,
+    "ctrl_share": 0.2438,
+    "sub15": 0.6904,
+    "str_def": 0.4359,
+    "td_def": 0.2897,
+    "late_vs_r1": 0.7826,
+    "dec_win_rate": 0.5561
+   },
+   "tape": {
+    "sig_str_per_min": 7.14,
+    "str_acc_pct": 61.0,
+    "td_per_15": 0.0,
+    "td_def_pct": 0.0,
+    "sub_att_per_15": 0.9,
+    "finish_rate_pct": 100.0
+   },
+   "ufcstats_url": "http://ufcstats.com/fighter-details/3eeec2f53cebdf12"
+  },
+  {
+   "id": "d399b2bfa2c27d9e",
+   "name": "Douglas da Lapa",
+   "ufcstats_name": "Douglas da Lapa",
+   "nickname": "Robozinho",
+   "record": "0-0-0",
+   "record_scope": "UFC bouts only",
+   "no_contests": 0,
+   "ufc_fights": 0,
+   "debut": true,
+   "last_fight": null,
+   "age": 27,
+   "height_in": null,
+   "reach_in": null,
+   "stance": null,
+   "division": "Middleweight",
+   "elo": 1500,
+   "elo_history": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1500
+   ],
+   "skills": null,
+   "skills_pool": null,
+   "skills_inputs": null,
+   "tape": null,
+   "ufcstats_url": "http://ufcstats.com/fighter-details/d399b2bfa2c27d9e"
   }
  ],
  "bouts": [
@@ -2182,7 +2268,13 @@
     "blue_sub": 0.0635,
     "blue_ko": 0.2487
    },
-   "odds": null,
+   "odds": {
+    "red": -108,
+    "blue": -124,
+    "books": 2,
+    "p_red_no_vig": 0.484,
+    "margin": 0.0728
+   },
    "contributions": [
     {
      "feature": "Elo and record",
@@ -3838,6 +3930,135 @@
      "points": 0.0
     }
    ]
+  },
+  {
+   "slot": "Prelim",
+   "rounds": 3,
+   "weight_class": "Middleweight",
+   "is_title": false,
+   "note": "",
+   "red_id": "3eeec2f53cebdf12",
+   "blue_id": "d399b2bfa2c27d9e",
+   "red_name": "Jackson McVey",
+   "blue_name": "Douglas da Lapa",
+   "p_red": 0.6287,
+   "score": 0.5353,
+   "methods": {
+    "red_ko": 0.2531,
+    "red_sub": 0.1362,
+    "red_dec": 0.2394,
+    "blue_dec": 0.1115,
+    "blue_sub": 0.1011,
+    "blue_ko": 0.1588
+   },
+   "odds": null,
+   "contributions": [
+    {
+     "feature": "UFC debut",
+     "shows": "UFC debut",
+     "red_value": "No",
+     "blue_value": "Yes",
+     "points": 0.3107
+    },
+    {
+     "feature": "Stance",
+     "shows": "Stance",
+     "red_value": "Southpaw",
+     "blue_value": "Orthodox (est.)",
+     "points": 0.1064
+    },
+    {
+     "feature": "Elo and record",
+     "shows": "Elo rating",
+     "red_value": "1,513",
+     "blue_value": "1,500",
+     "points": 0.0761
+    },
+    {
+     "feature": "Size (height and reach)",
+     "shows": "Reach",
+     "red_value": "77″",
+     "blue_value": "75″ (est.)",
+     "points": 0.0592
+    },
+    {
+     "feature": "Age",
+     "shows": "Age on fight night",
+     "red_value": "27.8",
+     "blue_value": "27.5",
+     "points": -0.017
+    },
+    {
+     "feature": "Strength of past opponents",
+     "shows": "Average Elo of past UFC opponents",
+     "red_value": "1,521",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Time since last fight",
+     "shows": "Days since last UFC bout",
+     "red_value": "147",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking output",
+     "shows": "Sig. strikes landed per minute (UFC career)",
+     "red_value": "7.14",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking accuracy",
+     "shows": "Striking accuracy (UFC career)",
+     "red_value": "61%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Striking defense",
+     "shows": "Striking defense (UFC career)",
+     "red_value": "33%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Finishing power",
+     "shows": "Share of UFC wins by finish",
+     "red_value": "100%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Durability",
+     "shows": "Share of UFC losses by finish",
+     "red_value": "100%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedowns",
+     "shows": "Takedowns per 15 min (UFC career)",
+     "red_value": "0.00",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Takedown defense",
+     "shows": "Takedown defense (UFC career)",
+     "red_value": "0%",
+     "blue_value": "—",
+     "points": 0.0
+    },
+    {
+     "feature": "Control and submissions",
+     "shows": "Share of fight time in control (UFC career)",
+     "red_value": "29%",
+     "blue_value": "—",
+     "points": 0.0
+    }
+   ]
   }
  ],
  "upcoming_events": [
@@ -4248,6 +4469,22 @@
      },
      {
       "rank": 4,
+      "id": "f166e93d04a8c274",
+      "name": "Diego Lopes",
+      "elo": 1774,
+      "elo_history": [
+       1710,
+       1688,
+       1721,
+       1700,
+       1730,
+       1774
+      ],
+      "record": "8-3-0",
+      "last_fight": "2026-12-12"
+     },
+     {
+      "rank": 5,
       "id": "396fe87b84ac2e1c",
       "name": "Lerone Murphy",
       "elo": 1755,
@@ -4263,7 +4500,7 @@
       "last_fight": "2026-03-21"
      },
      {
-      "rank": 5,
+      "rank": 6,
       "id": "040a74bb0a465c54",
       "name": "Arnold Allen",
       "elo": 1746,
@@ -4279,7 +4516,7 @@
       "last_fight": "2026-05-16"
      },
      {
-      "rank": 6,
+      "rank": 7,
       "id": "52ef95b5860fb28c",
       "name": "Jean Silva",
       "elo": 1732,
@@ -4295,7 +4532,7 @@
       "last_fight": "2026-09-12"
      },
      {
-      "rank": 7,
+      "rank": 8,
       "id": "239d8e5359022f3b",
       "name": "Kevin Vallejos",
       "elo": 1731,
@@ -4311,7 +4548,7 @@
       "last_fight": "2026-11-21"
      },
      {
-      "rank": 8,
+      "rank": 9,
       "id": "cbf5e6f231b55443",
       "name": "Yair Rodriguez",
       "elo": 1729,
@@ -4327,7 +4564,7 @@
       "last_fight": "2025-04-12"
      },
      {
-      "rank": 9,
+      "rank": 10,
       "id": "b8bbdeff718dbb7d",
       "name": "Pat Sabatini",
       "elo": 1725,
@@ -4341,22 +4578,6 @@
       ],
       "record": "9-2-0",
       "last_fight": "2026-05-09"
-     },
-     {
-      "rank": 10,
-      "id": "18d01f7f8338ae72",
-      "name": "Vinicius Oliveira",
-      "elo": 1687,
-      "elo_history": [
-       1548,
-       1610,
-       1665,
-       1695,
-       1665,
-       1687
-      ],
-      "record": "5-1-0",
-      "last_fight": "2026-06-20"
      }
     ]
    },
@@ -4461,22 +4682,6 @@
      },
      {
       "rank": 7,
-      "id": "f166e93d04a8c274",
-      "name": "Diego Lopes",
-      "elo": 1774,
-      "elo_history": [
-       1710,
-       1688,
-       1721,
-       1700,
-       1730,
-       1774
-      ],
-      "record": "8-3-0",
-      "last_fight": "2026-12-12"
-     },
-     {
-      "rank": 8,
       "id": "17734443a833cdf7",
       "name": "Quillan Salkilld",
       "elo": 1745,
@@ -4492,7 +4697,7 @@
       "last_fight": "2026-08-08"
      },
      {
-      "rank": 9,
+      "rank": 8,
       "id": "7826923b47f8d72a",
       "name": "Paddy Pimblett",
       "elo": 1741,
@@ -4508,7 +4713,7 @@
       "last_fight": "2026-07-11"
      },
      {
-      "rank": 10,
+      "rank": 9,
       "id": "08af939f41b5a57b",
       "name": "Beneil Dariush",
       "elo": 1704,
@@ -4522,6 +4727,22 @@
       ],
       "record": "17-8-1",
       "last_fight": "2026-05-02"
+     },
+     {
+      "rank": 10,
+      "id": "c2299ec916bc7c56",
+      "name": "Benoit Saint Denis",
+      "elo": 1699,
+      "elo_history": [
+       1610,
+       1626,
+       1658,
+       1702,
+       1733,
+       1699
+      ],
+      "record": "9-4-0",
+      "last_fight": "2026-07-11"
      }
     ]
    },
@@ -5704,7 +5925,7 @@
   "preregistered": {
    "n": 1564,
    "log_loss": 0.6477161455933441,
-   "brier": 0.2280762164784761,
+   "brier": 0.22807621647847615,
    "accuracy": 0.618925831202046,
    "ll_lo": 0.6367444456098348,
    "ll_hi": 0.658885440771382
@@ -5712,7 +5933,7 @@
   "elo_formula": {
    "n": 1564,
    "log_loss": 0.6789549233005445,
-   "brier": 0.24304464395658285,
+   "brier": 0.2430446439565829,
    "accuracy": 0.5549872122762148,
    "ll_lo": 0.6688266330056166,
    "ll_hi": 0.6888475916451424
@@ -5739,7 +5960,7 @@
     "log_loss": 0.6402522691723147,
     "brier": 0.22457102056523554,
     "accuracy": 0.6295180722891566,
-    "ll_lo": 0.6263383512653272,
+    "ll_lo": 0.6263383512653271,
     "ll_hi": 0.6539235457967453
    }
   },
@@ -5751,11 +5972,11 @@
    ],
    "dash_vs_market": {
     "diff": 0.05013896876922499,
-    "lo": 0.03245101085983843,
-    "hi": 0.06721153889100835
+    "lo": 0.032451010859838425,
+    "hi": 0.06721153889100834
    },
    "prereg_vs_market": {
-    "diff": 0.0586871414055753,
+    "diff": 0.058687141405575294,
     "lo": 0.040924132476976315,
     "hi": 0.07640292823725114
    },
@@ -5769,7 +5990,7 @@
     "dash": 0.6382792133262865,
     "prereg": 0.6495270988461719,
     "elo": 0.6761142055287126,
-    "refit": 0.6375651803990852,
+    "refit": 0.6375651803990854,
     "acc": 0.6296296296296297,
     "n_odds": 383,
     "market": 0.5890858947514519,
@@ -5781,7 +6002,7 @@
     "dash": 0.6341551821396337,
     "prereg": 0.641156067589164,
     "elo": 0.6748606427411026,
-    "refit": 0.6312161311571961,
+    "refit": 0.6312161311571949,
     "acc": 0.6647173489278753,
     "n_odds": 499,
     "market": 0.5894842140034845,
@@ -5790,10 +6011,10 @@
    {
     "year": 2026,
     "n": 538,
-    "dash": 0.6454312852082443,
+    "dash": 0.6454312852082442,
     "prereg": 0.6522445861090387,
     "elo": 0.685567663345049,
-    "refit": 0.6408284092086272,
+    "refit": 0.6408284092086273,
     "acc": 0.6245353159851301,
     "n_odds": 114,
     "market": 0.5216346208607692,
@@ -5808,38 +6029,38 @@
      "n": 157
     },
     {
-     "pred": 0.3877876570016614,
-     "actual": 0.3269230769230769,
+     "pred": 0.3874685393615439,
+     "actual": 0.3141025641025641,
      "n": 156
     },
     {
-     "pred": 0.4328064259134372,
+     "pred": 0.43255769644063047,
      "actual": 0.46794871794871795,
      "n": 156
     },
     {
-     "pred": 0.47259633486370484,
+     "pred": 0.4722747782748598,
      "actual": 0.445859872611465,
      "n": 157
     },
     {
-     "pred": 0.5092890169580102,
-     "actual": 0.5705128205128205,
+     "pred": 0.5087526372114378,
+     "actual": 0.5512820512820513,
      "n": 156
     },
     {
-     "pred": 0.5431348171615157,
-     "actual": 0.5961538461538461,
+     "pred": 0.5429317206764593,
+     "actual": 0.6025641025641025,
      "n": 156
     },
     {
-     "pred": 0.5764587516356294,
-     "actual": 0.6369426751592356,
+     "pred": 0.5762567686602122,
+     "actual": 0.6305732484076433,
      "n": 157
     },
     {
-     "pred": 0.6118131441716587,
-     "actual": 0.6538461538461539,
+     "pred": 0.6115188823926075,
+     "actual": 0.6410256410256411,
      "n": 156
     },
     {
@@ -5908,7 +6129,7 @@
   },
   "method": {
    "n": 1561,
-   "model": 1.5813534503603222,
+   "model": 1.5812580121993074,
    "baseline": 1.6575447732303468,
    "model_top_hit": 0.3420884048686739,
    "n_market": 935,
@@ -6311,7 +6532,7 @@
      {
       "red_id": "b4ebc1539a08054b",
       "blue_id": "bf60dd3256801649",
-      "red_name": "Roque Conceição",
+      "red_name": "Roque Conceicao",
       "blue_name": "Nilson Rojas",
       "p_red": 0.4595,
       "p_market": null,
@@ -6329,73 +6550,73 @@
       "correct": false
      },
      {
-      "red_id": "450bcab0968562c4",
-      "blue_id": "2e45d08b3f2f02c8",
-      "red_name": "John Yannis",
-      "blue_name": "Malcolm Wellmaker",
-      "p_red": 0.5972,
+      "red_id": "2e45d08b3f2f02c8",
+      "blue_id": "450bcab0968562c4",
+      "red_name": "Malcolm Wellmaker",
+      "blue_name": "John Yannis",
+      "p_red": 0.4028,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      },
      {
-      "red_id": "ca80d72da81d7224",
-      "blue_id": "e3964ece586e0635",
-      "red_name": "Michelle Montague",
-      "blue_name": "Jacqueline Cavalcanti",
-      "p_red": 0.404,
+      "red_id": "e3964ece586e0635",
+      "blue_id": "ca80d72da81d7224",
+      "red_name": "Jacqueline Cavalcanti",
+      "blue_name": "Michelle Montague",
+      "p_red": 0.596,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": false
      },
      {
-      "red_id": "c15fa95b9a12fde4",
-      "blue_id": "15b1f83a90302adf",
-      "red_name": "Junior Tafa",
-      "blue_name": "Quentin Pasley",
-      "p_red": 0.514,
+      "red_id": "15b1f83a90302adf",
+      "blue_id": "c15fa95b9a12fde4",
+      "red_name": "Quentin Pasley",
+      "blue_name": "Junior Tafa",
+      "p_red": 0.486,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      },
      {
-      "red_id": "8e6654e9f0461b8f",
-      "blue_id": "45f0cc9d18f35137",
-      "red_name": "Cody Haddon",
-      "blue_name": "Chris Gutiérrez",
-      "p_red": 0.6346,
+      "red_id": "45f0cc9d18f35137",
+      "blue_id": "8e6654e9f0461b8f",
+      "red_name": "Chris Gutierrez",
+      "blue_name": "Cody Haddon",
+      "p_red": 0.3654,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      },
      {
-      "red_id": "d776b5814f2400b4",
-      "blue_id": "60425d07ef4b91a7",
-      "red_name": "Ethyn Ewing",
-      "blue_name": "Kyler Phillips",
-      "p_red": 0.6193,
+      "red_id": "60425d07ef4b91a7",
+      "blue_id": "d776b5814f2400b4",
+      "red_name": "Kyler Phillips",
+      "blue_name": "Ethyn Ewing",
+      "p_red": 0.3807,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      },
      {
       "red_id": "fdd22e895a70e4a8",
       "blue_id": "54c2576b7f2f1f57",
       "red_name": "Damian Pinas",
-      "blue_name": "Christopher Ewert",
+      "blue_name": "Chris Ewert",
       "p_red": 0.8026,
       "p_market": null,
       "red_won": 1,
       "correct": true
      },
      {
-      "red_id": "7026eca45f65377b",
-      "blue_id": "887961364be5ceb3",
-      "red_name": "Jared Gordon",
-      "blue_name": "King Green",
-      "p_red": 0.3819,
+      "red_id": "887961364be5ceb3",
+      "blue_id": "7026eca45f65377b",
+      "red_name": "King Green",
+      "blue_name": "Jared Gordon",
+      "p_red": 0.6181,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": false
      },
      {
@@ -6419,13 +6640,13 @@
       "correct": false
      },
      {
-      "red_id": "f166e93d04a8c274",
-      "blue_id": "07225ba28ae309b6",
-      "red_name": "Diego Lopes",
-      "blue_name": "Charles Oliveira",
-      "p_red": 0.5148,
+      "red_id": "07225ba28ae309b6",
+      "blue_id": "f166e93d04a8c274",
+      "red_name": "Charles Oliveira",
+      "blue_name": "Diego Lopes",
+      "p_red": 0.4852,
       "p_market": null,
-      "red_won": 1,
+      "red_won": 0,
       "correct": true
      }
     ]
@@ -6455,6 +6676,234 @@
   },
   "events": [
    {
+    "date": "2027-01-16",
+    "event": "UFC Fight Night: Rodríguez vs. Garcia",
+    "status": "pending",
+    "bouts": [
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "cbf5e6f231b55443",
+      "blue_id": "97cf1a2c7c5e7889",
+      "red_name": "Yair Rodríguez",
+      "blue_name": "Steve Garcia",
+      "p_red": 0.4387,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "8a1f3b5c526cd6e6",
+      "blue_id": "5a229cbd9cdd28ca",
+      "red_name": "Daniel Rodriguez",
+      "blue_name": "Roberto Soldić",
+      "p_red": 0.3793,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "b997be68943010fc",
+      "blue_id": "5442f1bc4b47eaf3",
+      "red_name": "Geoff Neal",
+      "blue_name": "Chris Curtis",
+      "p_red": 0.5895,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "c68c68efaa5ca6ef",
+      "blue_id": "e4a47b07044ddd72",
+      "red_name": "Chidi Njokuani",
+      "blue_name": "Ignacio Bahamondes",
+      "p_red": 0.3717,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "a67f5afa8d6a1b80",
+      "blue_id": "cdb7b38b1b357f26",
+      "red_name": "Ryan Spann",
+      "blue_name": "Louie Sutherland",
+      "p_red": 0.4591,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "8667caa0451d245b",
+      "blue_id": "87e4a3a5080ee7ce",
+      "red_name": "Kennedy Nzechukwu",
+      "blue_name": "Elisha Ellison",
+      "p_red": 0.7987,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "b12fb759e02378de",
+      "blue_id": "0cd0456d6029cec2",
+      "red_name": "Gilbert Urbina",
+      "blue_name": "Robert Valentin",
+      "p_red": 0.6281,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "5e9ca8dd7d783a75",
+      "blue_id": "22e3458965d5d08a",
+      "red_name": "Alden Coria",
+      "blue_name": "Michael Aljarouj",
+      "p_red": 0.5748,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "new-carlos-diego-ferreira",
+      "blue_id": "e2be0c1a9b886d92",
+      "red_name": "Carlos Diego Ferreira",
+      "blue_name": "MarQuel Mederos",
+      "p_red": 0.3148,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "04ff3a711504d6b3",
+      "blue_id": "b4e8867d60ef0e69",
+      "red_name": "Magomed Zaynukov",
+      "blue_name": "Piero Guaylupo",
+      "p_red": 0.4754,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "blue",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "a54b961a1f8be1d5",
+      "blue_id": "148bb103cfbf123e",
+      "red_name": "John Garza",
+      "blue_name": "Toshiomi Kazama",
+      "p_red": 0.8416,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "e56cee1ad697db04",
+      "blue_id": "1a97a3ef4c758fae",
+      "red_name": "Steven Asplund",
+      "blue_name": "Gökhan Saricam",
+      "p_red": 0.7009,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     },
+     {
+      "event": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "red_id": "e94085e821bd81de",
+      "blue_id": "d7c3816669784109",
+      "red_name": "Sam Hughes",
+      "blue_name": "Karolina Kowalkiewicz",
+      "p_red": 0.6774,
+      "p_market": null,
+      "predicted_at": "2026-12-13T07:48:55Z",
+      "pick": "red",
+      "status": "pending",
+      "winner": null,
+      "method": null,
+      "source": null,
+      "correct": null
+     }
+    ]
+   },
+   {
     "date": "2026-12-12",
     "event": "UFC 335: Oliveira vs. Lopes",
     "status": "graded",
@@ -6472,8 +6921,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "blue",
-      "method": "KO (punches)",
-      "source": "Wikipedia",
+      "method": "KO/TKO",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": false
      },
@@ -6490,8 +6939,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "red",
-      "method": "KO (punches)",
-      "source": "Wikipedia",
+      "method": "KO/TKO",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": false
      },
@@ -6508,8 +6957,8 @@
       "pick": "red",
       "status": "graded",
       "winner": "red",
-      "method": "Decision (unanimous) (29–28, 29–28, 29–28)",
-      "source": "Wikipedia",
+      "method": "Decision - Unanimous",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": true
      },
@@ -6526,8 +6975,8 @@
       "pick": "red",
       "status": "graded",
       "winner": "blue",
-      "method": "Decision (unanimous) (29–27, 29–27, 29–27)",
-      "source": "Wikipedia",
+      "method": "Decision - Unanimous",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": false
      },
@@ -6544,8 +6993,8 @@
       "pick": "red",
       "status": "graded",
       "winner": "red",
-      "method": "TKO (punch)",
-      "source": "Wikipedia",
+      "method": "KO/TKO",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": true
      },
@@ -6562,8 +7011,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "blue",
-      "method": "Decision (unanimous) (29–28, 29–28, 30–27)",
-      "source": "Wikipedia",
+      "method": "Decision - Unanimous",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": true
      },
@@ -6580,8 +7029,8 @@
       "pick": "red",
       "status": "no contest",
       "winner": null,
-      "method": "No Contest (accidental knee to the groin)",
-      "source": "Wikipedia",
+      "method": "Could Not Continue",
+      "source": "ufcstats",
       "correct": null
      },
      {
@@ -6597,8 +7046,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "blue",
-      "method": "Submission (rear-naked choke)",
-      "source": "Wikipedia",
+      "method": "Submission",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": true
      },
@@ -6615,8 +7064,8 @@
       "pick": "red",
       "status": "graded",
       "winner": "blue",
-      "method": "TKO (punches)",
-      "source": "Wikipedia",
+      "method": "KO/TKO",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": false
      },
@@ -6633,8 +7082,8 @@
       "pick": "red",
       "status": "graded",
       "winner": "blue",
-      "method": "Technical Submission (kimura)",
-      "source": "Wikipedia",
+      "method": "Submission",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": true
      },
@@ -6651,8 +7100,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "blue",
-      "method": "Decision (split) (29–28, 28–29, 29–28)",
-      "source": "Wikipedia",
+      "method": "Decision - Split",
+      "source": "ufcstats",
       "correct": true,
       "market_correct": false
      },
@@ -6669,8 +7118,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "red",
-      "method": "Decision (unanimous) (29–28, 29–28, 29–28)",
-      "source": "Wikipedia",
+      "method": "Decision - Unanimous",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": false
      },
@@ -6687,8 +7136,8 @@
       "pick": "blue",
       "status": "graded",
       "winner": "red",
-      "method": "Decision (unanimous) (30–27, 29–27, 29–27)",
-      "source": "Wikipedia",
+      "method": "Decision - Unanimous",
+      "source": "ufcstats",
       "correct": false,
       "market_correct": true
      }
@@ -6729,10 +7178,10 @@
   "card": "https://en.wikipedia.org/wiki/UFC_Fight_Night%3A_Rodr%C3%ADguez_vs._Garcia",
   "card_license": "Wikipedia text, CC BY-SA 4.0",
   "odds": "BestFightOdds (median of the sportsbooks quoting both fighters)",
-  "odds_fetched_at": "2026-12-13T07:48:48+00:00",
+  "odds_fetched_at": "2026-12-16T22:28:01+00:00",
   "odds_error": null,
-  "odds_matchups_found": 0,
-  "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot; results after 2026-12-05 from Wikipedia event pages (no detailed stats)",
+  "odds_matchups_found": 1,
+  "fights": "ufcstats.com, via the Greco1899/scrape_ufc_stats CSV snapshot",
   "historical_odds": "Ultimate UFC Dataset (shortlikeafox/ultimate_ufc_dataset)"
  },
  "methods_order": [

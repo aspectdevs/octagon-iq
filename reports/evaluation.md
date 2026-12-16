@@ -61,19 +61,19 @@ Refit yearly, all test bouts: log loss 0.6366, Brier 0.2229, accuracy 63.9%.
 | Group | Bouts | Predicted (avg) | Actually won |
 |---|---|---|---|
 | 1 | 157 | 30.6% | 29.3% |
-| 2 | 156 | 38.8% | 32.7% |
+| 2 | 156 | 38.7% | 31.4% |
 | 3 | 156 | 43.3% | 46.8% |
-| 4 | 157 | 47.3% | 44.6% |
-| 5 | 156 | 50.9% | 57.1% |
-| 6 | 156 | 54.3% | 59.6% |
-| 7 | 157 | 57.6% | 63.7% |
-| 8 | 156 | 61.2% | 65.4% |
+| 4 | 157 | 47.2% | 44.6% |
+| 5 | 156 | 50.9% | 55.1% |
+| 6 | 156 | 54.3% | 60.3% |
+| 7 | 157 | 57.6% | 63.1% |
+| 8 | 156 | 61.2% | 64.1% |
 | 9 | 156 | 66.0% | 69.9% |
 | 10 | 157 | 74.1% | 82.8% |
 
 ## 5. Method of victory (six outcomes)
 
-On 1,561 test bouts that ended by KO/TKO, submission or decision: log loss 1.5814 vs 1.6575 for 'win probability x the usual split of methods'. The single most likely of the six outcomes was right 34% of the time.
+On 1,561 test bouts that ended by KO/TKO, submission or decision: log loss 1.5813 vs 1.6575 for 'win probability x the usual split of methods'. The single most likely of the six outcomes was right 34% of the time.
 Against the market's method prop odds (935 bouts with all six prices): model 1.5588 vs market 1.5394.
 
 ## 6. What the dashboard model weighs

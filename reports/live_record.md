@@ -9,20 +9,38 @@ Picks are the fighter given 50% or more. Draws and no contests are not graded. M
 **6 of 12 winners picked (50.0%)**, log loss 0.706 (coin flip 0.693), Brier 0.250.
 On the 12 graded bouts with odds: model 6 right (log loss 0.706), market 6 right (log loss 0.706).
 
+## UFC Fight Night: Rodríguez vs. Garcia (2027-01-16)
+
+| Red | Blue | Model P(red) | Market P(red) | Saved | Result | Pick right? |
+|---|---|---|---|---|---|---|
+| Yair Rodríguez | Steve Garcia | 44% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Daniel Rodriguez | Roberto Soldić | 38% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Geoff Neal | Chris Curtis | 59% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Chidi Njokuani | Ignacio Bahamondes | 37% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Ryan Spann | Louie Sutherland | 46% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Kennedy Nzechukwu | Elisha Ellison | 80% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Gilbert Urbina | Robert Valentin | 63% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Alden Coria | Michael Aljarouj | 57% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Carlos Diego Ferreira | MarQuel Mederos | 31% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Magomed Zaynukov | Piero Guaylupo | 48% | — | 2026-12-13 | not fought yet / no result yet |  |
+| John Garza | Toshiomi Kazama | 84% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Steven Asplund | Gökhan Saricam | 70% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Sam Hughes | Karolina Kowalkiewicz | 68% | — | 2026-12-13 | not fought yet / no result yet |  |
+
 ## UFC 335: Oliveira vs. Lopes (2026-12-12)
 
 | Red | Blue | Model P(red) | Market P(red) | Saved | Result | Pick right? |
 |---|---|---|---|---|---|---|
-| Charles Oliveira | Diego Lopes | 47% | 58% | 2026-12-11 | Diego Lopes won (KO (punches), Wikipedia) | yes |
-| Alex Pereira | Sergei Pavlovich | 49% | 38% | 2026-12-11 | Alex Pereira won (KO (punches), Wikipedia) | no |
-| Brandon Moreno | Charles Johnson | 68% | 68% | 2026-12-11 | Brandon Moreno won (Decision (unanimous) (29–28, 29–28, 29–28), Wikipedia) | yes |
-| King Green | Jared Gordon | 61% | 68% | 2026-12-11 | Jared Gordon won (Decision (unanimous) (29–27, 29–27, 29–27), Wikipedia) | no |
-| Damian Pinas | Christopher Ewert | 81% | 89% | 2026-12-11 | Damian Pinas won (TKO (punch), Wikipedia) | yes |
-| Kyler Phillips | Ethyn Ewing | 35% | 29% | 2026-12-11 | Ethyn Ewing won (Decision (unanimous) (29–28, 29–28, 30–27), Wikipedia) | yes |
+| Charles Oliveira | Diego Lopes | 47% | 58% | 2026-12-11 | Diego Lopes won (KO/TKO, ufcstats) | yes |
+| Alex Pereira | Sergei Pavlovich | 49% | 38% | 2026-12-11 | Alex Pereira won (KO/TKO, ufcstats) | no |
+| Brandon Moreno | Charles Johnson | 68% | 68% | 2026-12-11 | Brandon Moreno won (Decision - Unanimous, ufcstats) | yes |
+| King Green | Jared Gordon | 61% | 68% | 2026-12-11 | Jared Gordon won (Decision - Unanimous, ufcstats) | no |
+| Damian Pinas | Christopher Ewert | 81% | 89% | 2026-12-11 | Damian Pinas won (KO/TKO, ufcstats) | yes |
+| Kyler Phillips | Ethyn Ewing | 35% | 29% | 2026-12-11 | Ethyn Ewing won (Decision - Unanimous, ufcstats) | yes |
 | Chase Hooper | Chris Padilla | 51% | 38% | 2026-12-11 | no contest |  |
-| Chris Gutiérrez | Cody Haddon | 36% | 25% | 2026-12-11 | Cody Haddon won (Submission (rear-naked choke), Wikipedia) | yes |
-| Quentin Pasley | Junior Tafa | 51% | 74% | 2026-12-11 | Junior Tafa won (TKO (punches), Wikipedia) | no |
-| Jacqueline Cavalcanti | Michelle Montague | 60% | 41% | 2026-12-11 | Michelle Montague won (Technical Submission (kimura), Wikipedia) | no |
-| Malcolm Wellmaker | John Yannis | 40% | 59% | 2026-12-11 | John Yannis won (Decision (split) (29–28, 28–29, 29–28), Wikipedia) | yes |
-| Angela Hill | Shanelle Dyer | 16% | 30% | 2026-12-11 | Angela Hill won (Decision (unanimous) (29–28, 29–28, 29–28), Wikipedia) | no |
-| Roque Conceição Jr. | Nilson Rojas | 48% | 66% | 2026-12-11 | Roque Conceição Jr. won (Decision (unanimous) (30–27, 29–27, 29–27), Wikipedia) | no |
+| Chris Gutiérrez | Cody Haddon | 36% | 25% | 2026-12-11 | Cody Haddon won (Submission, ufcstats) | yes |
+| Quentin Pasley | Junior Tafa | 51% | 74% | 2026-12-11 | Junior Tafa won (KO/TKO, ufcstats) | no |
+| Jacqueline Cavalcanti | Michelle Montague | 60% | 41% | 2026-12-11 | Michelle Montague won (Submission, ufcstats) | no |
+| Malcolm Wellmaker | John Yannis | 40% | 59% | 2026-12-11 | John Yannis won (Decision - Split, ufcstats) | yes |
+| Angela Hill | Shanelle Dyer | 16% | 30% | 2026-12-11 | Angela Hill won (Decision - Unanimous, ufcstats) | no |
+| Roque Conceição Jr. | Nilson Rojas | 48% | 66% | 2026-12-11 | Roque Conceição Jr. won (Decision - Unanimous, ufcstats) | no |
