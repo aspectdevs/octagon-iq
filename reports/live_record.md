@@ -13,19 +13,20 @@ On the 12 graded bouts with odds: model 6 right (log loss 0.706), market 6 right
 
 | Red | Blue | Model P(red) | Market P(red) | Saved | Result | Pick right? |
 |---|---|---|---|---|---|---|
-| Yair Rodríguez | Steve Garcia | 44% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Daniel Rodriguez | Roberto Soldić | 38% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Geoff Neal | Chris Curtis | 59% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Chidi Njokuani | Ignacio Bahamondes | 37% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Ryan Spann | Louie Sutherland | 46% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Kennedy Nzechukwu | Elisha Ellison | 80% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Gilbert Urbina | Robert Valentin | 63% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Alden Coria | Michael Aljarouj | 57% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Carlos Diego Ferreira | MarQuel Mederos | 31% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Magomed Zaynukov | Piero Guaylupo | 48% | — | 2026-12-13 | not fought yet / no result yet |  |
-| John Garza | Toshiomi Kazama | 84% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Steven Asplund | Gökhan Saricam | 70% | — | 2026-12-13 | not fought yet / no result yet |  |
-| Sam Hughes | Karolina Kowalkiewicz | 68% | — | 2026-12-13 | not fought yet / no result yet |  |
+| Yair Rodríguez | Steve Garcia | 44% | 48% | 2026-12-16 | not fought yet / no result yet |  |
+| Daniel Rodriguez | Roberto Soldić | 38% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Geoff Neal | Chris Curtis | 59% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Chidi Njokuani | Ignacio Bahamondes | 37% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Ryan Spann | Louie Sutherland | 46% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Kennedy Nzechukwu | Elisha Ellison | 80% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Gilbert Urbina | Robert Valentin | 63% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Alden Coria | Michael Aljarouj | 57% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Carlos Diego Ferreira | MarQuel Mederos | 31% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Magomed Zaynukov | Piero Guaylupo | 48% | — | 2026-12-16 | not fought yet / no result yet |  |
+| John Garza | Toshiomi Kazama | 84% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Steven Asplund | Gökhan Saricam | 70% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Sam Hughes | Karolina Kowalkiewicz | 68% | — | 2026-12-16 | not fought yet / no result yet |  |
+| Jackson McVey | Douglas da Lapa | 63% | — | 2026-12-16 | not fought yet / no result yet |  |
 
 ## UFC 335: Oliveira vs. Lopes (2026-12-12)
 
